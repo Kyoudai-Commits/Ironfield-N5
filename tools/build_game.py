@@ -173,7 +173,7 @@ game = {
             }
         ]
     },
-    "engine": {"apiVersion": 1, "minimumVersion": "1.0.0-alpha.21"},
+    "engine": {"apiVersion": 1, "minimumVersion": "1.0.0-alpha.25"},
     "identity": {
         "accent": "#5fa8c9",
         "description": "Neutral two-player Infinity N5 table. No factions, no mission. Players bring their own armies and mission. Original board and assets.",

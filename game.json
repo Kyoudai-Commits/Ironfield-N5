@@ -1377,7 +1377,7 @@
   },
   "engine": {
     "apiVersion": 1,
-    "minimumVersion": "1.0.0-alpha.21"
+    "minimumVersion": "1.0.0-alpha.25"
   },
   "identity": {
     "accent": "#5fa8c9",
