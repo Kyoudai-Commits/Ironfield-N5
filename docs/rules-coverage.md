@@ -18,9 +18,9 @@ this matrix are Ironfield-automated; everything else is manual.
 | BS/CC/PS + state tokens (wound/unconscious/disconnected/power-up/camo) | N5 §Troopers / Peripheral | Not modeled as state copies; ghost tokens used as generic activators | manual | manual |
 | Combat resolution (face-to-face, normal roll, SV, crit cancel) | N5 §Combat | Not modeled | manual | manual |
 | LoF 180° | N5 §Basics (Vision) | `sight` module enabled (requires `measure`+`terrain` in capabilities; non-minimal build) | manual (module is opt-in; sight does not do 180° vision) | manual |
-| Silhouettes (S1–S8 base/height) | N5 §Silhouettes (Table) — official table (S1=25/25 … S8=70/70) | Pawn pieces use the official silhouette **base class** as diameter: S1/S2→25mm (1.00 in), S3→40mm (1.57 in), S4/S7→55mm (2.17 in). Height/silhouette not encoded as piece geometry; labels mark the class | partial: label + diameter + pawn shape | manual |
+| Silhouettes (S1–S8 base/height) | N5 §Silhouettes (Table) — official table (S1=25/25 … S8=70/70) | Pawn pieces use the official silhouette **base class** as diameter: S1/S2→25mm (1.00 in); S3/S5/S6→40mm (1.57 in); S4/S7→55mm (2.17 in); S8→70mm (2.76 in). Height/silhouette not encoded as piece geometry; labels mark the class | partial: label + diameter + pawn shape | manual |
 | Movement (short skill, no LoF, end on Silhouette contact, prone at start/end, unreachable→Idle) | N5 §Movement | Not automated | manual | manual |
-| Cover / terrain layout (broken line, gaps <10", 3 big blocks across center line, asymmetric zones) | N5 §Terrain / Wiki "Setting up the Gaming Table" | **Layout implemented**: 3 big buildings + 10 low-cover pieces across centre; asymmetric cover count (Blue zone 4 vs Red 2) | static geometry | manual |
+| Cover / terrain layout (broken line, gaps <10", 3 big blocks across center line, asymmetric zones) | N5 §Terrain / Wiki "Setting up the Gaming Table" | **Layout implemented**: 3 big buildings + 10 low-cover pieces across centre (4× box + 4× oval mixed); asymmetric cover count (Blue zone 4 vs Red 2) | static geometry | manual |
 | Accessibility / rooftops — stairs/elevators | N5 §Terrain | Notmodeled (no stairs) | manual | manual |
 | Deployment rules | N5 Deployment (per mission) | `deployment` module: `axis Left / right`, depth 25, hide invite — | manual | manual |
 | Scenarios (Annihilation/Domination/Supplies/Firefight) | Wiki + v5.2 | None included; all objectives are blank (blank objective area) | manual | manual |
@@ -40,7 +40,7 @@ this matrix are Ironfield-automated; everything else is manual.
 | Roster / library / collection | — | Not used (manual faction-neutral table) | manual | manual |
 | Hub / sidebar UI | Ironfield docs (not N5) | `hub` heading "Skirmish hub"; menu [play, table-check, rules]; sidebar [measure, score, table-check, rules, home]; page "table-check": 3 toggles (Armies loaded / Mission chosen / Sides picked) + choice Mission size (Beginner/Standard/Large) + counter Rounds (1–3) | **automated** (native hub) | validated structurally by `tools/validate.py` (heading ≤64, menu 1–30, pages ≤12 with unique ids, controls ≤20, options 2–20, action pattern); not browser-verified (no shell browser) |
 | Engine version pin | Ironfield capabilities / docs | `engine` { apiVersion 1, minimumVersion 1.0.0-alpha.25 } | **automated** (native) | validated structurally by `tools/validate.py` (semver minimumVersion, apiVersion 1–65535); not browser-verified (browser checker not reachable) |
-| Game package size / limits | Ironfield budget (262144 B / ≤100 pieces / ≤600 parts / maxSideIn 240) | 37 pieces / 44 parts / 13 rigid bodies / 30,203 bytes; max table side 48 in | **automated** (validator checks all budgets) | `tools/validate.py` → PASS (2026-12-28); not browser-verified |
+| Game package size / limits | Ironfield budget (262144 B / ≤100 pieces / ≤600 parts / maxSideIn 240) | 43 pieces / 62 parts / 13 rigid bodies / 36,859 bytes; max table side 48 in | **automated** (validator checks all budgets) | `tools/validate.py` → PASS (2026-12-28); not browser-verified |
 
 ## N5 reading status (explicit)
 

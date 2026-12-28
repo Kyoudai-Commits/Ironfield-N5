@@ -16,24 +16,26 @@ git log --oneline -3 → e8de39e Initial commit (on branch arena/0a97de31-ironfi
 ### 2. Python build generator (`tools/build_game.py`) — real output
 ```
 python3 tools/build_game.py
-→ pieces: 37 | parts total: 44 | rigid bodies: 13 | bytes: 30203
+→ pieces: 43 | parts total: 62 | rigid bodies: 13 | bytes: 36859
 ```
 - `game.json` written at repo root, using `ironfield.community/1` format.
 - JSON is valid (`json.dump` / `json.load` — re-verified below).
-- ids unique; pattern `^[a-z][a-z0-9-]{0,47}$` confirmed for all 37 piece ids.
+- ids unique; pattern `^[a-z][a-z0-9-]{0,47}$` confirmed for all 43 piece ids.
 - Objective length 582 chars (≤1000); identity description 133 chars (≤180);
   title 31 chars; table display titles all ≤42.
 
 ### 3. Geometry vs the official `object.schema.json` (re-verified via `tools/validate.py`)
-- **Pawns (10)** — Sky Harvest `parts` pattern (cylinder base + cone + gem),
-  diameter 1.00 / 1.57 / 2.17 in matching silhouette classes S1/S2, S3, S4/S7.
+- **Pawns (16)** — Sky Harvest `parts` pattern (cylinder base + cone + gem),
+  full silhouette coverage S1–S8 per side: S1/S2 → 1.00 in, S3/S5/S6 → 1.57 in,
+  S4/S7 → 2.17 in, S8 → 2.76 in.
   Every part: x/y/z within `[-4, 4]`; width/height/depth within `[0.01, 5]`. ✓
 - **Ghost tokens (14)** — single cylinder part each, all within limits; ghost physics
   (body `ghost`, hull `circle`): 2× objectives + 2× reserves at 1.3–2.0 in, 10× state
   tokens at 1.1 in. ✓
 - **Big buildings (3) + low cover (10)** — `rigid` geometry pattern (docs example
-  pattern), box shapes, material `steel`/`stone`. rigid width/depth ≤ 240, height
-  ≤ 240. ✓
+  pattern), box shape for steel towers and square low cover; **oval** shape for 4
+  centre-band + zone-side low cover (elongated stone mounds — original design, not a
+  copied layout). rigid width/depth ≤ 240, height ≤ 240. ✓
 - **Physics** — every piece supplies the 6 required fields
   (`body`, `hull`, `mass`, `friction`, `bounce`, `drag`) per the conditional rule.
   Dynamic body pieces use the canonical Sky Harvest values
@@ -56,20 +58,20 @@ python3 tools/build_game.py
 - `design.players` = 2 (1–6) ✓; `simulation.mode` = `tabletop` (enum
   tabletop/realistic/custom) ✓; `floor` = `felt` (enum custom/wood/steel/stone/
   rubber/plastic/glass/ice/felt) ✓
-- Budget: 37 pieces ≤ 100 ✓; 44 parts ≤ 600 ✓; largest diameter 6 in ≤ 240 ✓;
-  manifest 30,203 bytes ≤ 262,144 ✓
+- Budget: 43 pieces ≤ 100 ✓; 62 parts ≤ 600 ✓; largest diameter 6 in ≤ 240 ✓;
+  manifest 36,859 bytes ≤ 262,144 ✓
 
 ### 4. Static schema validation (`tools/validate.py`) — real output
 (extended to cover `hub`, `engine`, `tableDisplays` and `design`)
 ```
 python3 tools/validate.py
-→ manifest: 30203 bytes (budget 262144)
-pieces: 37 (limit 400) · parts: 44 (limit 600) · bytes: 30203 (limit 262144)
+→ manifest: 36859 bytes (budget 262144)
+pieces: 43 (limit 400) · parts: 62 (limit 600) · bytes: 36859 (limit 262144)
 ✅ game.json passes every constraint checked against the official schema
 ```
 
 ### 5. Static layout preview (`tools/preview.py`)
-- `docs/preview.svg` rendered and read back — 37 pieces visible, deploy zones
+- `docs/preview.svg` rendered and read back — 43 pieces visible (16 pawns incl. S5/S6/S8; oval covers shown as mounds), deploy zones
   drawn first, then pieces on top, centre line marked, BLUE/RED legends.
 - The deploy zone rects are drawn before pieces; no clipping of the piece tray.
 
@@ -97,7 +99,7 @@ python3 -c "import json; d=json.load(open('/home/user/Ironfield-N5/game.json'));
 ```
 Then, in the browser:
 1. Import `game.json` via **My Games → Create a game → Import game.json**.
-2. Open Playtest — confirm all 37 pieces render, blue/red zones are distinct, and the table displays read.
+2. Open Playtest — confirm all 43 pieces render (16 pawns incl. S5/S6/S8), blue/red zones are distinct, and the table displays read.
 3. Set the module toggles if any fail to import — fall back to simpler modules and re-test.
 4. Confirm ghost tokens pass through other pieces.
 

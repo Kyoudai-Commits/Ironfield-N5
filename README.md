@@ -7,8 +7,8 @@ This is an original, faction-neutral, mission-neutral two-player table for
 **Infinity N5** on the [Ironfield](https://playironfield.com/) virtual tabletop
 platform. Players bring their own armies, their own stand-ins, and the official
 mission they choose. The board is an original sci-fi urban layout — 3 big buildings
-in a broken line across the centre, 10 low cover pieces, 10 silhouette-class
-stand-ins, and a ghost-token tray. No Corvus Belli art, rules text, mission text,
+in a broken line across the centre, 10 low-cover pieces, a full set of
+silhouette-class stand-ins (S1–S8 per side), and a ghost-token tray. No Corvus Belli art, rules text, mission text,
 or TTS Workshop assets are included.
 
 ## What's inside
@@ -32,7 +32,7 @@ or TTS Workshop assets are included.
 - **Platform:** Ironfield virtual tabletop — `ironfield.community/1` manifest (the canonical exported package format).
 - **Engine:** 1.0.0-alpha.25 (from official `capabilities.json`).
 - **Manifest budget:** 262,144 bytes · 100 pieces · 600 parts · max sideIn 240.
-- **This package:** 37 pieces · 44 parts · 13 rigid bodies · hub home screen · ~30.2 KB manifest — comfortably inside budget.
+- **This package:** 43 pieces · 62 parts · 13 rigid bodies · hub home screen · ~36.9 KB manifest — comfortably inside budget.
 
 ## Installation
 

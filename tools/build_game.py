@@ -22,12 +22,15 @@ def building(pid, label, x, y, d, height, material="steel"):
         "colour": "#3d4d61"
     }
 
-def cover(pid, label, x, y, d):
+def cover(pid, label, x, y, d, shape="box", depth=None, height=1.15):
+    # Low cover: original rigid geometry. "box" = square wall, "oval" = elongated
+    # low mound (width x depth; rounded silhouette, not a copied mod shape).
+    depth = depth or d
     return {
         "id": pid, "label": label, "team": "neutral", "shape": "tower",
         "diameterIn": d, "xIn": x, "yIn": y,
         "physics": physics("anchored", "box"),
-        "rigid": {"shape": "box", "width": d, "height": 1.15, "depth": d,
+        "rigid": {"shape": shape, "width": d, "height": height, "depth": depth,
                   "material": "stone"},
         "colour": "#8a6f4d"
     }
@@ -77,13 +80,13 @@ pieces.append(building("tower-south", "Tower South", 24, 35, 5.5, 3.8))
 # --- Low cover, centre band (fire lanes between the buildings) ---
 pieces.append(cover("cover-1", "Cover 1", 16, 18, 3))
 pieces.append(cover("cover-2", "Cover 2", 32, 19, 3))
-pieces.append(cover("cover-3", "Cover 3", 17, 30, 3))
-pieces.append(cover("cover-4", "Cover 4", 31, 30, 3))
+pieces.append(cover("cover-3", "Cover 3", 17, 30, 3, shape="oval", depth=1.9, height=1.0))
+pieces.append(cover("cover-4", "Cover 4", 31, 30, 3, shape="oval", depth=1.5, height=1.3))
 
 # --- Low cover, blue deploy zone (more cover for the blue side) ---
-pieces.append(cover("cover-5", "Zone cover B1", 6, 8, 1.8))
+pieces.append(cover("cover-5", "Zone cover B1", 6, 8, 1.8, shape="oval", depth=1.3, height=1.0))
 pieces.append(cover("cover-6", "Zone cover B2", 9, 18, 1.8))
-pieces.append(cover("cover-7", "Zone cover B3", 5.5, 34, 1.8))
+pieces.append(cover("cover-7", "Zone cover B3", 5.5, 34, 1.8, shape="oval", depth=1.3, height=1.0))
 pieces.append(cover("cover-8", "Zone cover B4", 10, 41, 1.8))
 # --- Low cover, red deploy zone (fewer cover pieces) ---
 pieces.append(cover("cover-9", "Zone cover R1", 42, 9, 1.8))
@@ -95,7 +98,7 @@ RED_GEM = "#ffb08c"
 # blue side, S1/S2/S3/S4/S7
 pieces.append(pawn("blue-s1a", "Blue 1 · S1", "blue", 5.5, 14, 1.0, BLUE_GEM))
 pieces.append(pawn("blue-s1b", "Blue 2 · S2", "blue", 5.5, 22, 1.0, BLUE_GEM))
-pieces.append(pawn("blue-s3", "Blue 3 · S3", "blue", 9, 19, 1.57, BLUE_GEM))
+pieces.append(pawn("blue-s3", "Blue 3 · S3", "blue", 7.5, 21, 1.57, BLUE_GEM))
 pieces.append(pawn("blue-s4", "Blue 4 · S4", "blue", 6, 40, 2.17, BLUE_GEM))
 pieces.append(pawn("blue-s7", "Blue 5 · S7", "blue", 10, 26, 2.17, BLUE_GEM))
 # red side
@@ -104,6 +107,14 @@ pieces.append(pawn("red-s1b", "Red 2 · S2", "red", 42.5, 22, 1.0, RED_GEM))
 pieces.append(pawn("red-s3", "Red 3 · S3", "red", 39, 19, 1.57, RED_GEM))
 pieces.append(pawn("red-s4", "Red 4 · S4", "red", 43, 40, 2.17, RED_GEM))
 pieces.append(pawn("red-s7", "Red 5 · S7", "red", 38, 26, 2.17, RED_GEM))
+
+# --- Fuller silhouette coverage: S5/S6 (40mm base) and S8 (70mm base) ---
+pieces.append(pawn("blue-s5", "Blue 6 · S5", "blue", 4.5, 26, 1.57, BLUE_GEM))
+pieces.append(pawn("blue-s6", "Blue 7 · S6", "blue", 7.5, 32, 1.57, BLUE_GEM))
+pieces.append(pawn("blue-s8", "Blue 8 · S8", "blue", 3.5, 15, 2.76, BLUE_GEM))
+pieces.append(pawn("red-s5", "Red 6 · S5", "red", 43.5, 26, 1.57, RED_GEM))
+pieces.append(pawn("red-s6", "Red 7 · S6", "red", 40.5, 32, 1.57, RED_GEM))
+pieces.append(pawn("red-s8", "Red 8 · S8", "red", 44.5, 15, 2.76, RED_GEM))
 
 # --- Ghost tokens (bottom tray; generic mission-neutral state markers) ---
 pieces.append(ghost("ghost-objective-a", "Objective A", 5, 45.5, 2.0, "#ffd36d"))

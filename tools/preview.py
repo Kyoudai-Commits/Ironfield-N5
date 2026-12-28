@@ -21,12 +21,21 @@ for p in g["pieces"]:
     team = p.get("team", "neutral")
     if shape == "tower":
         if team == "neutral":
+            rigid = p.get("rigid", {})
+            material = rigid.get("material", "steel")
             colour = p.get("colour", "#3d4d61")
-            h = p["rigid"]["height"] if p.get("rigid") else 4
-            roof_h = min(0.4 * scale, 30)
-            parts.append(f'''<rect x="{x-r}" y="{y - 0.62 * h * scale}" width="{d}" height="{0.72 * h * scale}" rx="2" fill="{colour}" stroke="#222" stroke-width="1"/>''')
-            parts.append(f'''<rect x="{x-r+2}" y="{y - 0.62 * h * scale - roof_h}" width="{d-4}" height="{roof_h}" rx="2" fill="#2e3a49" stroke="#222" stroke-width="1"/>''')
-            parts.append(f'''<rect x="{x-r}" y="{y - 0.06*scale}" width="{d}" height="{0.18*scale}" rx="2" fill="#1f2733"/>''')
+            h = rigid.get("height", 4) if rigid else 4
+            if rigid.get("shape") == "oval":
+                # elongated low cover mound (no roof — low cover, not a building)
+                parts.append(f'<ellipse cx="{x}" cy="{y}" rx="{d/2}" ry="{d * 0.42}" fill="{colour}" stroke="#222" stroke-width="1"/>')
+            elif material == "stone":
+                # low cover wall — no roof cap
+                parts.append(f'<rect x="{x-r}" y="{y - 0.55 * h * scale}" width="{d}" height="{0.62 * h * scale}" rx="3" fill="{colour}" stroke="#222" stroke-width="1"/>')
+            else:
+                roof_h = min(0.4 * scale, 30)
+                parts.append(f'''<rect x="{x-r}" y="{y - 0.62 * h * scale}" width="{d}" height="{0.72 * h * scale}" rx="2" fill="{colour}" stroke="#222" stroke-width="1"/>''')
+                parts.append(f'''<rect x="{x-r+2}" y="{y - 0.62 * h * scale - roof_h}" width="{d-4}" height="{roof_h}" rx="2" fill="#2e3a49" stroke="#222" stroke-width="1"/>''')
+                parts.append(f'''<rect x="{x-r}" y="{y - 0.06*scale}" width="{d}" height="{0.18*scale}" rx="2" fill="#1f2733"/>''')
         parts.append(f'<text x="{x}" y="{y+2}" text-anchor="middle" font-size="9" fill="#e8e3c4" font-family="monospace">{esc(p["label"])}</text>')
     elif shape == "pawn":
         gem = "#93dbff" if team == "blue" else "#ffb08c"
@@ -53,7 +62,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 <rect x="0" y="0" width="{W}" height="{H}" fill="#232a33"/>
 <rect x="20" y="20" width="{tw*scale}" height="{td*scale}" fill="#39424f" stroke="#5e6b7a" stroke-width="2"/>
 {''.join(parts)}
-<text x="20" y="{H-8}" font-size="10" fill="#9aa6b2" font-family="monospace">Ironfield N5 — Neutral Skirmish · 48 × 48 in · official layout advice (broken line, gaps <10 in, asymmetric zones). Original fan project — not an official Corvus Belli asset.</text>
+<text x="20" y="{H-8}" font-size="10" fill="#9aa6b2" font-family="monospace">{esc("Ironfield N5 — Neutral Skirmish · 48 × 48 in · official layout advice (broken line, gaps <10 in, asymmetric zones). Original fan project — not an official Corvus Belli asset.")}</text>
 </svg>'''
 
 with open("docs/preview.svg", "w") as fh:
