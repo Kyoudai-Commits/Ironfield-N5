@@ -16,15 +16,15 @@ git log --oneline -3 → e8de39e Initial commit (on branch arena/0a97de31-ironfi
 ### 2. Python build generator (`tools/build_game.py`) — real output
 ```
 python3 tools/build_game.py
-→ pieces: 33 | parts total: 40 | rigid bodies: 13 | bytes: 26389
+→ pieces: 37 | parts total: 44 | rigid bodies: 13 | bytes: 28967
 ```
 - `game.json` written at repo root, using `ironfield.community/1` format.
 - JSON is valid (`json.dump` / `json.load` — re-verified below).
-- ids unique; pattern `^[a-z][a-z0-9-]{0,47}$` confirmed for all 33 piece ids.
-- Objective length 452 chars (≤1000); identity description 133 chars (≤180);
+- ids unique; pattern `^[a-z][a-z0-9-]{0,47}$` confirmed for all 37 piece ids.
+- Objective length 582 chars (≤1000); identity description 133 chars (≤180);
   title 31 chars; table display titles all ≤42.
 
-### 3. Geometry vs the official `object.schema.json` (re-verified)
+### 3. Geometry vs the official `object.schema.json` (re-verified via `tools/validate.py`)
 - **Pawns (10)** — Sky Harvest `parts` pattern (cylinder base + cone + gem),
   diameter 1.00 / 1.57 / 2.17 in matching silhouette classes S1/S2, S3, S4/S7.
   Every part: x/y/z within `[-4, 4]`; width/height/depth within `[0.01, 5]`. ✓
@@ -55,11 +55,19 @@ python3 tools/build_game.py
 - `design.players` = 2 (1–6) ✓; `simulation.mode` = `tabletop` (enum
   tabletop/realistic/custom) ✓; `floor` = `felt` (enum custom/wood/steel/stone/
   rubber/plastic/glass/ice/felt) ✓
-- Budget: 33 pieces ≤ 100 ✓; 40 parts ≤ 600 ✓; largest diameter 6 in ≤ 240 ✓;
-  manifest 26,389 bytes ≤ 262,144 ✓
+- Budget: 37 pieces ≤ 100 ✓; 44 parts ≤ 600 ✓; largest diameter 6 in ≤ 240 ✓;
+  manifest 28,967 bytes ≤ 262,144 ✓
+
+### 4. Static schema validation (`tools/validate.py`) — real output
+```
+python3 tools/validate.py
+→ manifest: 28967 bytes (budget 262144)
+pieces: 37 (limit 400) · parts: 44 (limit 600) · bytes: 28967 (limit 262144)
+✅ game.json passes every constraint checked against the official schema
+```
 
 ### 5. Static layout preview (`tools/preview.py`)
-- `docs/preview.svg` rendered and read back — 33 pieces visible, deploy zones
+- `docs/preview.svg` rendered and read back — 37 pieces visible, deploy zones
   drawn first, then pieces on top, centre line marked, BLUE/RED legends.
 - The deploy zone rects are drawn before pieces; no clipping of the piece tray.
 
@@ -87,7 +95,7 @@ python3 -c "import json; d=json.load(open('/home/user/Ironfield-N5/game.json'));
 ```
 Then, in the browser:
 1. Import `game.json` via **My Games → Create a game → Import game.json**.
-2. Open Playtest — confirm all 33 pieces render, blue/red zones are distinct, and the table displays read.
+2. Open Playtest — confirm all 37 pieces render, blue/red zones are distinct, and the table displays read.
 3. Set the module toggles if any fail to import — fall back to simpler modules and re-test.
 4. Confirm ghost tokens pass through other pieces.
 

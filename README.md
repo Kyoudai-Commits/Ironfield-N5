@@ -15,8 +15,9 @@ or TTS Workshop assets are included.
 
 | File / folder | What it is |
 | --- | --- |
-| `game.json` | The Ironfield package — canonical `ironfield.community/1` format (hand-checked against the official manifest + object schema; see `docs/test-report.md`). |
-| `tools/build_game.py` | Generator that produced `game.json`. Edit + re-run to change the board. |
+| `game.json` | The Ironfield package — canonical `ironfield.community/1` format (validated against the official manifest + object schema; see `docs/test-report.md`). |
+| `tools/build_game.py` | Generator that produced `game.json` (edit + re-run to change the board). |
+| `tools/validate.py` | Static validator that enforces every schema constraint (enums, ranges, patterns, required fields, caps). Fails hard on any violation. |
 | `tools/preview.py` | Renders `docs/preview.svg` — a static, original SVG of the layout. |
 | `docs/preview.svg` | Static layout preview (original; drawn from piece data). |
 | `docs/rules-coverage.md` | N5 feature → Ironfield implementation → automated vs manual → status. |
@@ -30,7 +31,7 @@ or TTS Workshop assets are included.
 - **Platform:** Ironfield virtual tabletop — `ironfield.community/1` manifest (the canonical exported package format).
 - **Engine:** 1.0.0-alpha.25 (from official `capabilities.json`).
 - **Manifest budget:** 262,144 bytes · 100 pieces · 600 parts · max sideIn 240.
-- **This package:** 33 pieces · 40 parts · 13 rigid bodies · ~26.4 KB manifest — comfortably inside budget.
+- **This package:** 37 pieces · 44 parts · 13 rigid bodies · ~29.0 KB manifest — comfortably inside budget.
 
 ## Installation
 
@@ -57,7 +58,19 @@ counter, token counter, turn tracker, terrain collision, measurement, object cop
 deployment ghosts. **Manual (by players / at the table):** initiative, orders, state
 tokens, dice, combat, all mission scoring and rulings. See `docs/rules-coverage.md`.
 
-## Not included
+## Adjusting for other missions
+
+The table is the official Standard 48×48 reference. To adapt it:
+
+- **Beginner (24×32)** — edit `table.widthIn`/`depthIn` to 24×32, trim pieces, and
+  move the pawn stand-ins into the deploy zone (or add objectives for a 150-pt game).
+- **Raid / Intermediate (32×48)** — set `table.widthIn`/`depthIn` to 32×48, move the
+  buildings and cover toward the centre band.
+- **Large (48×48, 400 pts)** — current default; increase the stand-in count and add a
+  couple more low-cover pieces.
+
+Every piece lives in `game.json → pieces[]`; edit `tools/build_game.py` and re-run
+`python3 tools/build_game.py` to keep the file regenerable.
 
 - No official N5 rules text, mission, Army profiles, or token art.
 - No faction names, Corvus Belli logos, or official miniatures.

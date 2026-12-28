@@ -105,17 +105,21 @@ pieces.append(pawn("red-s3", "Red 3 · S3", "red", 39, 19, 1.57, RED_GEM))
 pieces.append(pawn("red-s4", "Red 4 · S4", "red", 43, 40, 2.17, RED_GEM))
 pieces.append(pawn("red-s7", "Red 5 · S7", "red", 38, 26, 2.17, RED_GEM))
 
-# --- Ghost tokens (top-left tray, bottom edge of table) ---
-pieces.append(ghost("ghost-objective-a", "Objective A", 8, 45.5, 2.0, "#ffd36d"))
-pieces.append(ghost("ghost-objective-b", "Objective B", 12, 45.5, 2.0, "#ffd36d"))
-pieces.append(ghost("ghost-reserve-blue", "Reserve — Blue", 4, 45.5, 1.3, "#3fa9e0"))
-pieces.append(ghost("ghost-reserve-red", "Reserve — Red", 16, 45.5, 1.3, "#e0573f"))
-pieces.append(ghost("ghost-order", "Order", 20, 45.5, 1.1, "#9aa6b2"))
-pieces.append(ghost("ghost-wound", "Wound", 24, 45.5, 1.1, "#e06565"))
-pieces.append(ghost("ghost-prone", "Prone", 28, 45.5, 1.1, "#5fae8d"))
-pieces.append(ghost("ghost-impetuous", "Impetuous", 32, 45.5, 1.1, "#e0a04d"))
-pieces.append(ghost("ghost-lt", "Lt Order", 36, 45.5, 1.1, "#e8e3c4"))
-pieces.append(ghost("ghost-tactical", "Tactical", 40, 45.5, 1.1, "#b08ad4"))
+# --- Ghost tokens (bottom tray; generic mission-neutral state markers) ---
+pieces.append(ghost("ghost-objective-a", "Objective A", 5, 45.5, 2.0, "#ffd36d"))
+pieces.append(ghost("ghost-objective-b", "Objective B", 9.5, 45.5, 2.0, "#ffd36d"))
+pieces.append(ghost("ghost-reserve-blue", "Reserve — Blue", 13, 45.5, 1.3, "#3fa9e0"))
+pieces.append(ghost("ghost-reserve-red", "Reserve — Red", 16.5, 45.5, 1.3, "#e0573f"))
+pieces.append(ghost("ghost-order", "Order", 19.5, 45.5, 1.1, "#9aa6b2"))
+pieces.append(ghost("ghost-wound", "Wound", 22.5, 45.5, 1.1, "#e06565"))
+pieces.append(ghost("ghost-prone", "Prone", 25.5, 45.5, 1.1, "#5fae8d"))
+pieces.append(ghost("ghost-impetuous", "Impetuous", 28.5, 45.5, 1.1, "#e0a04d"))
+pieces.append(ghost("ghost-lt", "Lt Order", 31.5, 45.5, 1.1, "#e8e3c4"))
+pieces.append(ghost("ghost-tactical", "Tactical", 34.5, 45.5, 1.1, "#b08ad4"))
+pieces.append(ghost("ghost-power", "Power-Up", 38, 45.5, 1.1, "#7ac2e0"))
+pieces.append(ghost("ghost-camo", "Camo", 41, 45.5, 1.1, "#5fae8d"))
+pieces.append(ghost("ghost-stun", "Stun", 44, 45.5, 1.1, "#f4e04d"))
+pieces.append(ghost("ghost-retreat", "Retreat!", 46.5, 45.5, 1.1, "#e05f5f"))
 
 game = {
     "format": "ironfield.community/1",
@@ -126,11 +130,7 @@ game = {
     "licence": "MIT",
     "objective": (
         "Faction- and mission-neutral Infinity N5 table. Players bring their own armies "
-        "and the official mission they choose. Buildings and low cover are fixed terrain; "
-        "the blue deploy zone has more cover than the red (asymmetric battlefield, per "
-        "official N5 layout advice). Ghost markers pass through pieces. Automated: camera, "
-        "lobby, turns, score, tokens, measurement, sight, deployment, object copies. "
-        "Manual: initiative, orders, states, dice and all combat."
+        "and the official mission they choose. Ghost markers pass through pieces — they are generic state markers for the table (objective A/B, reserves, orders, wound, prone, impetuous, power-up, camo, stun, retreat) — not official token art. Buildings and low cover are fixed; the blue deploy zone has more cover than the red (per official N5 layout advice). Automated: camera, lobby, turns, score, tokens, measurement, sight, deployment, object copies. Manual: initiative, orders, states, dice and all combat."
     ),
     "table": {"widthIn": 48, "depthIn": 48, "surface": "slate", "movement": "move"},
     "pieces": pieces,
