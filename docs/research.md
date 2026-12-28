@@ -108,14 +108,14 @@ rules for the current build, exact physics default values at runtime, and whethe
 
 ## 3. TTS Workshop references — what was checked (never downloaded)
 
-### Infinity leads (pre-existing; the 7-item user-provided batch is in the section below)
+### Infinity leads (pre-existing; the user-provided batches are in the sections below)
 
 | Title | Creator / page | ID | Size | Notes | Date | Rating |
 | --- | --- | --- | --- | --- | --- | --- |
-| "Infinity the Game — customized" | steamcommunity.com page | `3424573453` | 3.28MB | Anatomy, no model/rules assets — minimal comments — the most relevant main N5 table. **Lead only; not reused.** | Feb 2025 → Mar 2025 | — |
-| "Infinity" main mod | steamcommunity.com page | `2986970635` | 3.28MB | 2D spin-off — Azrael style — 35 notes / 83 ratings / 9 comments — continuation of Azrael/TheWarof1812/Whyrocknodie | Jun 2023 → Apr 2026 | — |
-| "Infinity" model pack | steamcommunity.com page | `2987737442` | 21.99MB | 2D additive — 62 notes / 46 ratings / 3 comments | Jun 11 2023 → Sep 26 2025 | — |
-| "Infinity N5 — 3D models by the French TTS community" | steamcommunity.com page | (not fetched) | — | Steam search listing — **UNVERIFIED; not fetch_page'd.** | — | — |
+| "Infinity the Game — customized" | steamcommunity.com page | `3424573453` | 3.28MB | Geometry reference, no model/rules assets — minimal comments — the closest pre-existing lead to a main N5 table. **Lead only; not reused.** | Feb 2025 → Mar 2025 | — |
+| "Infinity the Game" (main mod) | steamcommunity.com page | `2986970635` | 3.284 MB | Game (Miniature Games, Low Complexity, 2 players, Dice + Figurines, English) — 83 ratings (4★) / 9 comments / 35 notes — continuation of the original mod by Azrael/TheWarof1812/Whyrocknodie; comments reference N4/CodeOne-era rule references — **N5 evidence: title only; not N5-specific. Lead only, not reused.** | Jun 9 2023 → Apr 26 (as shown) | — |
+| "Infinity the Game — Models" (model pack) | steamcommunity.com page | `2987737442` | 21.986 MB | Objects (Figurines, 2 players, English) — 46 ratings (4★) / 3 comments / 62 notes — 2D additive model pack for the main mod; comments ask about 2D — **N5 evidence: title only. Lead only, not reused.** | Jun 11 2023 → Sep 26 (as shown) | — |
+| "Infinity N5 — 3D models by the French TTS community" | steamcommunity.com page | `3809626901` | 2.164 MB | Game (Low Complexity, English) — not enough ratings / 0 comments / 42 Change Notes — description: "Thanks to Alpharius and TeralFox" — **N5 evidence: title only; no details beyond it. Lead only, not reused.** | Sep 28 → Dec 8 (as shown) | — |
 
 ### Non-Infinity leads (reference only, not reused)
 
@@ -125,7 +125,7 @@ rules for the current build, exact physics default values at runtime, and whethe
 | "ForceOrg" | steamcommunity.com page | `3859562448` | 40k-style — NOT Infinity |
 
 
-### Workshop leads — user-provided batch (verified 2026-12-28; leads only)
+### Workshop leads — user-provided first batch (verified 2026-12-28; leads only)
 
 | # | Title | Creator | ID | Type | N5 evidence | Ratings | Posted → Updated | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -136,6 +136,19 @@ rules for the current build, exact physics default values at runtime, and whethe
 | 5 | "3D infinity miniatures Project" | community (author not shown) | `2087805624` | 3D miniature model project | CodeOne-era (not N5) — no N5-specific evidence | 213 ratings (5★) | May 6 2020 → May 17 2024 | 17.06 MB; 39 comments / 315 notes; abandoned after May 2024 |
 | 6 | "Micro Art Studio Infinity Terrain" | Perzan (author) + Zulu_Saurer | `2228374769` | Terrain / components | N5-era terrain (Infinity the Game / Kokkyo / District 5 tags) | not enough ratings | Sep 13 2020 → Jan 15 | 4.62 MB; 4 comments / 57 notes; Perzan comments suggest the assets should be mostly fixed |
 | 7 | "Infinity the Game — objective markers" | author not shown | `2037844758` | Custom models / templates | not N5-specific | not enough ratings | Mar 27 2020 → Mar 27 2020 | 9.79 KB; 0 comments / 2 notes |
+
+### Workshop leads — user-provided second batch (verified 2026-12-28; leads only)
+
+The user re-provided two previously characterized leads (items 1–2, both already listed in the pre-existing table above) plus four new ones (items 3–6). Recorded for metadata reference only — no downloads, no extraction, no reuse of any asset.
+
+| # | Title | Creator | ID | Type | N5 evidence | Ratings | Posted → Updated | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | "Infinity the Game" | Continuation of the Azrael / TheWarof1812 / Whyrocknodie mod lineage (per page description) | `2986970635` | Game | Comments reference N4/CodeOne-era rule references (e.g. N4 missing links; CodeOne working) — **not N5-specific** | 83 ratings (4★) | Jun 9 2023 → Apr 26 (as shown) | 3.284 MB; 9 comments / 35 notes; models live in `2987737442` — re-provided by the user; already characterized above |
+| 2 | "Infinity the Game - Models" | Same lineage; not shown in fetched content | `2987737442` | Objects | **Title only** — no N5-specific evidence | 46 ratings (4★) | Jun 11 2023 → Sep 26 (as shown) | 21.986 MB; 3 comments / 62 notes; 2D-asks-for-2D comments; additive load into the main mod |
+| 3 | "Infinity Maps by TheMachine" | The_Machine (per description) | `3639395517` | Map | **Title only** — description says maps are built from TTS Infinity mod assets; no N5-specific evidence | Not enough ratings | Jan 4 → Oct 31 (as shown) | 6.007 MB; 1 comment / 11 notes; maps grow over time; comment: "some of the maps look great :>" |
+| 4 | "Infinity N5 - 3D models by the French TTS community" | French TTS community — description thanks Alpharius and TeralFox | `3809626901` | Game | **Title only** — N5-named; no N5 details in description beyond a thanks | Not enough ratings | Sep 28 → Dec 8 (as shown) | 2.164 MB; 0 comments / 42 Change Notes — the most N5-titled of this batch, but evidence is the title alone |
+| 5 | "Infinity Terrain Kit" | Not shown in fetched content | `3830393982` | Terrain kit (tags: Terrain, Wargame, Infinity, Miniatures) | Infinity-tagged; 48"×48" scale — **no N5-specific evidence** | Not enough ratings | Oct 30 → Oct 31 (as shown) | 8.360 MB; 0 comments / 4 Change Notes; six sets (Building Kit, City, Park City, Armory, Alcazaba, Xiguan) + Scatter/Neon/Objective Rooms/Mission Objectives; fan-made, not affiliated with Corvus Belli (per its own description) — layout inspiration at most, not a copy |
+| 6 | "Infinity the game terrain by Ktulhuist09" | Ktulhuist09 (per title/description) | `3091827783` | Map | Infinity-tagged; **no N5-specific evidence** — minimal description ("Terrain by ktulhuist09") | Not enough ratings | Nov 22 2023 → Dec 12 (as shown) | 6.341 MB; 1 comment / 151 Change Notes; comment: "I like container city :> and nice anime background" |
 
 **Records only — no assets are downloaded, extracted, reused, or redistributed.**
 The Workshop pages are cited as metadata references; the files themselves are not linked or used.

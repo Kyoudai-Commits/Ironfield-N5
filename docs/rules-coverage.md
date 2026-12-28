@@ -27,7 +27,7 @@ this matrix are Ironfield-automated; everything else is manual.
 | Score | N5 §Outcomes — Objective Points + Victory Points | `score` module (mission score, target 0, start 0) + blank tableDisplays | manual | manual |
 | Round / turn tracking | N5 §Game Summary | `turns` module `rounds=3`, `enforce=false` | **automated** (turn arrows; rounds advance manually) | manual |
 | Generic initiative / order tracking | N5 §Phases (not verified) | `tokens` module (orders) — generic | **automated** (token count) | manual |
-| Ghost / token pieces (wound, prone, impetuous, Lt Order, Tactical, objective A/B, reserves) | N5 §Game States + Glossary | Ghost physics + 10 ghost pieces | **automated** (physics/ghost state) | manual |
+| Ghost / token pieces (wound, prone, impetuous, Lt Order, Tactical, objective A/B, reserves, power, camo, stun, retreat) | N5 §Game States + Glossary | Ghost physics + 14 ghost tokens (2× objectives A/B at d2.0 in, 2× reserves at d1.3 in, 10× state tokens at d1.1 in) | **automated** (physics/ghost state) | manual |
 | Scoreboard targets | N5 §Outcomes | `score` module target 0 + blank tableDisplays | manual | manual |
 | Army budget | N5 §Army (not verified) | `army.budget=300`, `enforce=false` | not enforced | manual |
 | N5.3 changes: Spec-Ops/Tacball, CLIMB/partial-cover, Berserk, Firewall, Kobra Pistol, Trench-Hammer, Dodge, PARA, Speedball, Aerial, Impetuous, Minelayer, Cyberplug, Protheion, Strategos L2, Super-Jump, Deployable Cover, Hacking Devices, Camouflaged, Null-state, Breaker Sniper Rifle / AP Red Fury / AP Thunderbolt | N5.3 blog | Not modeled | manual | manual |
@@ -38,6 +38,9 @@ this matrix are Ironfield-automated; everything else is manual.
 | Camera / environment / grid | — | camera + environment modules (top view, zoom 1, grid, slate mat) | **automated** (in-game UI) | manual |
 | Object copies | — | `objects.copies = 10` | **automated** (in-game) | manual |
 | Roster / library / collection | — | Not used (manual faction-neutral table) | manual | manual |
+| Hub / sidebar UI | Ironfield docs (not N5) | `hub` heading "Skirmish hub"; menu [play, table-check, rules]; sidebar [measure, score, table-check, rules, home]; page "table-check": 3 toggles (Armies loaded / Mission chosen / Sides picked) + choice Mission size (Beginner/Standard/Large) + counter Rounds (1–3) | **automated** (native hub) | validated structurally by `tools/validate.py` (heading ≤64, menu 1–30, pages ≤12 with unique ids, controls ≤20, options 2–20, action pattern); not browser-verified (no shell browser) |
+| Engine version pin | Ironfield capabilities / docs | `engine` { apiVersion 1, minimumVersion 1.0.0-alpha.25 } | **automated** (native) | validated structurally by `tools/validate.py` (semver minimumVersion, apiVersion 1–65535); not browser-verified (browser checker not reachable) |
+| Game package size / limits | Ironfield budget (262144 B / ≤100 pieces / ≤600 parts / maxSideIn 240) | 37 pieces / 44 parts / 13 rigid bodies / 30,203 bytes; max table side 48 in | **automated** (validator checks all budgets) | `tools/validate.py` → PASS (2026-12-28); not browser-verified |
 
 ## N5 reading status (explicit)
 

@@ -28,8 +28,9 @@ python3 tools/build_game.py
 - **Pawns (10)** — Sky Harvest `parts` pattern (cylinder base + cone + gem),
   diameter 1.00 / 1.57 / 2.17 in matching silhouette classes S1/S2, S3, S4/S7.
   Every part: x/y/z within `[-4, 4]`; width/height/depth within `[0.01, 5]`. ✓
-- **Ghost tokens (10)** — single cylinder part, all within limits; ghost physics
-  (body `ghost`, hull `circle`). ✓
+- **Ghost tokens (14)** — single cylinder part each, all within limits; ghost physics
+  (body `ghost`, hull `circle`): 2× objectives + 2× reserves at 1.3–2.0 in, 10× state
+  tokens at 1.1 in. ✓
 - **Big buildings (3) + low cover (10)** — `rigid` geometry pattern (docs example
   pattern), box shapes, material `steel`/`stone`. rigid width/depth ≤ 240, height
   ≤ 240. ✓
