@@ -20,6 +20,7 @@ or TTS Workshop assets are included.
 | `tools/validate.py` | Static validator that enforces every schema constraint (enums, ranges, patterns, required fields, caps). Fails hard on any violation. |
 | `tools/preview.py` | Renders `docs/preview.svg` — a static, original SVG of the layout. |
 | `docs/preview.svg` | Static layout preview (original; drawn from piece data). |
+| Hub (in `game.json`) | Home screen: "Table check" page with toggles (Armies loaded / Mission chosen / Sides picked), a Mission-size choice (Beginner / Standard / Large) and a Rounds counter. |
 | `docs/rules-coverage.md` | N5 feature → Ironfield implementation → automated vs manual → status. |
 | `docs/research.md` | Full source log: Ironfield schema, official N5 rules, TTS Workshop leads. |
 | `docs/assets-and-licenses.md` | Original asset inventory + licenses. Excludes official/Workshop material. |
@@ -31,7 +32,7 @@ or TTS Workshop assets are included.
 - **Platform:** Ironfield virtual tabletop — `ironfield.community/1` manifest (the canonical exported package format).
 - **Engine:** 1.0.0-alpha.25 (from official `capabilities.json`).
 - **Manifest budget:** 262,144 bytes · 100 pieces · 600 parts · max sideIn 240.
-- **This package:** 37 pieces · 44 parts · 13 rigid bodies · ~29.0 KB manifest — comfortably inside budget.
+- **This package:** 37 pieces · 44 parts · 13 rigid bodies · hub home screen · ~30.2 KB manifest — comfortably inside budget.
 
 ## Installation
 

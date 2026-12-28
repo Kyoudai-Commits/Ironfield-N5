@@ -16,7 +16,7 @@ git log --oneline -3 → e8de39e Initial commit (on branch arena/0a97de31-ironfi
 ### 2. Python build generator (`tools/build_game.py`) — real output
 ```
 python3 tools/build_game.py
-→ pieces: 37 | parts total: 44 | rigid bodies: 13 | bytes: 28967
+→ pieces: 37 | parts total: 44 | rigid bodies: 13 | bytes: 30203
 ```
 - `game.json` written at repo root, using `ironfield.community/1` format.
 - JSON is valid (`json.dump` / `json.load` — re-verified below).
@@ -56,13 +56,14 @@ python3 tools/build_game.py
   tabletop/realistic/custom) ✓; `floor` = `felt` (enum custom/wood/steel/stone/
   rubber/plastic/glass/ice/felt) ✓
 - Budget: 37 pieces ≤ 100 ✓; 44 parts ≤ 600 ✓; largest diameter 6 in ≤ 240 ✓;
-  manifest 28,967 bytes ≤ 262,144 ✓
+  manifest 30,203 bytes ≤ 262,144 ✓
 
 ### 4. Static schema validation (`tools/validate.py`) — real output
+(extended to cover `hub`, `engine`, `tableDisplays` and `design`)
 ```
 python3 tools/validate.py
-→ manifest: 28967 bytes (budget 262144)
-pieces: 37 (limit 400) · parts: 44 (limit 600) · bytes: 28967 (limit 262144)
+→ manifest: 30203 bytes (budget 262144)
+pieces: 37 (limit 400) · parts: 44 (limit 600) · bytes: 30203 (limit 262144)
 ✅ game.json passes every constraint checked against the official schema
 ```
 

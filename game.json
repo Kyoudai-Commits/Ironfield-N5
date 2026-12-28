@@ -1324,6 +1324,61 @@
     "floor": "felt",
     "quality": "balanced"
   },
+  "hub": {
+    "heading": "Skirmish hub",
+    "menu": [
+      "play",
+      "page-table-check",
+      "rules"
+    ],
+    "sidebar": [
+      "measure",
+      "score",
+      "page-table-check",
+      "rules",
+      "home"
+    ],
+    "pages": [
+      {
+        "id": "table-check",
+        "title": "Table check",
+        "body": "Confirm the sides, the armies and the ghost tokens before the mission goes live. Nothing is auto-enforced: rounds, orders, states and scoring advance by agreement.",
+        "controls": [
+          {
+            "kind": "toggle",
+            "label": "Armies loaded"
+          },
+          {
+            "kind": "toggle",
+            "label": "Mission chosen"
+          },
+          {
+            "kind": "toggle",
+            "label": "Sides picked"
+          },
+          {
+            "kind": "choice",
+            "label": "Mission size",
+            "options": [
+              "Beginner",
+              "Standard",
+              "Large"
+            ]
+          },
+          {
+            "kind": "counter",
+            "label": "Rounds",
+            "start": 1,
+            "max": 3
+          }
+        ]
+      }
+    ]
+  },
+  "engine": {
+    "apiVersion": 1,
+    "minimumVersion": "1.0.0-alpha.21"
+  },
   "identity": {
     "accent": "#5fa8c9",
     "description": "Neutral two-player Infinity N5 table. No factions, no mission. Players bring their own armies and mission. Original board and assets.",

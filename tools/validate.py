@@ -241,6 +241,56 @@ if "tableDisplays" in d:
             range_ok(td["yIn"], 0, 500, f"{tf}.yIn", "manifest schema")
             range_ok(td["widthIn"], 0.5, 240, f"{tf}.widthIn", "manifest schema")
 
+
+# ---------- hub ----------
+if "hub" in d:
+    hub = d["hub"]
+    required(hub, ["heading","menu","sidebar","pages"], "hub", "manifest schema")
+    no_extra(hub, {"heading","menu","sidebar","pages","roster"}, "hub", "manifest schema")
+    str_ok(hub["heading"], 1, 64, "hub.heading", "manifest schema")
+    if not isinstance(hub["menu"], list) or not (1 <= len(hub["menu"]) <= 30): fail("hub.menu: expected 1-30 items")
+    else:
+        for j, m in enumerate(hub["menu"]): pattern_ok(m, r"^[a-z0-9][a-z0-9-]*$", f"hub.menu[{j}]", "manifest schema")
+    if not isinstance(hub["sidebar"], list) or not (0 <= len(hub["sidebar"]) <= 48): fail("hub.sidebar: expected 0-48 items")
+    else:
+        for j, s in enumerate(hub["sidebar"]): pattern_ok(s, r"^[a-z0-9][a-z0-9-]*$", f"hub.sidebar[{j}]", "manifest schema")
+    if not isinstance(hub["pages"], list) or not (0 <= len(hub["pages"]) <= 12): fail("hub.pages: expected 0-12 items")
+    else:
+        page_ids = set()
+        for j, pg in enumerate(hub["pages"]):
+            pf = f"hub.pages[{j}]"
+            required(pg, ["id","title","body","controls"], pf, "manifest schema")
+            no_extra(pg, {"id","title","body","controls"}, pf, "manifest schema")
+            pattern_ok(pg["id"], r"^[a-z][a-z0-9-]*$", f"{pf}.id", "manifest schema")
+            str_ok(pg["title"], 1, 64, f"{pf}.title", "manifest schema")
+            str_ok(pg["body"], 1, 1200, f"{pf}.body", "manifest schema")
+            if pg["id"] in page_ids: fail(f"{pf}.id: duplicate {pg['id']!r}")
+            page_ids.add(pg["id"])
+            controls = pg["controls"]
+            if not isinstance(controls, list) or not (0 <= len(controls) <= 20): fail(f"{pf}.controls: expected 0-20 items")
+            else:
+                for k, c in enumerate(controls):
+                    cf = f"{pf}.controls[{k}]"
+                    required(c, ["kind","label"], cf, "manifest schema")
+                    no_extra(c, {"kind","label","start","max","options","action"}, cf, "manifest schema")
+                    enum_ok(c["kind"], {"counter","toggle","choice","action"}, f"{cf}.kind", "manifest schema")
+                    str_ok(c["label"], 1, 64, f"{cf}.label", "manifest schema")
+                    if "start" in c: range_ok(c["start"], 0, 99999, f"{cf}.start", "manifest schema")
+                    if "max" in c: range_ok(c["max"], 0, 99999, f"{cf}.max", "manifest schema")
+                    if "options" in c:
+                        if not isinstance(c["options"], list) or not (2 <= len(c["options"]) <= 20): fail(f"{cf}.options: expected 2-20 items")
+                        else:
+                            for o in c["options"]: str_ok(o, 1, 64, f"{cf}.options", "manifest schema")
+                    if "action" in c: pattern_ok(c["action"], r"^[a-z0-9][a-z0-9-]*$", f"{cf}.action", "manifest schema")
+
+# ---------- engine ----------
+if "engine" in d:
+    eng = d["engine"]
+    required(eng, ["minimumVersion","apiVersion"], "engine", "manifest schema")
+    no_extra(eng, {"minimumVersion","apiVersion","saveVersion","required","optional"}, "engine", "manifest schema")
+    pattern_ok(eng["minimumVersion"], r"^(0|[1-9][0-9]{0,8})[.](0|[1-9][0-9]{0,8})[.](0|[1-9][0-9]{0,8})(-(alpha|beta|rc)[.](0|[1-9][0-9]{0,8}))?$", "engine.minimumVersion", "manifest schema")
+    range_ok(eng["apiVersion"], 1, 65535, "engine.apiVersion", "manifest schema")
+
 # ---------- report ----------
 print(f"pieces: {len(pieces)} (limit 400) · parts: {total_parts} (limit 600) · bytes: {BYTES} (limit 262144)")
 if problems:
