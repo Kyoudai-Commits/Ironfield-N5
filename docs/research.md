@@ -108,15 +108,13 @@ rules for the current build, exact physics default values at runtime, and whethe
 
 ## 3. TTS Workshop references — what was checked (never downloaded)
 
-### Infinity leads
+### Infinity leads (pre-existing; the 7-item user-provided batch is in the section below)
 
 | Title | Creator / page | ID | Size | Notes | Date | Rating |
 | --- | --- | --- | --- | --- | --- | --- |
 | "Infinity the Game — customized" | steamcommunity.com page | `3424573453` | 3.28MB | Anatomy, no model/rules assets — minimal comments — the most relevant main N5 table. **Lead only; not reused.** | Feb 2025 → Mar 2025 | — |
 | "Infinity" main mod | steamcommunity.com page | `2986970635` | 3.28MB | 2D spin-off — Azrael style — 35 notes / 83 ratings / 9 comments — continuation of Azrael/TheWarof1812/Whyrocknodie | Jun 2023 → Apr 2026 | — |
 | "Infinity" model pack | steamcommunity.com page | `2987737442` | 21.99MB | 2D additive — 62 notes / 46 ratings / 3 comments | Jun 11 2023 → Sep 26 2025 | — |
-| "3D miniatures Project" | steamcommunity.com page | `2087805624` | 17.06MB | CodeOne-era — 315 notes / 39 comments | May 2020 → May 17 2024 | — |
-| "Whyrocknodie maps" | steamcommunity.com page | `2131734205` | 23.86MB | 2D — 64 notes / 36 ratings / 10 comments | Jun 15 2020 → Aug 15 2022 | — |
 | "Infinity N5 — 3D models by the French TTS community" | steamcommunity.com page | (not fetched) | — | Steam search listing — **UNVERIFIED; not fetch_page'd.** | — | — |
 
 ### Non-Infinity leads (reference only, not reused)
@@ -125,6 +123,23 @@ rules for the current build, exact physics default values at runtime, and whethe
 | --- | --- | --- | --- |
 | "LCT" | steamcommunity.com page | `3710681747` | space wargame base — NOT Infinity |
 | "ForceOrg" | steamcommunity.com page | `3859562448` | 40k-style — NOT Infinity |
+
+
+### Workshop leads — user-provided batch (verified 2026-12-28; leads only)
+
+| # | Title | Creator | ID | Type | N5 evidence | Ratings | Posted → Updated | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | "Infinity the Game, Corvus Belli (Old Version)" | Whyrocknodie (author) | `2030331870` | Old/legacy main mod | Reference to old N5-era mods (redirects to `2986970635`) | 266 ratings (5★) | Mar 21 2020 → Jun 9 2023 | 17.7 MB; 6 discussions / 77 comments / 286 notes; legacy — redirects to the modern main mod |
+| 2 | "Infinity the Game, Whyrocknodie's Maps" | Whyrocknodie (author) | `2131734205` | Map collection | N5-era maps (maps only) | 36 ratings (4★) | Jun 15 2020 → Aug 15 2022 | 23.86 MB; 10 comments / 64 notes; comments flag missing assets — stale; do not reuse |
+| 3 | "VAULSC competitive infinity maps collection" | vaulsc (author) | `2052742124` | Competitive map collection | N5-era competitive maps | 70 ratings (4★) | Apr 8 2020 → Dec 1 2023 | 18.58 MB; 14 comments / 75 notes; comments flag missing-file issues |
+| 4 | "Infinity the game map collection — WIP 12 Podcast — By Cabaray" | Cabaray (author) | `2099597612` | Map collection (ITS mission maps, campaigns, multilevel) | N5-era maps (ITS + campaigns) | not enough ratings | May 17 2020 → Feb 28 2023 | 45.89 MB; 3 comments / 352 notes; ~3 recent comment threads mention broken assets |
+| 5 | "3D infinity miniatures Project" | community (author not shown) | `2087805624` | 3D miniature model project | CodeOne-era (not N5) — no N5-specific evidence | 213 ratings (5★) | May 6 2020 → May 17 2024 | 17.06 MB; 39 comments / 315 notes; abandoned after May 2024 |
+| 6 | "Micro Art Studio Infinity Terrain" | Perzan (author) + Zulu_Saurer | `2228374769` | Terrain / components | N5-era terrain (Infinity the Game / Kokkyo / District 5 tags) | not enough ratings | Sep 13 2020 → Jan 15 | 4.62 MB; 4 comments / 57 notes; Perzan comments suggest the assets should be mostly fixed |
+| 7 | "Infinity the Game — objective markers" | author not shown | `2037844758` | Custom models / templates | not N5-specific | not enough ratings | Mar 27 2020 → Mar 27 2020 | 9.79 KB; 0 comments / 2 notes |
+
+**Records only — no assets are downloaded, extracted, reused, or redistributed.**
+The Workshop pages are cited as metadata references; the files themselves are not linked or used.
+"Favorites / subscribers" are not shown on the Workshop pages (rating counts are).
 
 ### Wiki/game-dev leads (not reused)
 
