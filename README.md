@@ -1,1 +1,72 @@
-# Ironfield-N5
+# Ironfield N5 — Neutral Skirmish (fan project)
+
+**Status:** playtest-ready reference package, statically validated. Not an official
+Corvus Belli product. Not a full N5 rules engine.
+
+This is an original, faction-neutral, mission-neutral two-player table for
+**Infinity N5** on the [Ironfield](https://playironfield.com/) virtual tabletop
+platform. Players bring their own armies, their own stand-ins, and the official
+mission they choose. The board is an original sci-fi urban layout — 3 big buildings
+in a broken line across the centre, 10 low cover pieces, 10 silhouette-class
+stand-ins, and a ghost-token tray. No Corvus Belli art, rules text, mission text,
+or TTS Workshop assets are included.
+
+## What's inside
+
+| File / folder | What it is |
+| --- | --- |
+| `game.json` | The Ironfield package — canonical `ironfield.community/1` format (hand-checked against the official manifest + object schema; see `docs/test-report.md`). |
+| `tools/build_game.py` | Generator that produced `game.json`. Edit + re-run to change the board. |
+| `tools/preview.py` | Renders `docs/preview.svg` — a static, original SVG of the layout. |
+| `docs/preview.svg` | Static layout preview (original; drawn from piece data). |
+| `docs/rules-coverage.md` | N5 feature → Ironfield implementation → automated vs manual → status. |
+| `docs/research.md` | Full source log: Ironfield schema, official N5 rules, TTS Workshop leads. |
+| `docs/assets-and-licenses.md` | Original asset inventory + licenses. Excludes official/Workshop material. |
+| `docs/test-report.md` | Honest test status: what ran, what could not run, what is still pending. |
+| `AGENTS.md` | Editorial / agent rules for this repo (source hierarchy, no copied assets, no official rules text). |
+
+## Exact Ironfield target
+
+- **Platform:** Ironfield virtual tabletop — `ironfield.community/1` manifest (the canonical exported package format).
+- **Engine:** 1.0.0-alpha.25 (from official `capabilities.json`).
+- **Manifest budget:** 262,144 bytes · 100 pieces · 600 parts · max sideIn 240.
+- **This package:** 33 pieces · 40 parts · 13 rigid bodies · ~26.4 KB manifest — comfortably inside budget.
+
+## Installation
+
+1. In Ironfield (alpha.25 or later): **My Games → Create a game → Import game.json**.
+2. Select `game.json` from this repo.
+3. **Save** the package, then **Playtest**.
+
+## Starting a match
+
+1. Seat two players (Blue / Azure and Red / Ember) in the lobby.
+2. Both players bring their own S1–S8 silhouette-class stand-ins (or the original
+   pawn pieces shipped here) and the official mission they choose.
+3. The 3 big buildings and the 10 low-cover pieces are fixed — deploy pieces in the
+   deploy zones (blue left / red right, 8-inch depth).
+4. Use the lobby screens, score tracker, turn tracker and token tray as your play
+   aids. `turns.enforce=false` — rounds are advanced by agreement.
+5. Ghost tokens (objectives, reserves, orders, wounds, prone, impetuous, Lt Order,
+   Tactical) pass through pieces — leave them on the tray until you need them.
+
+## Native vs manually adjudicated
+
+**Automated by Ironfield (in-game):** camera/view, lobby seats, replay/undo, score
+counter, token counter, turn tracker, terrain collision, measurement, object copies,
+deployment ghosts. **Manual (by players / at the table):** initiative, orders, state
+tokens, dice, combat, all mission scoring and rulings. See `docs/rules-coverage.md`.
+
+## Not included
+
+- No official N5 rules text, mission, Army profiles, or token art.
+- No faction names, Corvus Belli logos, or official miniatures.
+- No TTS Workshop assets or downloads.
+- No full N5 automation — this is a dependable play-aid table, not a rules engine.
+
+## License & disclaimer
+
+Original content by this fan project is MIT-licensed. This is a **fan project** —
+not affiliated with or endorsed by Ironfield (Corvus Belli) or Game Foundry. All
+official trademarks, rules, and assets belong to their owners. See `LICENSE` inside
+the package and `docs/assets-and-licenses.md`.

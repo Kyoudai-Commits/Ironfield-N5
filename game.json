@@ -1,0 +1,1239 @@
+{
+  "format": "ironfield.community/1",
+  "id": "ironfield-n5-neutral",
+  "title": "Ironfield N5 \u2014 Neutral Skirmish",
+  "version": "1.0.0",
+  "author": "Fan project \u2014 unaffiliated with Ironfield",
+  "licence": "MIT",
+  "objective": "Faction- and mission-neutral Infinity N5 table. Players bring their own armies and the official mission they choose. Buildings and low cover are fixed terrain; the blue deploy zone has more cover than the red (asymmetric battlefield, per official N5 layout advice). Ghost markers pass through pieces. Automated: camera, lobby, turns, score, tokens, measurement, sight, deployment, object copies. Manual: initiative, orders, states, dice and all combat.",
+  "table": {
+    "widthIn": 48,
+    "depthIn": 48,
+    "surface": "slate",
+    "movement": "move"
+  },
+  "pieces": [
+    {
+      "id": "tower-north",
+      "label": "Tower North",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 5.5,
+      "xIn": 24,
+      "yIn": 13,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 4.51,
+        "height": 4.4,
+        "depth": 4.51,
+        "material": "steel"
+      },
+      "colour": "#3d4d61"
+    },
+    {
+      "id": "tower-mid",
+      "label": "Tower Mid",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 6,
+      "xIn": 24,
+      "yIn": 24,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 4.92,
+        "height": 5.1,
+        "depth": 4.92,
+        "material": "steel"
+      },
+      "colour": "#3d4d61"
+    },
+    {
+      "id": "tower-south",
+      "label": "Tower South",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 5.5,
+      "xIn": 24,
+      "yIn": 35,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 4.51,
+        "height": 3.8,
+        "depth": 4.51,
+        "material": "steel"
+      },
+      "colour": "#3d4d61"
+    },
+    {
+      "id": "cover-1",
+      "label": "Cover 1",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 3,
+      "xIn": 16,
+      "yIn": 18,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 3,
+        "height": 1.15,
+        "depth": 3,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "cover-2",
+      "label": "Cover 2",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 3,
+      "xIn": 32,
+      "yIn": 19,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 3,
+        "height": 1.15,
+        "depth": 3,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "cover-3",
+      "label": "Cover 3",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 3,
+      "xIn": 17,
+      "yIn": 30,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 3,
+        "height": 1.15,
+        "depth": 3,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "cover-4",
+      "label": "Cover 4",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 3,
+      "xIn": 31,
+      "yIn": 30,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 3,
+        "height": 1.15,
+        "depth": 3,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "cover-5",
+      "label": "Zone cover B1",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.8,
+      "xIn": 6,
+      "yIn": 8,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 1.8,
+        "height": 1.15,
+        "depth": 1.8,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "cover-6",
+      "label": "Zone cover B2",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.8,
+      "xIn": 9,
+      "yIn": 18,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 1.8,
+        "height": 1.15,
+        "depth": 1.8,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "cover-7",
+      "label": "Zone cover B3",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.8,
+      "xIn": 5.5,
+      "yIn": 34,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 1.8,
+        "height": 1.15,
+        "depth": 1.8,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "cover-8",
+      "label": "Zone cover B4",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.8,
+      "xIn": 10,
+      "yIn": 41,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 1.8,
+        "height": 1.15,
+        "depth": 1.8,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "cover-9",
+      "label": "Zone cover R1",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.8,
+      "xIn": 42,
+      "yIn": 9,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 1.8,
+        "height": 1.15,
+        "depth": 1.8,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "cover-10",
+      "label": "Zone cover R2",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.8,
+      "xIn": 41.5,
+      "yIn": 34,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 1.8,
+        "height": 1.15,
+        "depth": 1.8,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "blue-s1a",
+      "label": "Blue 1 \u00b7 S1",
+      "team": "blue",
+      "shape": "pawn",
+      "diameterIn": 1.0,
+      "xIn": 5.5,
+      "yIn": 14,
+      "physics": {
+        "body": "dynamic",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.046875,
+          "z": 0,
+          "width": 0.92,
+          "height": 0.09375,
+          "depth": 0.92,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "cone",
+          "x": 0,
+          "y": 0.22499999999999998,
+          "z": 0,
+          "width": 0.66,
+          "height": 0.44999999999999996,
+          "depth": 0.66,
+          "colour": "#465569"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.48750000000000004,
+          "z": 0,
+          "width": 0.4,
+          "height": 0.325,
+          "depth": 0.4,
+          "colour": "#93dbff"
+        }
+      ]
+    },
+    {
+      "id": "blue-s1b",
+      "label": "Blue 2 \u00b7 S2",
+      "team": "blue",
+      "shape": "pawn",
+      "diameterIn": 1.0,
+      "xIn": 5.5,
+      "yIn": 22,
+      "physics": {
+        "body": "dynamic",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.046875,
+          "z": 0,
+          "width": 0.92,
+          "height": 0.09375,
+          "depth": 0.92,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "cone",
+          "x": 0,
+          "y": 0.22499999999999998,
+          "z": 0,
+          "width": 0.66,
+          "height": 0.44999999999999996,
+          "depth": 0.66,
+          "colour": "#465569"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.48750000000000004,
+          "z": 0,
+          "width": 0.4,
+          "height": 0.325,
+          "depth": 0.4,
+          "colour": "#93dbff"
+        }
+      ]
+    },
+    {
+      "id": "blue-s3",
+      "label": "Blue 3 \u00b7 S3",
+      "team": "blue",
+      "shape": "pawn",
+      "diameterIn": 1.57,
+      "xIn": 9,
+      "yIn": 19,
+      "physics": {
+        "body": "dynamic",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.07359375,
+          "z": 0,
+          "width": 1.4444000000000001,
+          "height": 0.1471875,
+          "depth": 1.4444000000000001,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "cone",
+          "x": 0,
+          "y": 0.35324999999999995,
+          "z": 0,
+          "width": 1.0362,
+          "height": 0.7064999999999999,
+          "depth": 1.0362,
+          "colour": "#465569"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.765375,
+          "z": 0,
+          "width": 0.6280000000000001,
+          "height": 0.51025,
+          "depth": 0.6280000000000001,
+          "colour": "#93dbff"
+        }
+      ]
+    },
+    {
+      "id": "blue-s4",
+      "label": "Blue 4 \u00b7 S4",
+      "team": "blue",
+      "shape": "pawn",
+      "diameterIn": 2.17,
+      "xIn": 6,
+      "yIn": 40,
+      "physics": {
+        "body": "dynamic",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.10171875,
+          "z": 0,
+          "width": 1.9964,
+          "height": 0.2034375,
+          "depth": 1.9964,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "cone",
+          "x": 0,
+          "y": 0.48824999999999996,
+          "z": 0,
+          "width": 1.4322,
+          "height": 0.9764999999999999,
+          "depth": 1.4322,
+          "colour": "#465569"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 1.057875,
+          "z": 0,
+          "width": 0.868,
+          "height": 0.70525,
+          "depth": 0.868,
+          "colour": "#93dbff"
+        }
+      ]
+    },
+    {
+      "id": "blue-s7",
+      "label": "Blue 5 \u00b7 S7",
+      "team": "blue",
+      "shape": "pawn",
+      "diameterIn": 2.17,
+      "xIn": 10,
+      "yIn": 26,
+      "physics": {
+        "body": "dynamic",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.10171875,
+          "z": 0,
+          "width": 1.9964,
+          "height": 0.2034375,
+          "depth": 1.9964,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "cone",
+          "x": 0,
+          "y": 0.48824999999999996,
+          "z": 0,
+          "width": 1.4322,
+          "height": 0.9764999999999999,
+          "depth": 1.4322,
+          "colour": "#465569"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 1.057875,
+          "z": 0,
+          "width": 0.868,
+          "height": 0.70525,
+          "depth": 0.868,
+          "colour": "#93dbff"
+        }
+      ]
+    },
+    {
+      "id": "red-s1a",
+      "label": "Red 1 \u00b7 S1",
+      "team": "red",
+      "shape": "pawn",
+      "diameterIn": 1.0,
+      "xIn": 42.5,
+      "yIn": 14,
+      "physics": {
+        "body": "dynamic",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.046875,
+          "z": 0,
+          "width": 0.92,
+          "height": 0.09375,
+          "depth": 0.92,
+          "colour": "#3a2e2a"
+        },
+        {
+          "kind": "cone",
+          "x": 0,
+          "y": 0.22499999999999998,
+          "z": 0,
+          "width": 0.66,
+          "height": 0.44999999999999996,
+          "depth": 0.66,
+          "colour": "#465569"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.48750000000000004,
+          "z": 0,
+          "width": 0.4,
+          "height": 0.325,
+          "depth": 0.4,
+          "colour": "#ffb08c"
+        }
+      ]
+    },
+    {
+      "id": "red-s1b",
+      "label": "Red 2 \u00b7 S2",
+      "team": "red",
+      "shape": "pawn",
+      "diameterIn": 1.0,
+      "xIn": 42.5,
+      "yIn": 22,
+      "physics": {
+        "body": "dynamic",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.046875,
+          "z": 0,
+          "width": 0.92,
+          "height": 0.09375,
+          "depth": 0.92,
+          "colour": "#3a2e2a"
+        },
+        {
+          "kind": "cone",
+          "x": 0,
+          "y": 0.22499999999999998,
+          "z": 0,
+          "width": 0.66,
+          "height": 0.44999999999999996,
+          "depth": 0.66,
+          "colour": "#465569"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.48750000000000004,
+          "z": 0,
+          "width": 0.4,
+          "height": 0.325,
+          "depth": 0.4,
+          "colour": "#ffb08c"
+        }
+      ]
+    },
+    {
+      "id": "red-s3",
+      "label": "Red 3 \u00b7 S3",
+      "team": "red",
+      "shape": "pawn",
+      "diameterIn": 1.57,
+      "xIn": 39,
+      "yIn": 19,
+      "physics": {
+        "body": "dynamic",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.07359375,
+          "z": 0,
+          "width": 1.4444000000000001,
+          "height": 0.1471875,
+          "depth": 1.4444000000000001,
+          "colour": "#3a2e2a"
+        },
+        {
+          "kind": "cone",
+          "x": 0,
+          "y": 0.35324999999999995,
+          "z": 0,
+          "width": 1.0362,
+          "height": 0.7064999999999999,
+          "depth": 1.0362,
+          "colour": "#465569"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.765375,
+          "z": 0,
+          "width": 0.6280000000000001,
+          "height": 0.51025,
+          "depth": 0.6280000000000001,
+          "colour": "#ffb08c"
+        }
+      ]
+    },
+    {
+      "id": "red-s4",
+      "label": "Red 4 \u00b7 S4",
+      "team": "red",
+      "shape": "pawn",
+      "diameterIn": 2.17,
+      "xIn": 43,
+      "yIn": 40,
+      "physics": {
+        "body": "dynamic",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.10171875,
+          "z": 0,
+          "width": 1.9964,
+          "height": 0.2034375,
+          "depth": 1.9964,
+          "colour": "#3a2e2a"
+        },
+        {
+          "kind": "cone",
+          "x": 0,
+          "y": 0.48824999999999996,
+          "z": 0,
+          "width": 1.4322,
+          "height": 0.9764999999999999,
+          "depth": 1.4322,
+          "colour": "#465569"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 1.057875,
+          "z": 0,
+          "width": 0.868,
+          "height": 0.70525,
+          "depth": 0.868,
+          "colour": "#ffb08c"
+        }
+      ]
+    },
+    {
+      "id": "red-s7",
+      "label": "Red 5 \u00b7 S7",
+      "team": "red",
+      "shape": "pawn",
+      "diameterIn": 2.17,
+      "xIn": 38,
+      "yIn": 26,
+      "physics": {
+        "body": "dynamic",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.10171875,
+          "z": 0,
+          "width": 1.9964,
+          "height": 0.2034375,
+          "depth": 1.9964,
+          "colour": "#3a2e2a"
+        },
+        {
+          "kind": "cone",
+          "x": 0,
+          "y": 0.48824999999999996,
+          "z": 0,
+          "width": 1.4322,
+          "height": 0.9764999999999999,
+          "depth": 1.4322,
+          "colour": "#465569"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 1.057875,
+          "z": 0,
+          "width": 0.868,
+          "height": 0.70525,
+          "depth": 0.868,
+          "colour": "#ffb08c"
+        }
+      ]
+    },
+    {
+      "id": "ghost-objective-a",
+      "label": "Objective A",
+      "team": "neutral",
+      "shape": "disc",
+      "diameterIn": 2.0,
+      "xIn": 8,
+      "yIn": 45.5,
+      "physics": {
+        "body": "ghost",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.07,
+          "z": 0,
+          "width": 1.8,
+          "height": 0.14,
+          "depth": 1.8,
+          "colour": "#ffd36d"
+        }
+      ]
+    },
+    {
+      "id": "ghost-objective-b",
+      "label": "Objective B",
+      "team": "neutral",
+      "shape": "disc",
+      "diameterIn": 2.0,
+      "xIn": 12,
+      "yIn": 45.5,
+      "physics": {
+        "body": "ghost",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.07,
+          "z": 0,
+          "width": 1.8,
+          "height": 0.14,
+          "depth": 1.8,
+          "colour": "#ffd36d"
+        }
+      ]
+    },
+    {
+      "id": "ghost-reserve-blue",
+      "label": "Reserve \u2014 Blue",
+      "team": "neutral",
+      "shape": "disc",
+      "diameterIn": 1.3,
+      "xIn": 4,
+      "yIn": 45.5,
+      "physics": {
+        "body": "ghost",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.07,
+          "z": 0,
+          "width": 1.1700000000000002,
+          "height": 0.14,
+          "depth": 1.1700000000000002,
+          "colour": "#3fa9e0"
+        }
+      ]
+    },
+    {
+      "id": "ghost-reserve-red",
+      "label": "Reserve \u2014 Red",
+      "team": "neutral",
+      "shape": "disc",
+      "diameterIn": 1.3,
+      "xIn": 16,
+      "yIn": 45.5,
+      "physics": {
+        "body": "ghost",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.07,
+          "z": 0,
+          "width": 1.1700000000000002,
+          "height": 0.14,
+          "depth": 1.1700000000000002,
+          "colour": "#e0573f"
+        }
+      ]
+    },
+    {
+      "id": "ghost-order",
+      "label": "Order",
+      "team": "neutral",
+      "shape": "disc",
+      "diameterIn": 1.1,
+      "xIn": 20,
+      "yIn": 45.5,
+      "physics": {
+        "body": "ghost",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.07,
+          "z": 0,
+          "width": 0.9900000000000001,
+          "height": 0.14,
+          "depth": 0.9900000000000001,
+          "colour": "#9aa6b2"
+        }
+      ]
+    },
+    {
+      "id": "ghost-wound",
+      "label": "Wound",
+      "team": "neutral",
+      "shape": "disc",
+      "diameterIn": 1.1,
+      "xIn": 24,
+      "yIn": 45.5,
+      "physics": {
+        "body": "ghost",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.07,
+          "z": 0,
+          "width": 0.9900000000000001,
+          "height": 0.14,
+          "depth": 0.9900000000000001,
+          "colour": "#e06565"
+        }
+      ]
+    },
+    {
+      "id": "ghost-prone",
+      "label": "Prone",
+      "team": "neutral",
+      "shape": "disc",
+      "diameterIn": 1.1,
+      "xIn": 28,
+      "yIn": 45.5,
+      "physics": {
+        "body": "ghost",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.07,
+          "z": 0,
+          "width": 0.9900000000000001,
+          "height": 0.14,
+          "depth": 0.9900000000000001,
+          "colour": "#5fae8d"
+        }
+      ]
+    },
+    {
+      "id": "ghost-impetuous",
+      "label": "Impetuous",
+      "team": "neutral",
+      "shape": "disc",
+      "diameterIn": 1.1,
+      "xIn": 32,
+      "yIn": 45.5,
+      "physics": {
+        "body": "ghost",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.07,
+          "z": 0,
+          "width": 0.9900000000000001,
+          "height": 0.14,
+          "depth": 0.9900000000000001,
+          "colour": "#e0a04d"
+        }
+      ]
+    },
+    {
+      "id": "ghost-lt",
+      "label": "Lt Order",
+      "team": "neutral",
+      "shape": "disc",
+      "diameterIn": 1.1,
+      "xIn": 36,
+      "yIn": 45.5,
+      "physics": {
+        "body": "ghost",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.07,
+          "z": 0,
+          "width": 0.9900000000000001,
+          "height": 0.14,
+          "depth": 0.9900000000000001,
+          "colour": "#e8e3c4"
+        }
+      ]
+    },
+    {
+      "id": "ghost-tactical",
+      "label": "Tactical",
+      "team": "neutral",
+      "shape": "disc",
+      "diameterIn": 1.1,
+      "xIn": 40,
+      "yIn": 45.5,
+      "physics": {
+        "body": "ghost",
+        "hull": "circle",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 0.07,
+          "z": 0,
+          "width": 0.9900000000000001,
+          "height": 0.14,
+          "depth": 0.9900000000000001,
+          "colour": "#b08ad4"
+        }
+      ]
+    }
+  ],
+  "modules": {
+    "lobby": {
+      "title": "Ironfield N5 \u2014 Neutral Skirmish",
+      "blue": "Azure",
+      "red": "Ember"
+    },
+    "network": {
+      "watch": true,
+      "stun": false
+    },
+    "chat": {
+      "seconds": 5,
+      "chat": true
+    },
+    "replay": {
+      "undo": true,
+      "branch": true
+    },
+    "controls": {
+      "roll": "R",
+      "end": "N",
+      "view": "V",
+      "ping": "P"
+    },
+    "score": {
+      "x": 50,
+      "y": 3,
+      "label": "Mission score",
+      "target": 0,
+      "start": 0
+    },
+    "turns": {
+      "phases": "Deploy \u00b7 Tactical \u00b7 Impetuous \u00b7 Orders \u00b7 States",
+      "movePhase": 0,
+      "drawPhase": 0,
+      "rounds": 3,
+      "enforce": false
+    },
+    "tokens": {
+      "x": 90,
+      "y": 90,
+      "label": "Orders",
+      "start": 0,
+      "cap": 99,
+      "cardCost": 0
+    },
+    "camera": {
+      "top": false,
+      "zoom": 1
+    },
+    "environment": {
+      "grid": true,
+      "mat": "#39424f",
+      "intensity": 1
+    },
+    "deployment": {
+      "axis": "Left / right",
+      "depth": 8,
+      "hide": true
+    },
+    "measure": {
+      "units": "in",
+      "precision": 1
+    },
+    "sight": {
+      "pieces": false
+    },
+    "terrain": {
+      "solid": true,
+      "blocks": true,
+      "tint": "#5e6b7a"
+    },
+    "objects": {
+      "copies": 10
+    },
+    "army": {
+      "budget": 300,
+      "enforce": false
+    }
+  },
+  "design": {
+    "players": 2,
+    "privateHands": false
+  },
+  "simulation": {
+    "mode": "tabletop",
+    "floor": "felt",
+    "quality": "balanced"
+  },
+  "identity": {
+    "accent": "#5fa8c9",
+    "description": "Neutral two-player Infinity N5 table. No factions, no mission. Players bring their own armies and mission. Original board and assets.",
+    "players": "2 players"
+  },
+  "tableDisplays": [
+    {
+      "kind": "label",
+      "title": "BLUE \u2014 deploy zone",
+      "xIn": 6,
+      "yIn": 2.5,
+      "widthIn": 11
+    },
+    {
+      "kind": "label",
+      "title": "RED \u2014 deploy zone",
+      "xIn": 42,
+      "yIn": 2.5,
+      "widthIn": 11
+    },
+    {
+      "kind": "label",
+      "title": "Blank mission \u2014 objectives at table",
+      "xIn": 24,
+      "yIn": 46.8,
+      "widthIn": 16
+    }
+  ]
+}
