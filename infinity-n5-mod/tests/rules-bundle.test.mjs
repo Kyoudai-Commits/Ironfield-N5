@@ -1,0 +1,125 @@
+// WIP wiring guard: the ESM rules engine (src/rules/) must bundle into a
+// classic script loadable by the guest iframe, and the guest<->rules
+// adapter (src/guest/rules-adapter.js) must adjudicate move/attack with
+// the real engine contracts (combat.attackSpec / combat.resolveOrder /
+// movement.validate). Regenerates build/n5-rules.js via the bundler so
+// the test always covers the current src/rules tree.
+import { test, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+execFileSync(process.execPath, [join(ROOT, 'scripts/bundle_rules.mjs')], { stdio: 'pipe' });
+
+const sandbox = { console, structuredClone };
+sandbox.window = sandbox;
+sandbox.globalThis = sandbox;
+vm.createContext(sandbox);
+vm.runInContext(readFileSync(join(ROOT, 'build/n5-rules.js'), 'utf8'), sandbox);
+vm.runInContext(readFileSync(join(ROOT, 'src/guest/rules-adapter.js'), 'utf8'), sandbox);
+
+const R = sandbox.N5Rules;
+const A = sandbox.N5RulesAdapter;
+
+const WEAPONS = [
+  { id: 'combi-rifle', name: 'Combi Rifle', kind: 'bs', ps: 7, burst: 3, ammo: 'N', saves: 'ARM', bands: [[16, 3], [32, -3], [48, -6]] },
+  { id: 'rifle', name: 'Rifle', kind: 'bs', ps: 7, burst: 3, ammo: 'N', saves: 'ARM', bands: [[16, 0], [32, -3], [48, -6]] },
+];
+const guest = (o) => ({
+  bs: 12, cc: 12, ph: 12, wip: 12, arm: 0, bts: 3, mov: 4, mov2: 4, s: 2,
+  states: { prone: false, camo: false, unconscious: false, dead: false },
+  ...o,
+});
+const attacker = guest({ id: 'u1', side: 1, name: 'A', x: 10, y: 10, weapon: 'Combi Rifle', facing: 0, hp: 1, maxHp: 1, orders: 1 });
+const target = guest({ id: 'u2', side: 2, name: 'B', x: 14, y: 10, weapon: 'Rifle', facing: 180, hp: 1, maxHp: 1 });
+
+describe('rules bundle (ESM -> classic script)', () => {
+  test('loads as window.N5Rules with the adjudication surface', () => {
+    assert.ok(R, 'N5Rules global missing');
+    assert.equal(typeof R.combat.attackSpec, 'function');
+    assert.equal(typeof R.combat.resolveOrder, 'function');
+    assert.equal(typeof R.movement.validate, 'function');
+    assert.equal(typeof R.engine.visibility, 'function');
+    assert.equal(typeof R.states.has, 'function');
+    assert.ok(R.combat.ARMS.combi.modes.length >= 1);
+  });
+
+  test('bundle LoF: open ground visible, infinite wall blocks', () => {
+    const a = { id: 'a', x: 10, y: 10, s: 2, team: 0 };
+    const b = { id: 'b', x: 20, y: 10, s: 2, team: 1 };
+    assert.equal(R.engine.visibility(a, b, []).visible, true);
+    assert.equal(R.engine.visibility(a, b, [{ kind: 'building', x: 14, y: 6, w: 1, h: 8, height: Infinity }]).visible, false);
+  });
+});
+
+describe('rules adapter (guest model <-> rules model)', () => {
+  test('available and maps weapon names to canonical ARMS keys', () => {
+    assert.equal(A.available(), true);
+    assert.equal(A.armsKeyFor(attacker, WEAPONS), 'combi');
+    // Seeded guest units carry display names; they must resolve even
+    // with no weapons.json list (data-part failure fallback).
+    assert.equal(A.armsKeyFor({ weapon: 'Combi Rifle' }, []), 'combi');
+    // Non-ARMS weapons.json entry gets a synthesized guest-* mode.
+    assert.equal(A.armsKeyFor(target, WEAPONS), 'guest-rifle');
+    assert.ok(R.combat.ARMS['guest-rifle'].modes[0].bands.length === 3);
+  });
+
+  test('toRulesUnit translates side/states/prone/facing', () => {
+    const ru = A.toRulesUnit(guest({
+      id: 'u9', side: 2, name: 'T', x: 5, y: 6, hp: 0, maxHp: 2, weapon: 'Rifle',
+      states: { prone: true, camo: true, unconscious: true, dead: false },
+    }), WEAPONS);
+    assert.equal(ru.team, 1);
+    assert.equal(ru.prone, true);
+    assert.deepEqual([...ru.states], ['camouflaged', 'unconscious']);
+    assert.equal(ru.facing, 270); // side-2 default
+    assert.deepEqual([...ru.loadout], ['guest-rifle']);
+  });
+
+  test('toRulesTerrain centers->corners and drops zones/markers', () => {
+    const t = A.toRulesTerrain([
+      { id: 'b1', kind: 'building', x: 20, y: 10, w: 8, h: 2, height: 3 },
+      { id: 'z1', kind: 'terrain_zone', x: 1, y: 1, w: 4, h: 4 },
+      { id: 'm1', kind: 'marker', x: 2, y: 2, w: 1, h: 1 },
+    ]);
+    assert.equal(t.length, 1);
+    assert.equal(t[0].x, 16);
+    assert.equal(t[0].y, 9);
+  });
+
+  test('attack adjudication: deterministic hit/wound resolution', () => {
+    const seq = [0.05, 0.05, 0.05, 0.95, 0.95, 0.95];
+    let i = 0;
+    const out = A.attack(attacker, target, [attacker, target], [], WEAPONS, () => seq[i++] ?? 0.5);
+    assert.equal(out.ok, true);
+    assert.equal(out.spec.sv, 15); // BS 12 + 3 (<=16" band)
+    assert.equal(out.result.losses.u2, 3); // 3 hits, ARM 0 saves all fail
+  });
+
+  test('attack blocked by facing and by a wall (engine reason)', () => {
+    const behind = { ...attacker, facing: 180 };
+    const out1 = A.attack(behind, target, [behind, target], [], WEAPONS, () => 0.5);
+    assert.equal(out1.can, false);
+    const wall = [{ id: 'w', kind: 'building', x: 12, y: 10, w: 1, h: 8, height: Infinity }];
+    const out2 = A.attack(attacker, target, [attacker, target], wall, WEAPONS, () => 0.5);
+    assert.equal(out2.can, false);
+    assert.ok(String(out2.reason).length > 0);
+  });
+
+  test('synthesized rifle mode attacks through resolveOrder', () => {
+    const shooter = { ...attacker, weapon: 'Rifle' };
+    const out = A.attack(shooter, target, [shooter, target], [], WEAPONS, () => 0.05);
+    assert.equal(out.ok, true);
+    assert.equal(out.armsKey, 'guest-rifle');
+    assert.equal(out.spec.sv, 12); // BS 12 + 0 band
+  });
+
+  test('movement budget enforced by movement.validate', () => {
+    assert.notEqual(A.moveError(attacker, 30, 10, [attacker, target], [], WEAPONS), '');
+    assert.equal(A.moveError(attacker, 12, 10, [attacker, target], [], WEAPONS), '');
+  });
+});

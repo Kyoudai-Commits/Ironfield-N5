@@ -231,4 +231,10 @@ python3 tools/validate.py game.json          # root community package PASS (43/6
 Still NOT tested: desktop import/install (Windows client unavailable in
 sandbox) and signing — the extension remains unsigned (`64 zero bytes`
 placeholder) until Ironfield release review. Rules adjudication from
-`src/rules/` is not yet wired into the guest UI.
+`src/rules/` is now wired into the guest UI: `scripts/bundle_rules.mjs`
+bundles the ESM engine to a classic `window.N5Rules` script at build
+time, `src/guest/rules-adapter.js` maps the guest unit model onto the
+engine (movement validates via `movement.validate`; shooting resolves
+via `combat.attackSpec` + `combat.resolveOrder`), and
+`tests/rules-bundle.test.mjs` guards the seam (1162 tests pass). ARO
+declaration in the guest remains manual follow-up work.

@@ -23,12 +23,14 @@ Payload (client fn Zk + ha):
   Hence: >=2 parts, script chunks first, exactly one data part last
   (<=5 MiB — embed larger data in the script text instead).
 
-Guest script built here = src/controller/state-bridge.js (export
-prefixes stripped) + src/guest/entry.js. Rules-dependent controller
-methods (index.js/action-handlers.js, ESM) are not part of the guest
-script; the guest uses the port protocol (store/records/…) directly.
-When src/rules/** and data/** are supplied, extend the script bundle
-with a bundler step and put aggregated data JSON in the data part.
+Guest script built here = rules bundle (scripts/bundle_rules.mjs
+ESM->classic transform of src/rules/**, window.N5Rules) +
+src/controller/state-bridge.js (export prefixes stripped) +
+src/guest/rules-adapter.js (guest<->rules seam) + src/guest/entry.js.
+Rules-dependent controller methods (index.js/action-handlers.js, ESM)
+stay host-side only; the guest uses the port protocol (store/…)
+directly, and adjudicates move/attack through window.N5Rules when the
+bundle loaded. Aggregated data JSON goes in the data part.
 
 Also writes Ironfield-N5.ironfield (IFP1 single-file container:
 b"IFP1" + uint32le index len + JSON [[path,size,sha256],...] +
@@ -42,7 +44,9 @@ import gzip
 import hashlib
 import json
 import re
+import shutil
 import struct
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,13 +68,31 @@ def strip_exports(js_text):
     return "\n".join(out)
 
 
+def build_rules_bundle():
+    """ESM->classic transform of src/rules/** into build/n5-rules.js."""
+    node = shutil.which("node")
+    if not node:
+        raise SystemExit("node not found on PATH — needed to bundle src/rules (scripts/bundle_rules.mjs)")
+    proc = subprocess.run(
+        [node, str(ROOT / "scripts" / "bundle_rules.mjs")],
+        capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise SystemExit(f"rules bundler failed:\n{proc.stdout}{proc.stderr}")
+    bundle = (ROOT / "build" / "n5-rules.js").read_text(encoding="utf-8")
+    print(f"rules bundle: {proc.stdout.strip()}")
+    return bundle
+
+
 def build_script_text():
+    bundle = build_rules_bundle()
     bridge = (ROOT / "src/controller/state-bridge.js").read_text(encoding="utf-8")
+    adapter = (ROOT / "src/guest/rules-adapter.js").read_text(encoding="utf-8")
     entry = (ROOT / "src/guest/entry.js").read_text(encoding="utf-8")
     script = (
         "// Ironfield N5 guest script (built by scripts/build.py).\n"
-        "// bundle: state-bridge (exports stripped) + guest/entry\n"
-        + strip_exports(bridge) + "\n;\n" + entry
+        "// bundle: rules (window.N5Rules) + state-bridge (exports stripped)"
+        " + rules-adapter + guest/entry\n"
+        + bundle + "\n;\n" + strip_exports(bridge) + "\n;\n" + adapter + "\n;\n" + entry
     )
     if "</script" in script.lower():
         raise SystemExit("guest script contains '</script' — client would reject packaging")

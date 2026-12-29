@@ -11,11 +11,13 @@
 //   - state-bridge.js is prepended by scripts/build.py with its
 //     `export ` prefixes stripped, so GameStateBridge is in scope.
 //
-// Playable surface: a manual Infinity tabletop aid — pick an IGL map
+// Playable surface: an Infinity tabletop aid — pick an IGL map
 // (terrain rendered from the data part), place/move trooper tokens,
-// track orders/HP/states, roll dice, and track round + score. Rules
-// adjudication stays with the players (as in the community package);
-// the recovered rules engine in src/rules/ is the next integration step.
+// track orders/HP/states, roll dice, and track round + score. Move and
+// shooting adjudication run through the recovered rules engine
+// (src/rules/, bundled as window.N5Rules by scripts/bundle_rules.mjs)
+// via src/guest/rules-adapter.js; without the bundle the table falls
+// back to manual play. ARO declaration is not part of this aid yet.
 (function () {
   var mount = document.getElementById('mount');
   var STORAGE_KEY = 'n5-table-state-v1';
@@ -101,14 +103,17 @@
       id: 'u' + unitSerial + '-' + Date.now().toString(36),
       side: side, name: name || 'Trooper', x: r1(x), y: r1(y),
       orders: 0, hp: 1, maxHp: 1, weapon: '',
+      // Rules profile (read by rules-adapter.js; defaults = line trooper).
+      bs: 12, cc: 12, ph: 12, wip: 12, arm: 1, bts: 3, mov: 4, mov2: 4,
+      s: 2, facing: side === 2 ? 270 : 90,
       states: { prone: false, camo: false, unconscious: false, dead: false },
     };
   }
   function defaultState() {
     var names = ['Lieutenant', 'Line Trooper', 'Fusilier', 'Hacker'];
     var units = [];
-    names.forEach(function (n, i) { units.push(makeUnit(1, n, 8 + i * 8, 4)); });
-    names.forEach(function (n, i) { units.push(makeUnit(2, 'Enemy ' + n, 8 + i * 8, 44)); });
+    names.forEach(function (n, i) { var u = makeUnit(1, n, 8 + i * 8, 4); u.weapon = 'Combi Rifle'; units.push(u); });
+    names.forEach(function (n, i) { var u = makeUnit(2, 'Enemy ' + n, 8 + i * 8, 44); u.weapon = 'Combi Rifle'; units.push(u); });
     var maps = getMaps();
     return {
       version: 1,
@@ -132,11 +137,24 @@
       base.id = String(u.id || base.id);
       base.orders = Math.max(0, Math.round(num(u.orders, 0)));
       base.maxHp = Math.max(1, Math.round(num(u.maxHp, 1)));
-      base.hp = clamp(Math.round(num(u.hp, 1)), 0, base.maxHp);
+      base.hp = clamp(Math.round(num(u.hp, 1)), -1, base.maxHp);
       base.weapon = String(u.weapon || '');
+      base.bs = clamp(Math.round(num(u.bs, 12)), 0, 20);
+      base.cc = clamp(Math.round(num(u.cc, 12)), 0, 20);
+      base.ph = clamp(Math.round(num(u.ph, 12)), 0, 20);
+      base.wip = clamp(Math.round(num(u.wip, 12)), 0, 20);
+      base.arm = clamp(Math.round(num(u.arm, 1)), 0, 20);
+      base.bts = clamp(Math.round(num(u.bts, 3)), 0, 20);
+      base.mov = clamp(num(u.mov, 4), 0, 16);
+      base.mov2 = clamp(num(u.mov2, 4), 0, 16);
+      base.s = clamp(Math.round(num(u.s, 2)), 0, 7);
+      base.facing = isFinite(Number(u.facing)) ? Number(u.facing) : base.facing;
       var st = u.states || {};
       base.states = { prone: !!st.prone, camo: !!st.camo,
                       unconscious: !!st.unconscious, dead: !!st.dead };
+      // Rules health ladder: 0 hp = Unconscious, -1 hp = Dead.
+      if (base.hp <= -1) base.states.dead = true;
+      else if (base.hp <= 0) base.states.unconscious = true;
       return base;
     });
     if (!s.units.length) s.units = d.units;
@@ -247,18 +265,35 @@
         return '<button type="button" data-action="toggle-' + key + '" style="margin:2px;' +
           (sel.states[key] ? 'background:#facc15;' : '') + '">' + label + '</button>';
       }
+      var foes = state.units.filter(function (u) { return u.side !== sel.side && !u.states.dead; });
+      var targetOpts = foes.map(function (u) {
+        return '<option value="' + esc(u.id) + '">' + esc(u.name) + ' (P' + u.side + ')</option>';
+      }).join('');
+      function statInput(id, label, v) {
+        return label + ' <input id="' + id + '" type="number" min="0" max="20" value="' +
+          esc(v) + '" style="width:44px">';
+      }
       selHtml =
         '<div style="border:1px solid #475569;border-radius:8px;padding:8px;margin-top:8px">' +
         '<strong>Selected:</strong> <input id="n5-sel-name" value="' + esc(sel.name) + '" style="width:38%">' +
         ' side ' + sel.side + ' · at (' + sel.x + ', ' + sel.y + ')<br>' +
-        'Weapon: <select id="n5-sel-weapon">' + weaponOpts + '</select><br>' +
+        'Weapon: <select id="n5-sel-weapon">' + weaponOpts + '</select> ' +
+        statInput('n5-sel-bs', 'BS', sel.bs) + ' ' + statInput('n5-sel-cc', 'CC', sel.cc) + ' ' +
+        statInput('n5-sel-arm', 'ARM', sel.arm) + ' ' +
+        'MOV <input id="n5-sel-mov" type="number" min="0" max="16" step="0.5" value="' +
+        esc(sel.mov) + '" style="width:44px"><br>' +
         'Orders: <button type="button" data-action="order-dec">−</button> <strong>' + sel.orders + '</strong> ' +
         '<button type="button" data-action="order-inc">+</button> &nbsp; ' +
         'HP: <button type="button" data-action="hp-dec">−</button> <strong>' + sel.hp + '/' + sel.maxHp + '</strong> ' +
         '<button type="button" data-action="hp-inc">+</button><br>' +
         toggleBtn('prone', 'Prone') + toggleBtn('camo', 'Camo') +
         toggleBtn('unconscious', 'Unconscious') + toggleBtn('dead', 'Dead') +
-        ' <button type="button" data-action="remove-unit">Remove</button></div>';
+        ' <button type="button" data-action="remove-unit">Remove</button><br>' +
+        'Shoot: <select id="n5-attack-target">' + targetOpts + '</select> ' +
+        '<button type="button" data-action="attack" ' +
+        (foes.length ? '' : 'disabled') + '>Shoot (rules)</button>' +
+        (rulesAdapter() ? '' : ' <span style="color:#f59e0b">rules engine unavailable — manual play</span>') +
+        '</div>';
     }
 
     var weaponAddOpts = '<option value="">— manual —</option>' + options(weapons,
@@ -314,6 +349,50 @@
     state.lastDice = faces;
     commit('Rolled ' + faces.join(', ') + '.');
   }
+  function rulesAdapter() {
+    try { return (typeof N5RulesAdapter !== 'undefined' && N5RulesAdapter.available()) ? N5RulesAdapter : null; }
+    catch (e) { return null; }
+  }
+  function guestById(id) {
+    for (var i = 0; i < state.units.length; i++) if (state.units[i].id === id) return state.units[i];
+    return null;
+  }
+  function spendOrder(u) { if (u && u.orders > 0) u.orders -= 1; }
+  function doAttack() {
+    var sel = selectedUnit();
+    var tgtEl = document.getElementById('n5-attack-target');
+    var target = tgtEl ? guestById(tgtEl.value) : null;
+    var A = rulesAdapter();
+    if (!sel || !target) { commit('Select a shooter and a target first.'); return; }
+    if (!A) { commit('Rules engine unavailable: adjudicate ' + sel.name + ' vs ' + target.name + ' manually.'); return; }
+    var map = getMap(state.mapId);
+    var out;
+    try {
+      out = A.attack(sel, target, state.units, (map && map.terrain) || [], getWeapons(), Math.random);
+    } catch (e) {
+      commit('Rules engine error: ' + e.message);
+      return;
+    }
+    if (!out.ok) { commit(sel.name + ' cannot shoot ' + target.name + ': ' + out.reason); return; }
+    var res = out.result || {};
+    var losses = res.losses || {};
+    var wounds = losses[target.id] || 0;
+    var detail = (res.details || []).filter(function (d) { return d.id === target.id; })[0];
+    if (detail && detail.ad) state.lastDice = detail.ad.slice();
+    if (wounds > 0) {
+      target.hp = Math.round((target.hp || 0) - wounds);
+      if (target.hp <= -1) { target.hp = -1; target.states.dead = true; target.states.unconscious = false; }
+      else if (target.hp <= 0) { target.states.unconscious = true; }
+    }
+    spendOrder(sel);
+    var hits = detail && detail.incoming ? detail.incoming.hits : null;
+    commit(sel.name + ' shoots ' + target.name + ' (target SV ' + out.spec.sv + ')' +
+      (hits != null ? ', ' + hits + ' hit(s)' : '') +
+      (wounds > 0 ? ' — ' + wounds + ' wound(s); ' + target.name + ' HP ' + target.hp + '/' + target.maxHp +
+        (target.states.dead ? ' (Dead)' : target.states.unconscious ? ' (Unconscious)' : '')
+        : ' — no wounds.') +
+      (sel.orders >= 0 ? ' Orders left: ' + sel.orders + '.' : ''));
+  }
   function handleAction(action) {
     if (!state) return;
     var sel = selectedUnit();
@@ -361,7 +440,8 @@
         return;
       case 'order-inc': if (sel) { sel.orders += 1; commit(sel.name + ' orders: ' + sel.orders + '.'); } return;
       case 'order-dec': if (sel) { sel.orders = Math.max(0, sel.orders - 1); commit(sel.name + ' orders: ' + sel.orders + '.'); } return;
-      case 'hp-inc': if (sel) { sel.hp = clamp(sel.hp + 1, 0, sel.maxHp); commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
+      case 'hp-inc': if (sel) { sel.hp = clamp(sel.hp + 1, -1, sel.maxHp); if (sel.hp > 0) { sel.states.unconscious = false; sel.states.dead = false; } commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
+      case 'attack': doAttack(); return;
       case 'hp-dec': if (sel) { sel.hp = clamp(sel.hp - 1, 0, sel.maxHp); commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
       default:
         if (action.indexOf('toggle-') === 0 && sel) {
@@ -388,8 +468,23 @@
         var map = getMap(state.mapId);
         var bw = map ? num(map.tableWidth, 48) : 48;
         var bh = map ? num(map.tableHeight, 48) : 48;
-        sel.x = r1(clamp((ev.clientX - r.left) / r.width * bw, 0, bw));
-        sel.y = r1(clamp((ev.clientY - r.top) / r.height * bh, 0, bh));
+        var toX = r1(clamp((ev.clientX - r.left) / r.width * bw, 0, bw));
+        var toY = r1(clamp((ev.clientY - r.top) / r.height * bh, 0, bh));
+        var A = rulesAdapter();
+        var moveErr = '';
+        if (A) {
+          try {
+            moveErr = A.moveError(sel, toX, toY, state.units, (map && map.terrain) || [], getWeapons());
+          } catch (e) { moveErr = e.message; }
+        }
+        if (moveErr) {
+          commit(sel.name + ' cannot move there: ' + moveErr);
+          return;
+        }
+        if (A) sel.facing = A.facingForMove(sel.x, sel.y, toX, toY, sel.facing);
+        spendOrder(sel);
+        sel.x = toX;
+        sel.y = toY;
         commit(sel.name + ' moved to (' + sel.x + ', ' + sel.y + ').');
       }
       return;
@@ -411,6 +506,11 @@
     } else if (id === 'n5-sel-weapon' && sel) {
       sel.weapon = String(ev.target.value || '');
       commit(sel.name + ' weapon: ' + (sel.weapon || 'manual') + '.');
+    } else if (sel && (id === 'n5-sel-bs' || id === 'n5-sel-cc' || id === 'n5-sel-arm' || id === 'n5-sel-mov')) {
+      var field = id === 'n5-sel-bs' ? 'bs' : id === 'n5-sel-cc' ? 'cc' : id === 'n5-sel-arm' ? 'arm' : 'mov';
+      var hi = field === 'mov' ? 16 : 20;
+      sel[field] = clamp(num(ev.target.value, sel[field]), 0, hi);
+      commit(sel.name + ' ' + field.toUpperCase() + ': ' + sel[field] + '.');
     }
   }
   if (mount) { mount.onclick = onClick; mount.onchange = onChange; }
@@ -458,5 +558,7 @@
     getBridge: function () {
       return (typeof GameStateBridge !== 'undefined') ? new GameStateBridge() : null;
     },
+    getRules: function () { return (typeof N5Rules !== 'undefined') ? N5Rules : null; },
+    getRulesAdapter: function () { return rulesAdapter(); },
   };
 })();
