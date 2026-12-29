@@ -1,0 +1,1468 @@
+{
+  "_note": "TTS Infinity N5 mod map catalog extracted from TS_Save_12527.json (Lobo's Infinity Maps, v20.0.8). Each map is loaded from a remote GitHub URL at runtime — the catalog provides map names, mission assignments, themes, and home positions. Actual terrain piece placements are fetched remotely and are NOT included in the TTS save JSON.",
+  "source": "TabletopSimulator-Saves.zip → TS_Save_12527.json (Lobo's Infinity Maps)",
+  "total_maps": 146,
+  "git_ref": "de33717be402b41e66b969e38c0879da23c7ce2f",
+  "maps": [
+    {
+      "guid": "4d4000",
+      "category": "missions",
+      "title": "Cairnfall Sanctuary",
+      "mission": "Akial Interference",
+      "theme": "ITS 18",
+      "homeX": -63.0,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4001",
+      "category": "missions",
+      "title": "Kestrel Lunar Base",
+      "mission": "Akial Interference",
+      "theme": "ITS 18",
+      "homeX": -56.6,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4002",
+      "category": "missions",
+      "title": "Night Shift at the Spinner Impound",
+      "mission": "Akial Interference",
+      "theme": "ITS 18",
+      "homeX": -50.2,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4003",
+      "category": "missions",
+      "title": "Switchback Quarter",
+      "mission": "Akial Interference",
+      "theme": "ITS 18",
+      "homeX": -43.8,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4004",
+      "category": "missions",
+      "title": "Canopy Blacksite",
+      "mission": "Annihilation",
+      "theme": "ITS 18",
+      "homeX": -37.4,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4005",
+      "category": "missions",
+      "title": "Leviathans Wake",
+      "mission": "Annihilation",
+      "theme": "ITS 18",
+      "homeX": -31.0,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4006",
+      "category": "missions",
+      "title": "Neon Shogunate",
+      "mission": "Annihilation",
+      "theme": "ITS 18",
+      "homeX": -24.599999999999994,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4007",
+      "category": "missions",
+      "title": "The Ninth Redoubt",
+      "mission": "Annihilation",
+      "theme": "ITS 18",
+      "homeX": -18.199999999999996,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4008",
+      "category": "missions",
+      "title": "Halcyon Thermal Baths",
+      "mission": "Area of Interest",
+      "theme": "ITS 18",
+      "homeX": -63.0,
+      "homeY": 1.52,
+      "homeZ": 31.5
+    },
+    {
+      "guid": "4d4009",
+      "category": "missions",
+      "title": "Lazarus Institute",
+      "mission": "Area of Interest",
+      "theme": "ITS 18",
+      "homeX": -56.6,
+      "homeY": 1.52,
+      "homeZ": 31.5
+    },
+    {
+      "guid": "4d400a",
+      "category": "missions",
+      "title": "Saltwick Floodgate",
+      "mission": "Area of Interest",
+      "theme": "ITS 18",
+      "homeX": -50.2,
+      "homeY": 1.52,
+      "homeZ": 31.5
+    },
+    {
+      "guid": "4d400b",
+      "category": "missions",
+      "title": "The Prawn Exchange",
+      "mission": "Area of Interest",
+      "theme": "ITS 18",
+      "homeX": -43.8,
+      "homeY": 1.52,
+      "homeZ": 31.5
+    },
+    {
+      "guid": "4d400c",
+      "category": "missions",
+      "title": "Fort Frolic",
+      "mission": "B-Pong",
+      "theme": "ITS 18",
+      "homeX": -37.4,
+      "homeY": 1.52,
+      "homeZ": 31.5
+    },
+    {
+      "guid": "4d400d",
+      "category": "missions",
+      "title": "Frostline Relay",
+      "mission": "B-Pong",
+      "theme": "ITS 18",
+      "homeX": -31.0,
+      "homeY": 1.52,
+      "homeZ": 31.5
+    },
+    {
+      "guid": "4d400e",
+      "category": "missions",
+      "title": "The Ninth Redoubt",
+      "mission": "B-Pong",
+      "theme": "ITS 18",
+      "homeX": -24.599999999999994,
+      "homeY": 1.52,
+      "homeZ": 31.5
+    },
+    {
+      "guid": "4d400f",
+      "category": "missions",
+      "title": "Vanta Customs Yard",
+      "mission": "B-Pong",
+      "theme": "ITS 18",
+      "homeX": -18.199999999999996,
+      "homeY": 1.52,
+      "homeZ": 31.5
+    },
+    {
+      "guid": "4d4010",
+      "category": "missions",
+      "title": "Bellwether Incline",
+      "mission": "Battleground",
+      "theme": "ITS 18",
+      "homeX": -63.0,
+      "homeY": 1.52,
+      "homeZ": 23.0
+    },
+    {
+      "guid": "4d4011",
+      "category": "missions",
+      "title": "Cairnfall Sanctuary",
+      "mission": "Battleground",
+      "theme": "ITS 18",
+      "homeX": -56.6,
+      "homeY": 1.52,
+      "homeZ": 23.0
+    },
+    {
+      "guid": "4d4012",
+      "category": "missions",
+      "title": "Imperial Curfew",
+      "mission": "Battleground",
+      "theme": "ITS 18",
+      "homeX": -50.2,
+      "homeY": 1.52,
+      "homeZ": 23.0
+    },
+    {
+      "guid": "4d4013",
+      "category": "missions",
+      "title": "Kestrel Lunar Base",
+      "mission": "Battleground",
+      "theme": "ITS 18",
+      "homeX": -43.8,
+      "homeY": 1.52,
+      "homeZ": 23.0
+    },
+    {
+      "guid": "4d4014",
+      "category": "missions",
+      "title": "Asterion Research Campus",
+      "mission": "Corporate Appropriation",
+      "theme": "ITS 18",
+      "homeX": -37.4,
+      "homeY": 1.52,
+      "homeZ": 23.0
+    },
+    {
+      "guid": "4d4015",
+      "category": "missions",
+      "title": "Bellwether Incline",
+      "mission": "Corporate Appropriation",
+      "theme": "ITS 18",
+      "homeX": -31.0,
+      "homeY": 1.52,
+      "homeZ": 23.0
+    },
+    {
+      "guid": "4d4016",
+      "category": "missions",
+      "title": "Poictesme",
+      "mission": "Corporate Appropriation",
+      "theme": "ITS 18",
+      "homeX": -24.599999999999994,
+      "homeY": 1.52,
+      "homeZ": 23.0
+    },
+    {
+      "guid": "4d4017",
+      "category": "missions",
+      "title": "Vanta Customs Yard",
+      "mission": "Corporate Appropriation",
+      "theme": "ITS 18",
+      "homeX": -18.199999999999996,
+      "homeY": 1.52,
+      "homeZ": 23.0
+    },
+    {
+      "guid": "4d4018",
+      "category": "missions",
+      "title": "Ironveil Complex",
+      "mission": "Critical Intervention",
+      "theme": "ITS 18",
+      "homeX": -63.0,
+      "homeY": 1.52,
+      "homeZ": 14.5
+    },
+    {
+      "guid": "4d4019",
+      "category": "missions",
+      "title": "Meridian Exchange",
+      "mission": "Critical Intervention",
+      "theme": "ITS 18",
+      "homeX": -56.6,
+      "homeY": 1.52,
+      "homeZ": 14.5
+    },
+    {
+      "guid": "4d401a",
+      "category": "missions",
+      "title": "Port Meridian",
+      "mission": "Critical Intervention",
+      "theme": "ITS 18",
+      "homeX": -50.2,
+      "homeY": 1.52,
+      "homeZ": 14.5
+    },
+    {
+      "guid": "4d401b",
+      "category": "missions",
+      "title": "Scarif Archive Seven",
+      "mission": "Critical Intervention",
+      "theme": "ITS 18",
+      "homeX": -43.8,
+      "homeY": 1.52,
+      "homeZ": 14.5
+    },
+    {
+      "guid": "4d401c",
+      "category": "missions",
+      "title": "Azure Palace",
+      "mission": "Crossing Lines",
+      "theme": "ITS 18",
+      "homeX": -37.4,
+      "homeY": 1.52,
+      "homeZ": 14.5
+    },
+    {
+      "guid": "4d401d",
+      "category": "missions",
+      "title": "Canopy Blacksite",
+      "mission": "Crossing Lines",
+      "theme": "ITS 18",
+      "homeX": -31.0,
+      "homeY": 1.52,
+      "homeZ": 14.5
+    },
+    {
+      "guid": "4d401e",
+      "category": "missions",
+      "title": "Poictesme",
+      "mission": "Crossing Lines",
+      "theme": "ITS 18",
+      "homeX": -24.599999999999994,
+      "homeY": 1.52,
+      "homeZ": 14.5
+    },
+    {
+      "guid": "4d401f",
+      "category": "missions",
+      "title": "Veyra Gate",
+      "mission": "Crossing Lines",
+      "theme": "ITS 18",
+      "homeX": -18.199999999999996,
+      "homeY": 1.52,
+      "homeZ": 14.5
+    },
+    {
+      "guid": "4d4020",
+      "category": "missions",
+      "title": "Kitefall Ward",
+      "mission": "Cutthroat",
+      "theme": "ITS 18",
+      "homeX": -63.0,
+      "homeY": 1.52,
+      "homeZ": 6.0
+    },
+    {
+      "guid": "4d4021",
+      "category": "missions",
+      "title": "Long Watch",
+      "mission": "Cutthroat",
+      "theme": "ITS 18",
+      "homeX": -56.6,
+      "homeY": 1.52,
+      "homeZ": 6.0
+    },
+    {
+      "guid": "4d4022",
+      "category": "missions",
+      "title": "Redline Interchange",
+      "mission": "Cutthroat",
+      "theme": "ITS 18",
+      "homeX": -50.2,
+      "homeY": 1.52,
+      "homeZ": 6.0
+    },
+    {
+      "guid": "4d4023",
+      "category": "missions",
+      "title": "Tree of Life",
+      "mission": "Cutthroat",
+      "theme": "ITS 18",
+      "homeX": -43.8,
+      "homeY": 1.52,
+      "homeZ": 6.0
+    },
+    {
+      "guid": "4d4024",
+      "category": "missions",
+      "title": "Kestrel Lunar Base",
+      "mission": "Data Harvest",
+      "theme": "ITS 18",
+      "homeX": -37.4,
+      "homeY": 1.52,
+      "homeZ": 6.0
+    },
+    {
+      "guid": "4d4025",
+      "category": "missions",
+      "title": "Long Watch",
+      "mission": "Data Harvest",
+      "theme": "ITS 18",
+      "homeX": -31.0,
+      "homeY": 1.52,
+      "homeZ": 6.0
+    },
+    {
+      "guid": "4d4026",
+      "category": "missions",
+      "title": "Scarif Archive Seven",
+      "mission": "Data Harvest",
+      "theme": "ITS 18",
+      "homeX": -24.599999999999994,
+      "homeY": 1.52,
+      "homeZ": 6.0
+    },
+    {
+      "guid": "4d4027",
+      "category": "missions",
+      "title": "Verdant Exchange",
+      "mission": "Data Harvest",
+      "theme": "ITS 18",
+      "homeX": -18.199999999999996,
+      "homeY": 1.52,
+      "homeZ": 6.0
+    },
+    {
+      "guid": "4d4028",
+      "category": "missions",
+      "title": "Fort Frolic",
+      "mission": "Double Bind",
+      "theme": "ITS 18",
+      "homeX": -63.0,
+      "homeY": 1.52,
+      "homeZ": -2.5
+    },
+    {
+      "guid": "4d4029",
+      "category": "missions",
+      "title": "Ironveil Complex",
+      "mission": "Double Bind",
+      "theme": "ITS 18",
+      "homeX": -56.6,
+      "homeY": 1.52,
+      "homeZ": -2.5
+    },
+    {
+      "guid": "4d402a",
+      "category": "missions",
+      "title": "Meridian Exchange",
+      "mission": "Double Bind",
+      "theme": "ITS 18",
+      "homeX": -50.2,
+      "homeY": 1.52,
+      "homeZ": -2.5
+    },
+    {
+      "guid": "4d402b",
+      "category": "missions",
+      "title": "Neon Shogunate",
+      "mission": "Double Bind",
+      "theme": "ITS 18",
+      "homeX": -43.8,
+      "homeY": 1.52,
+      "homeZ": -2.5
+    },
+    {
+      "guid": "4d402c",
+      "category": "missions",
+      "title": "Azure Palace",
+      "mission": "Evacuation",
+      "theme": "ITS 18",
+      "homeX": -37.4,
+      "homeY": 1.52,
+      "homeZ": -2.5
+    },
+    {
+      "guid": "4d402d",
+      "category": "missions",
+      "title": "Canopy Blacksite",
+      "mission": "Evacuation",
+      "theme": "ITS 18",
+      "homeX": -31.0,
+      "homeY": 1.52,
+      "homeZ": -2.5
+    },
+    {
+      "guid": "4d402e",
+      "category": "missions",
+      "title": "Frostline Relay",
+      "mission": "Evacuation",
+      "theme": "ITS 18",
+      "homeX": -24.599999999999994,
+      "homeY": 1.52,
+      "homeZ": -2.5
+    },
+    {
+      "guid": "4d402f",
+      "category": "missions",
+      "title": "Leviathans Wake",
+      "mission": "Evacuation",
+      "theme": "ITS 18",
+      "homeX": -18.199999999999996,
+      "homeY": 1.52,
+      "homeZ": -2.5
+    },
+    {
+      "guid": "4d4030",
+      "category": "missions",
+      "title": "Asterion Research Campus",
+      "mission": "Hardlock",
+      "theme": "ITS 18",
+      "homeX": -63.0,
+      "homeY": 1.52,
+      "homeZ": -11.0
+    },
+    {
+      "guid": "4d4031",
+      "category": "missions",
+      "title": "Ironveil Complex",
+      "mission": "Hardlock",
+      "theme": "ITS 18",
+      "homeX": -56.6,
+      "homeY": 1.52,
+      "homeZ": -11.0
+    },
+    {
+      "guid": "4d4032",
+      "category": "missions",
+      "title": "Night Shift at the Spinner Impound",
+      "mission": "Hardlock",
+      "theme": "ITS 18",
+      "homeX": -50.2,
+      "homeY": 1.52,
+      "homeZ": -11.0
+    },
+    {
+      "guid": "4d4033",
+      "category": "missions",
+      "title": "The Ninth Redoubt",
+      "mission": "Hardlock",
+      "theme": "ITS 18",
+      "homeX": -43.8,
+      "homeY": 1.52,
+      "homeZ": -11.0
+    },
+    {
+      "guid": "4d4034",
+      "category": "missions",
+      "title": "Meridian Exchange",
+      "mission": "Last Launch",
+      "theme": "ITS 18",
+      "homeX": -37.4,
+      "homeY": 1.52,
+      "homeZ": -11.0
+    },
+    {
+      "guid": "4d4035",
+      "category": "missions",
+      "title": "Port Meridian",
+      "mission": "Last Launch",
+      "theme": "ITS 18",
+      "homeX": -31.0,
+      "homeY": 1.52,
+      "homeZ": -11.0
+    },
+    {
+      "guid": "4d4036",
+      "category": "missions",
+      "title": "Switchback Quarter",
+      "mission": "Last Launch",
+      "theme": "ITS 18",
+      "homeX": -24.599999999999994,
+      "homeY": 1.52,
+      "homeZ": -11.0
+    },
+    {
+      "guid": "4d4037",
+      "category": "missions",
+      "title": "Vanta Customs Yard",
+      "mission": "Last Launch",
+      "theme": "ITS 18",
+      "homeX": -18.199999999999996,
+      "homeY": 1.52,
+      "homeZ": -11.0
+    },
+    {
+      "guid": "4d4038",
+      "category": "missions",
+      "title": "Cairnfall Sanctuary",
+      "mission": "Neutralization",
+      "theme": "ITS 18",
+      "homeX": -63.0,
+      "homeY": 1.52,
+      "homeZ": -19.5
+    },
+    {
+      "guid": "4d4039",
+      "category": "missions",
+      "title": "Imperial Curfew",
+      "mission": "Neutralization",
+      "theme": "ITS 18",
+      "homeX": -56.6,
+      "homeY": 1.52,
+      "homeZ": -19.5
+    },
+    {
+      "guid": "4d403a",
+      "category": "missions",
+      "title": "Poictesme",
+      "mission": "Neutralization",
+      "theme": "ITS 18",
+      "homeX": -50.2,
+      "homeY": 1.52,
+      "homeZ": -19.5
+    },
+    {
+      "guid": "4d403b",
+      "category": "missions",
+      "title": "Vesper Glassworks",
+      "mission": "Neutralization",
+      "theme": "ITS 18",
+      "homeX": -43.8,
+      "homeY": 1.52,
+      "homeZ": -19.5
+    },
+    {
+      "guid": "4d403c",
+      "category": "missions",
+      "title": "Halcyon Thermal Baths",
+      "mission": "Outbreak",
+      "theme": "ITS 18",
+      "homeX": -37.4,
+      "homeY": 1.52,
+      "homeZ": -19.5
+    },
+    {
+      "guid": "4d403d",
+      "category": "missions",
+      "title": "Lazarus Institute",
+      "mission": "Outbreak",
+      "theme": "ITS 18",
+      "homeX": -31.0,
+      "homeY": 1.52,
+      "homeZ": -19.5
+    },
+    {
+      "guid": "4d403e",
+      "category": "missions",
+      "title": "Old Quarter Excavation",
+      "mission": "Outbreak",
+      "theme": "ITS 18",
+      "homeX": -24.599999999999994,
+      "homeY": 1.52,
+      "homeZ": -19.5
+    },
+    {
+      "guid": "4d403f",
+      "category": "missions",
+      "title": "Saltwick Floodgate",
+      "mission": "Outbreak",
+      "theme": "ITS 18",
+      "homeX": -18.199999999999996,
+      "homeY": 1.52,
+      "homeZ": -19.5
+    },
+    {
+      "guid": "4d4040",
+      "category": "missions",
+      "title": "Halcyon Thermal Baths",
+      "mission": "Provisioning",
+      "theme": "ITS 18",
+      "homeX": -63.0,
+      "homeY": 1.52,
+      "homeZ": -28.0
+    },
+    {
+      "guid": "4d4041",
+      "category": "missions",
+      "title": "Sirocco Wells",
+      "mission": "Provisioning",
+      "theme": "ITS 18",
+      "homeX": -56.6,
+      "homeY": 1.52,
+      "homeZ": -28.0
+    },
+    {
+      "guid": "4d4042",
+      "category": "missions",
+      "title": "The Find at Bore 03",
+      "mission": "Provisioning",
+      "theme": "ITS 18",
+      "homeX": -50.2,
+      "homeY": 1.52,
+      "homeZ": -28.0
+    },
+    {
+      "guid": "4d4043",
+      "category": "missions",
+      "title": "The Prawn Exchange",
+      "mission": "Provisioning",
+      "theme": "ITS 18",
+      "homeX": -43.8,
+      "homeY": 1.52,
+      "homeZ": -28.0
+    },
+    {
+      "guid": "4d4044",
+      "category": "missions",
+      "title": "Frostline Relay",
+      "mission": "Superiority",
+      "theme": "ITS 18",
+      "homeX": -37.4,
+      "homeY": 1.52,
+      "homeZ": -28.0
+    },
+    {
+      "guid": "4d4045",
+      "category": "missions",
+      "title": "Kitefall Ward",
+      "mission": "Superiority",
+      "theme": "ITS 18",
+      "homeX": -31.0,
+      "homeY": 1.52,
+      "homeZ": -28.0
+    },
+    {
+      "guid": "4d4046",
+      "category": "missions",
+      "title": "Tree of Life",
+      "mission": "Superiority",
+      "theme": "ITS 18",
+      "homeX": -24.599999999999994,
+      "homeY": 1.52,
+      "homeZ": -28.0
+    },
+    {
+      "guid": "4d4047",
+      "category": "missions",
+      "title": "Vesper Glassworks",
+      "mission": "Superiority",
+      "theme": "ITS 18",
+      "homeX": -18.199999999999996,
+      "homeY": 1.52,
+      "homeZ": -28.0
+    },
+    {
+      "guid": "4d4048",
+      "category": "missions",
+      "title": "Lazarus Institute",
+      "mission": "The Dig",
+      "theme": "ITS 18",
+      "homeX": -63.0,
+      "homeY": 1.52,
+      "homeZ": -36.5
+    },
+    {
+      "guid": "4d4049",
+      "category": "missions",
+      "title": "Old Quarter Excavation",
+      "mission": "The Dig",
+      "theme": "ITS 18",
+      "homeX": -56.6,
+      "homeY": 1.52,
+      "homeZ": -36.5
+    },
+    {
+      "guid": "4d404a",
+      "category": "missions",
+      "title": "Sirocco Wells",
+      "mission": "The Dig",
+      "theme": "ITS 18",
+      "homeX": -50.2,
+      "homeY": 1.52,
+      "homeZ": -36.5
+    },
+    {
+      "guid": "4d404b",
+      "category": "missions",
+      "title": "The Find at Bore 03",
+      "mission": "The Dig",
+      "theme": "ITS 18",
+      "homeX": -43.8,
+      "homeY": 1.52,
+      "homeZ": -36.5
+    },
+    {
+      "guid": "4d404c",
+      "category": "missions",
+      "title": "Imperial Curfew",
+      "mission": "Uplink Center",
+      "theme": "ITS 18",
+      "homeX": -37.4,
+      "homeY": 1.52,
+      "homeZ": -36.5
+    },
+    {
+      "guid": "4d404d",
+      "category": "missions",
+      "title": "Scarif Archive Seven",
+      "mission": "Uplink Center",
+      "theme": "ITS 18",
+      "homeX": -31.0,
+      "homeY": 1.52,
+      "homeZ": -36.5
+    },
+    {
+      "guid": "4d404e",
+      "category": "missions",
+      "title": "Switchback Quarter",
+      "mission": "Uplink Center",
+      "theme": "ITS 18",
+      "homeX": -24.599999999999994,
+      "homeY": 1.52,
+      "homeZ": -36.5
+    },
+    {
+      "guid": "4d404f",
+      "category": "missions",
+      "title": "Verdant Exchange",
+      "mission": "Uplink Center",
+      "theme": "ITS 18",
+      "homeX": -18.199999999999996,
+      "homeY": 1.52,
+      "homeZ": -36.5
+    },
+    {
+      "guid": "4d4050",
+      "category": "top40",
+      "title": "Lobo's Top 40 Winners Round 1 Map",
+      "mission": "Corporate Appropriation",
+      "theme": "Asterion Research Campus",
+      "homeX": 11.5,
+      "homeY": 1.52,
+      "homeZ": -14.0
+    },
+    {
+      "guid": "4d4051",
+      "category": "top40",
+      "title": "Lobo's Top 40 Winners Round 2 Map",
+      "mission": "Superiority",
+      "theme": "Frostline Relay",
+      "homeX": 26.5,
+      "homeY": 1.52,
+      "homeZ": -14.0
+    },
+    {
+      "guid": "4d4052",
+      "category": "top40",
+      "title": "Lobo's Top 40 Winners Round 3 Map",
+      "mission": "Uplink Center",
+      "theme": "Verdant Exchange",
+      "homeX": 34.0,
+      "homeY": 1.52,
+      "homeZ": -14.0
+    },
+    {
+      "guid": "4d4053",
+      "category": "top40",
+      "title": "Lobo's Top 40 Winners Round 4 Map",
+      "mission": "The Dig",
+      "theme": "Old Quarter Excavation",
+      "homeX": 41.5,
+      "homeY": 1.52,
+      "homeZ": -14.0
+    },
+    {
+      "guid": "4d4054",
+      "category": "top40",
+      "title": "Lobo's Top 40 Winners Round 5 Map",
+      "mission": "Area of Interest",
+      "theme": "Saltwick Floodgate",
+      "homeX": 49.0,
+      "homeY": 1.52,
+      "homeZ": -14.0
+    },
+    {
+      "guid": "4d4055",
+      "category": "top40",
+      "title": "Lobo's Top 40 Losers Round 1 Map",
+      "mission": "Annihilation",
+      "theme": "Canopy Blacksite",
+      "homeX": 56.5,
+      "homeY": 1.52,
+      "homeZ": -14.0
+    },
+    {
+      "guid": "4d4056",
+      "category": "top40",
+      "title": "Lobo's Top 40 Losers Round 3 Map",
+      "mission": "Cutthroat",
+      "theme": "Redline Interchange",
+      "homeX": 4.0,
+      "homeY": 1.52,
+      "homeZ": -23.0
+    },
+    {
+      "guid": "4d4057",
+      "category": "top40",
+      "title": "Lobo's Top 40 Losers Round 7 Map",
+      "mission": "Hardlock",
+      "theme": "Ironveil Complex",
+      "homeX": 11.5,
+      "homeY": 1.52,
+      "homeZ": -23.0
+    },
+    {
+      "guid": "4d4058",
+      "category": "top40",
+      "title": "Lobo's Top 40 Losers Round 4 Map",
+      "mission": "Battleground",
+      "theme": "Cairnfall Sanctuary",
+      "homeX": 19.0,
+      "homeY": 1.52,
+      "homeZ": -23.0
+    },
+    {
+      "guid": "4d4059",
+      "category": "top40",
+      "title": "Lobo's Top 40 Losers Round 5 Map",
+      "mission": "Neutralization",
+      "theme": "Vesper Glassworks",
+      "homeX": 26.5,
+      "homeY": 1.52,
+      "homeZ": -23.0
+    },
+    {
+      "guid": "4d405a",
+      "category": "top40",
+      "title": "Lobo's Top 40 Losers Round 6 Map",
+      "mission": "Outbreak",
+      "theme": "Halcyon Thermal Baths",
+      "homeX": 34.0,
+      "homeY": 1.52,
+      "homeZ": -23.0
+    },
+    {
+      "guid": "4d405b",
+      "category": "top40",
+      "title": "Lobo's Top 40 Final Map",
+      "mission": "Double Bind",
+      "theme": "Neon Shogunate",
+      "homeX": 41.5,
+      "homeY": 1.52,
+      "homeZ": -23.0
+    },
+    {
+      "guid": "4d405c",
+      "category": "top40",
+      "title": "Lobo's Top 40 Losers Round 2 Map",
+      "mission": "Provisioning",
+      "theme": "Sirocco Wells",
+      "homeX": 49.0,
+      "homeY": 1.52,
+      "homeZ": -23.0
+    },
+    {
+      "guid": "4d405d",
+      "category": "top40",
+      "title": "Lobo's Top 40 Losers Round 8 Map",
+      "mission": "Critical Intervention",
+      "theme": "Meridian Exchange",
+      "homeX": 56.5,
+      "homeY": 1.52,
+      "homeZ": -23.0
+    },
+    {
+      "guid": "4d405e",
+      "category": "campaign",
+      "title": "Verde Wilds · Greenwood River Crossing",
+      "mission": "Frontline",
+      "theme": "Verde Wilds",
+      "homeX": 4.0,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d405f",
+      "category": "campaign",
+      "title": "Verde Wilds · Greenwood Station Jungle Outpost",
+      "mission": "Frontline",
+      "theme": "Verde Wilds",
+      "homeX": 11.5,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4060",
+      "category": "campaign",
+      "title": "Verde Wilds · Greenwood River Crossing",
+      "mission": "Supremacy",
+      "theme": "Verde Wilds",
+      "homeX": 19.0,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4061",
+      "category": "campaign",
+      "title": "Verde Wilds · Greenwood Station Jungle Outpost",
+      "mission": "Supremacy",
+      "theme": "Verde Wilds",
+      "homeX": 26.5,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4062",
+      "category": "campaign",
+      "title": "Echo Shores · Freeport Echo",
+      "mission": "Frontline",
+      "theme": "Echo Shores",
+      "homeX": 34.0,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4063",
+      "category": "campaign",
+      "title": "Echo Shores · Freeport Echo",
+      "mission": "Supremacy",
+      "theme": "Echo Shores",
+      "homeX": 41.5,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4064",
+      "category": "campaign",
+      "title": "Echo Shores · Dockside Operations",
+      "mission": "Supremacy",
+      "theme": "Echo Shores",
+      "homeX": 49.0,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4065",
+      "category": "campaign",
+      "title": "Echo Shores · Dockside Operations",
+      "mission": "Frontline",
+      "theme": "Echo Shores",
+      "homeX": 56.5,
+      "homeY": 1.52,
+      "homeZ": 40.0
+    },
+    {
+      "guid": "4d4066",
+      "category": "campaign",
+      "title": "Harmony Province · Courtyard District",
+      "mission": "Supremacy",
+      "theme": "Harmony Province",
+      "homeX": 4.0,
+      "homeY": 1.52,
+      "homeZ": 31.0
+    },
+    {
+      "guid": "4d4067",
+      "category": "campaign",
+      "title": "Harmony Province · Courtyard District",
+      "mission": "Frontline",
+      "theme": "Harmony Province",
+      "homeX": 11.5,
+      "homeY": 1.52,
+      "homeZ": 31.0
+    },
+    {
+      "guid": "4d4068",
+      "category": "campaign",
+      "title": "Harmony Province · Civic Gardens",
+      "mission": "Frontline",
+      "theme": "Harmony Province",
+      "homeX": 19.0,
+      "homeY": 1.52,
+      "homeZ": 31.0
+    },
+    {
+      "guid": "4d4069",
+      "category": "campaign",
+      "title": "Harmony Province · Civic Gardens",
+      "mission": "Supremacy",
+      "theme": "Harmony Province",
+      "homeX": 26.5,
+      "homeY": 1.52,
+      "homeZ": 31.0
+    },
+    {
+      "guid": "4d406a",
+      "category": "campaign",
+      "title": "Ember Highlands · Red Mesa Settlement",
+      "mission": "Frontline",
+      "theme": "Ember Highlands",
+      "homeX": 34.0,
+      "homeY": 1.52,
+      "homeZ": 31.0
+    },
+    {
+      "guid": "4d406b",
+      "category": "campaign",
+      "title": "Ember Highlands · Red Mesa Settlement",
+      "mission": "Supremacy",
+      "theme": "Ember Highlands",
+      "homeX": 41.5,
+      "homeY": 1.52,
+      "homeZ": 31.0
+    },
+    {
+      "guid": "4d406c",
+      "category": "campaign",
+      "title": "Ember Highlands · Geothermal Works",
+      "mission": "Frontline",
+      "theme": "Ember Highlands",
+      "homeX": 49.0,
+      "homeY": 1.52,
+      "homeZ": 31.0
+    },
+    {
+      "guid": "4d406d",
+      "category": "campaign",
+      "title": "Ember Highlands · Geothermal Works",
+      "mission": "Supremacy",
+      "theme": "Ember Highlands",
+      "homeX": 56.5,
+      "homeY": 1.52,
+      "homeZ": 31.0
+    },
+    {
+      "guid": "4d406e",
+      "category": "campaign",
+      "title": "Crystal Frontier · Faultline Works",
+      "mission": "Frontline",
+      "theme": "Crystal Frontier",
+      "homeX": 4.0,
+      "homeY": 1.52,
+      "homeZ": 22.0
+    },
+    {
+      "guid": "4d406f",
+      "category": "campaign",
+      "title": "Crystal Frontier · Faultline Works",
+      "mission": "Supremacy",
+      "theme": "Crystal Frontier",
+      "homeX": 11.5,
+      "homeY": 1.52,
+      "homeZ": 22.0
+    },
+    {
+      "guid": "4d4070",
+      "category": "campaign",
+      "title": "Crystal Frontier · Rift Research Station",
+      "mission": "Frontline",
+      "theme": "Crystal Frontier",
+      "homeX": 19.0,
+      "homeY": 1.52,
+      "homeZ": 22.0
+    },
+    {
+      "guid": "4d4071",
+      "category": "campaign",
+      "title": "Crystal Frontier · Rift Research Station",
+      "mission": "Supremacy",
+      "theme": "Crystal Frontier",
+      "homeX": 26.5,
+      "homeY": 1.52,
+      "homeZ": 22.0
+    },
+    {
+      "guid": "4d4072",
+      "category": "campaign",
+      "title": "Iron Corridor · Iron Junction Freight Yard",
+      "mission": "Frontline",
+      "theme": "Iron Corridor",
+      "homeX": 34.0,
+      "homeY": 1.52,
+      "homeZ": 22.0
+    },
+    {
+      "guid": "4d4073",
+      "category": "campaign",
+      "title": "Iron Corridor · Iron Junction Freight Yard",
+      "mission": "Supremacy",
+      "theme": "Iron Corridor",
+      "homeX": 41.5,
+      "homeY": 1.52,
+      "homeZ": 22.0
+    },
+    {
+      "guid": "4d4074",
+      "category": "campaign",
+      "title": "Iron Corridor · Transit & Maintenance Hub",
+      "mission": "Frontline",
+      "theme": "Iron Corridor",
+      "homeX": 49.0,
+      "homeY": 1.52,
+      "homeZ": 22.0
+    },
+    {
+      "guid": "4d4075",
+      "category": "campaign",
+      "title": "Iron Corridor · Transit & Maintenance Hub",
+      "mission": "Supremacy",
+      "theme": "Iron Corridor",
+      "homeX": 56.5,
+      "homeY": 1.52,
+      "homeZ": 22.0
+    },
+    {
+      "guid": "4d4076",
+      "category": "campaign",
+      "title": "Korin Range · Research Valley",
+      "mission": "Frontline",
+      "theme": "Korin Range",
+      "homeX": 4.0,
+      "homeY": 1.52,
+      "homeZ": 13.0
+    },
+    {
+      "guid": "4d4077",
+      "category": "campaign",
+      "title": "Korin Range · Research Valley",
+      "mission": "Supremacy",
+      "theme": "Korin Range",
+      "homeX": 11.5,
+      "homeY": 1.52,
+      "homeZ": 13.0
+    },
+    {
+      "guid": "4d4078",
+      "category": "campaign",
+      "title": "Korin Range · High Pass",
+      "mission": "Frontline",
+      "theme": "Korin Range",
+      "homeX": 19.0,
+      "homeY": 1.52,
+      "homeZ": 13.0
+    },
+    {
+      "guid": "4d4079",
+      "category": "campaign",
+      "title": "Korin Range · High Pass",
+      "mission": "Supremacy",
+      "theme": "Korin Range",
+      "homeX": 26.5,
+      "homeY": 1.52,
+      "homeZ": 13.0
+    },
+    {
+      "guid": "4d407a",
+      "category": "campaign",
+      "title": "Sulfur Basin · Helios Refinery",
+      "mission": "Supremacy",
+      "theme": "Sulfur Basin",
+      "homeX": 34.0,
+      "homeY": 1.52,
+      "homeZ": 13.0
+    },
+    {
+      "guid": "4d407b",
+      "category": "campaign",
+      "title": "Sulfur Basin · Helios Extraction Fields",
+      "mission": "Frontline",
+      "theme": "Sulfur Basin",
+      "homeX": 41.5,
+      "homeY": 1.52,
+      "homeZ": 13.0
+    },
+    {
+      "guid": "4d407c",
+      "category": "campaign",
+      "title": "Sulfur Basin · Helios Extraction Fields",
+      "mission": "Supremacy",
+      "theme": "Sulfur Basin",
+      "homeX": 49.0,
+      "homeY": 1.52,
+      "homeZ": 13.0
+    },
+    {
+      "guid": "4d407d",
+      "category": "campaign",
+      "title": "Sulfur Basin · Helios Refinery",
+      "mission": "Frontline",
+      "theme": "Sulfur Basin",
+      "homeX": 56.5,
+      "homeY": 1.52,
+      "homeZ": 13.0
+    },
+    {
+      "guid": "4d407f",
+      "category": "campaign",
+      "title": "Nova Prospect · Orbital Logistics District",
+      "mission": "Frontline",
+      "theme": "Nova Prospect",
+      "homeX": 4.0,
+      "homeY": 1.52,
+      "homeZ": 4.0
+    },
+    {
+      "guid": "4d4080",
+      "category": "campaign",
+      "title": "Nova Prospect · Orbital Logistics District",
+      "mission": "Supremacy",
+      "theme": "Nova Prospect",
+      "homeX": 11.5,
+      "homeY": 1.52,
+      "homeZ": 4.0
+    },
+    {
+      "guid": "4d4081",
+      "category": "campaign",
+      "title": "Nova Prospect · Administrative District",
+      "mission": "Supremacy",
+      "theme": "Nova Prospect",
+      "homeX": 19.0,
+      "homeY": 1.52,
+      "homeZ": 4.0
+    },
+    {
+      "guid": "4d4082",
+      "category": "campaign",
+      "title": "Nova Prospect · Administrative District",
+      "mission": "Frontline",
+      "theme": "Nova Prospect",
+      "homeX": 26.5,
+      "homeY": 1.52,
+      "homeZ": 4.0
+    },
+    {
+      "guid": "4d4083",
+      "category": "campaign",
+      "title": "Northward Expanse · New Al-Medina Research Network",
+      "mission": "Frontline",
+      "theme": "Northward Expanse",
+      "homeX": 34.0,
+      "homeY": 1.52,
+      "homeZ": 4.0
+    },
+    {
+      "guid": "4d4084",
+      "category": "campaign",
+      "title": "Northward Expanse · New Al-Medina Research Network",
+      "mission": "Supremacy",
+      "theme": "Northward Expanse",
+      "homeX": 41.5,
+      "homeY": 1.52,
+      "homeZ": 4.0
+    },
+    {
+      "guid": "4d4085",
+      "category": "campaign",
+      "title": "Northward Expanse · Northern Survey Frontier",
+      "mission": "Frontline",
+      "theme": "Northward Expanse",
+      "homeX": 49.0,
+      "homeY": 1.52,
+      "homeZ": 4.0
+    },
+    {
+      "guid": "4d4086",
+      "category": "campaign",
+      "title": "Northward Expanse · Northern Survey Frontier",
+      "mission": "Supremacy",
+      "theme": "Northward Expanse",
+      "homeX": 56.5,
+      "homeY": 1.52,
+      "homeZ": 4.0
+    },
+    {
+      "guid": "4d4087",
+      "category": "campaign",
+      "title": "Frostreach Wastes · Polar Expedition Zone",
+      "mission": "Frontline",
+      "theme": "Frostreach Wastes",
+      "homeX": 4.0,
+      "homeY": 1.52,
+      "homeZ": -5.0
+    },
+    {
+      "guid": "4d4088",
+      "category": "campaign",
+      "title": "Frostreach Wastes · Polar Expedition Zone",
+      "mission": "Supremacy",
+      "theme": "Frostreach Wastes",
+      "homeX": 11.5,
+      "homeY": 1.52,
+      "homeZ": -5.0
+    },
+    {
+      "guid": "4d4089",
+      "category": "campaign",
+      "title": "Frostreach Wastes · Frosthold Wastes",
+      "mission": "Frontline",
+      "theme": "Frostreach Wastes",
+      "homeX": 19.0,
+      "homeY": 1.52,
+      "homeZ": -5.0
+    },
+    {
+      "guid": "4d408a",
+      "category": "campaign",
+      "title": "Frostreach Wastes · Frosthold Wastes",
+      "mission": "Supremacy",
+      "theme": "Frostreach Wastes",
+      "homeX": 26.5,
+      "homeY": 1.52,
+      "homeZ": -5.0
+    },
+    {
+      "guid": "4d408b",
+      "category": "campaign",
+      "title": "Azure Coast · Tidal Infrastructure",
+      "mission": "Frontline",
+      "theme": "Azure Coast",
+      "homeX": 34.0,
+      "homeY": 1.52,
+      "homeZ": -5.0
+    },
+    {
+      "guid": "4d408c",
+      "category": "campaign",
+      "title": "Azure Coast · Coastal Access",
+      "mission": "Frontline",
+      "theme": "Azure Coast",
+      "homeX": 41.5,
+      "homeY": 1.52,
+      "homeZ": -5.0
+    },
+    {
+      "guid": "4d408d",
+      "category": "campaign",
+      "title": "Azure Coast · Tidal Infrastructure",
+      "mission": "Supremacy",
+      "theme": "Azure Coast",
+      "homeX": 49.0,
+      "homeY": 1.52,
+      "homeZ": -5.0
+    },
+    {
+      "guid": "4d408e",
+      "category": "campaign",
+      "title": "Azure Coast · Coastal Access",
+      "mission": "Supremacy",
+      "theme": "Azure Coast",
+      "homeX": 56.5,
+      "homeY": 1.52,
+      "homeZ": -5.0
+    },
+    {
+      "guid": "4d408f",
+      "category": "campaign",
+      "title": "Verde Wilds · Greenwood Survey Reach",
+      "mission": "The Missing Survey Team",
+      "theme": "Verde Wilds / Narrative",
+      "homeX": 4.0,
+      "homeY": 1.52,
+      "homeZ": -14.0
+    },
+    {
+      "guid": "4d4090",
+      "category": "campaign",
+      "title": "Azure Coast · Nereid Deep R7",
+      "mission": "Public terrain",
+      "theme": "Azure Coast",
+      "homeX": 19.0,
+      "homeY": 1.52,
+      "homeZ": -14.0
+    },
+    {
+      "guid": "4d4091",
+      "category": "campaign",
+      "title": "Cloudbreak Array",
+      "mission": "Network Node",
+      "theme": "Harmony City",
+      "homeX": 11.5,
+      "homeY": 1.52,
+      "homeZ": -32.0
+    },
+    {
+      "guid": "4d4092",
+      "category": "campaign",
+      "title": "Faultline Works",
+      "mission": "The First Ruin",
+      "theme": "Crystal Frontier",
+      "homeX": 19.0,
+      "homeY": 1.52,
+      "homeZ": -32.0
+    }
+  ]
+}

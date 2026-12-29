@@ -1,0 +1,35 @@
+{
+  "_note": "Authoritative N5.3 fireteam mechanics. Source: Infinity N5 rulebook v5.3, Infinity Fireteams (pp.130-140).",
+  "source": "eng-n5-update-5-3_compressed.pdf, pp.130-140",
+  "fireteam_structure": {
+    "core": "A Fireteam Core requires a Fireteam Leader (marked with a Fireteam Core Token) plus members within the Leader's Zone of Control (ZoC).",
+    "coherency": "All Fireteam members must fulfil the Coherency rule with respect to the Fireteam Leader (be within the Leader's ZoC).",
+    "creation": "Fireteams are created during Deployment Phase, or during the match by spending a Command Token (members must be in Coherency).",
+    "leader_token": "The Fireteam Leader is marked by placing the Fireteam Core Token next to them."
+  },
+  "fireteam_level_bonuses": {
+    "mechanic": "Fireteam Level is determined by the number of Troopers of the same Unit in a Fireteam (identified by matching name/label in the Fireteam Chart, e.g. '(Morat)').",
+    "bonuses": [
+      "BS Attack (+1 SD) Skill",
+      "+3 MOD to Discover Rolls and +1 MOD to Dodge Rolls",
+      "+1 MOD to BS Attack Rolls",
+      "Sixth Sense Special Skill"
+    ],
+    "note": "Bonuses apply to all Fireteam members; applied during Resolution after both players determine MODs."
+  },
+  "fireteam_order_skills": {
+    "note": "During a Fireteam Order, these Skills are performed by BOTH the Leader and all members:",
+    "skills": ["Reset", "Movement Label Skills (except Berserk)", "Dodge", "Move", "Jump", "Climb"]
+  },
+  "fireteam_aro": {
+    "single_aro": "Each enemy Trooper gets only one ARO against the whole Fireteam.",
+    "cc_reactive": "In Reactive Turn, if the Fireteam Leader is not engaged in a CC, choose an engaged Fireteam member to perform the CC Roll.",
+    "cc_active": "In Active Turn, only the Fireteam Leader performs the CC Roll (Close Combat with Multiple Troopers rule).",
+    "comms_attack": "In Reactive Turn, if a Fireteam has multiple Hackers declaring a Hacking ARO, each reactive Hacker may use a different Hacking Program."
+  },
+  "suppressive_fire": "A Trooper stops being part of a Fireteam if they declare Suppressive Fire. A Trooper's Suppressive Fire State is automatically cancelled if they join a Fireteam.",
+  "example_types": [
+    { "name": "Fireteam Core", "note": "Standard 5-member fireteam with a Leader." },
+    { "name": "Fireteam Haris", "note": "Leader-plus-one smaller fireteam." }
+  ]
+}

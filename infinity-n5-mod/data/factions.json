@@ -1,0 +1,15 @@
+{
+  "_note": "Faction tint palette sourced from the TTS Infinity N5 mod (TS_Save_12524.json) decal pallet. Faction abbreviations per the official Infinity N5 faction lists. This maps faction identity to Ironfield piece teams.",
+  "factions": [
+    { "id": "pano",   "name": "PanOceania",      "colour": "#1f4e8c", "tts_tag": "PanO" },
+    { "id": "yujing", "name": "Yu Jing",          "colour": "#9e1b32", "tts_tag": "Yu Jing" },
+    { "id": "ariadna","name": "Ariadna",          "colour": "#b8860b", "tts_tag": "Ariadna" },
+    { "id": "nomad",  "name": "Nomads",           "colour": "#3a3a3a", "tts_tag": "Nomads" },
+    { "id": "combine","name": "Combined Army",    "colour": "#4a2f6e", "tts_tag": "Combined Army" },
+    { "id": "tohaa",  "name": "Tohaa",            "colour": "#5a7d2a", "tts_tag": "Tohaa" },
+    { "id": "na2",    "name": "Neoterra",         "colour": "#0f7b6c", "tts_tag": "NA2" },
+    { "id": "haqq",   "name": "Haqqislam",        "colour": "#7a2f1e", "tts_tag": "Haqqislam" },
+    { "id": "aleph",  "name": "Aleph",            "colour": "#8a8a8a", "tts_tag": "Aleph" },
+    { "id": "o12",    "name": "O-12",             "colour": "#2f5fa8", "tts_tag": "O-12" }
+  ]
+}

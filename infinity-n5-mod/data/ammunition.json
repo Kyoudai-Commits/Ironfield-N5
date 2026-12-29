@@ -1,0 +1,31 @@
+{
+  "_note": "Authoritative N5.3 ammunition types. Source: Infinity N5 rulebook v5.3, Ammunition and Weaponry (pp.63-68).",
+  "source": "eng-n5-update-5-3_compressed.pdf, pp.63-68",
+  "ammunition_types": [
+    { "id": "N", "name": "Normal", "saving_roll": "ARM", "saving_rolls_per_hit": 1, "effect": "Each failed Saving Roll inflicts 1 Wound." },
+    { "id": "AP", "name": "Armor Piercing", "saving_roll": "ARM or BTS (halved)", "saving_rolls_per_hit": 1, "effect": "Halves the target's ARM or BTS Attribute for the Saving Roll." },
+    { "id": "DA", "name": "Double Action", "saving_roll": "ARM", "saving_rolls_per_hit": 2, "effect": "Target makes two Saving Rolls per hit." },
+    { "id": "eclipse", "name": "Eclipse", "saving_roll": "ARM", "saving_rolls_per_hit": 1, "effect": "Special rules per weapon profile." },
+    { "id": "em", "name": "Electromagnetic (E/M)", "saving_roll": "BTS (halved)", "saving_rolls_per_hit": 2, "effect": "Two Saving Rolls; BTS halved. Failed roll causes Isolated State; Immobilized-B if HI/TAG/REM/Vehicle." },
+    { "id": "exp", "name": "Explosive (EXP)", "saving_roll": "ARM", "saving_rolls_per_hit": 3, "effect": "Three Saving Rolls per hit. Template weapon area effect." },
+    { "id": "para", "name": "Paralysis (PARA)", "saving_roll": "BTS", "saving_rolls_per_hit": 1, "effect": "Causes Paralyzed State on failed Saving Roll." },
+    { "id": "shock", "name": "Shock", "saving_roll": "ARM", "saving_rolls_per_hit": 1, "effect": "Cancels Unconscious State of Dogged troopers (they pass directly to Dead)." },
+    { "id": "smoke", "name": "Smoke", "saving_roll": "-", "saving_rolls_per_hit": 0, "effect": "Creates Smoke Template (area denial). Multispectral Visor ignores LoF blockage." },
+    { "id": "stun", "name": "Stun", "saving_roll": "ARM", "saving_rolls_per_hit": 1, "effect": "Failed Saving Roll causes Stunned State; auto-fails subsequent Guts Roll." },
+    { "id": "t2", "name": "T2", "saving_roll": "ARM", "saving_rolls_per_hit": 1, "effect": "Each failed Saving Roll inflicts 2 Wounds." }
+  ],
+  "combined_ammunition": {
+    "mechanic": "Weapons combine ammunition types with '+' (e.g. AP+DA). Works as a single Ammunition adding the effects of each component.",
+    "critical_rule": "A Critical with Combined Ammunition forces one additional Saving Roll applying the effects of all component ammunition types.",
+    "examples": [
+      "AP+DA: two Saving Rolls (DA), ARM/BTS halved (AP)",
+      "AP+EXP: three Saving Rolls (EXP) + one (Critical), all ARM/BTS halved",
+      "N+E/M: two Saving Rolls (E/M), BTS halved; Normal inflicts wounds, E/M causes Isolated/Immobilized-B"
+    ]
+  },
+  "weapon_profile_fields": [
+    "name", "range", "ps", "burst (B)", "ammunition", "saving_roll_attribute",
+    "number_of_saving_rolls", "traits"
+  ],
+  "weapon_chart_note": "Full Weapons Chart is at rulebook page 176. Weapon profiles list Range (8/16/24/32/40/48/96 in), PS, B, Ammunition, Saving Roll Attribute, Number of Saving Rolls, and Traits."
+}

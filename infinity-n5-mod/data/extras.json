@@ -1,0 +1,65 @@
+{
+  "_note": "Authoritative ITS tournament extras and mechanics. Source: ITS Season 18: Overheat, v2026.09.11 (Corvus Belli), pp.21-37.",
+  "source": "ITS-Competitive-Rules-Overheat.pdf, pp.21-37",
+  "extras": [
+    {
+      "id": "escalation-tournament",
+      "name": "Escalation Tournament",
+      "page": 27,
+      "note": "Progressive army-point escalation across rounds."
+    },
+    {
+      "id": "free-game",
+      "name": "Free Game",
+      "page": 27,
+      "note": "Open play format."
+    },
+    {
+      "id": "soldiers-of-fortune",
+      "name": "Soldiers of Fortune",
+      "page": 27,
+      "note": "Mercenary troops can differ per Army List; fielding mercenaries costs 1 SWC. No duplication of Characters."
+    },
+    {
+      "id": "direct-action",
+      "name": "Direct Action",
+      "page": 28,
+      "note": "'No frills' extra: four scenarios, no Classified Deck, no HVT Models, no terrain special-skill advantages. Objectives and scoring modified vs full ITS."
+    },
+    {
+      "id": "reinforcements",
+      "name": "Reinforcements",
+      "page": 28,
+      "note": "Reinforcement Rules are used; all players must use Reinforcements (see Reinforcements Annex)."
+    },
+    {
+      "id": "resilience-operations",
+      "name": "Resilience Operations",
+      "page": 29,
+      "note": "Official Events must comply with Basic ITS Rules except they do NOT use ITS scenarios nor the Classified Deck. Players use the Tactical Objectives Deck and the Battle Conditions Deck."
+    },
+    {
+      "id": "team-ops",
+      "name": "Team-Ops",
+      "page": 29,
+      "note": "Team-Ops rules allowed; Spec-Ops Special Skill and units possessing it are NOT permitted. Each player may include one Team-Ops group (LI, HI, REM or equivalent), composition fixed for the tournament. Tacball drop capsules supply Troopers."
+    }
+  ],
+  "classified_objectives": {
+    "page": 34,
+    "mechanic": "Players select Classified Objectives from a Classified Deck; content is Private Information.",
+    "intelcom_card": "After choosing the first Classified Objective, the player informs the adversary if that card is their Classified Objective or their INTELCOM Card. Each player rolls a die; highest score announces first. Content is Private Information regardless.",
+    "intelcom_support_control": "At the end of the last Game Round, in Initiative order, the player adds the Support and Control Card value to Victory Points in a ZO of their choice, provided they have at least one Trooper in that ZO in a non-Null State."
+  },
+  "tactical_objectives": {
+    "page": 38,
+    "mechanic": "Players draw four cards from the Tactical Objectives Deck and discard one. Objectives are Private Information until end of game unless specified. A Command Token can discard one objective and draw a new one.",
+    "reveal": "At the start of the first Game Round, both players choose one Tactical Objective and reveal simultaneously. 'Priority Target' must be chosen if held.",
+    "extra_point": "Having accomplished more Tactical Objectives than the adversary gives 1 extra Objective Point.",
+    "accomplished": "An Objective is accomplished when the player has at least 1 Objective Point from it."
+  },
+  "battle_conditions": {
+    "page": 39,
+    "mechanic": "Battle Conditions establish modifiers, bonuses or penalties throughout the game. Drawn from the Battle Conditions Deck in Resilience Operations. F-13 Defensive Turrets are placed only if a Battle Condition card specifies it."
+  }
+}

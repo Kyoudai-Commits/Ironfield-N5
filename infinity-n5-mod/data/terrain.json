@@ -1,0 +1,20 @@
+{
+  "_note": "Terrain scaffold. The base table shape (4x4 green grid, Sky_Forest scenario) is observed from the TTS Infinity N5 save (TS_Save_12524.json). Terrain categories map to the official Infinity N5 'Terrain and Scenery' rules section. Marker semantics are Ironfield-mapping proposals pending validation against the full rules.",
+  "scenario_table": {
+    "name": "Sky_Forest",
+    "grid": "4x4",
+    "surface_colour": "green",
+    "source": "TTS save TS_Save_12524.json (observed)"
+  },
+  "terrain_types": [
+    { "id": "level_0", "name": "Ground (Level 0)",      "impedes_movement": false, "blocks_sight": false },
+    { "id": "level_1", "name": "Light Cover (Level 1)", "impedes_movement": false, "blocks_sight": false, "provides_cover": true },
+    { "id": "level_2", "name": "Vertical (Level 2)",    "impedes_movement": true,  "blocks_sight": false, "requires_climb": true },
+    { "id": "level_3", "name": "Rooftop (Level 3)",     "impedes_movement": true,  "blocks_sight": true,  "requires_climb": true }
+  ],
+  "special_terrain": [
+    { "id": "immune",   "name": "Immune Terrain", "note": "Immune to blast / drop attacks — verified in N5 rules" },
+    { "id": "block_lof","name": "Blocks Line of Fire", "note": "Solid obstacle for LoF (mapped to Ironfield terrain + sight modules)" },
+    { "id": "water",    "name": "Water / Impassable",  "note": "Impassable to movement" }
+  ]
+}

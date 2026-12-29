@@ -1,0 +1,29 @@
+{
+  "_note": "Authoritative ITS tournament scoring. Source: ITS Season 18: Overheat, v2026.09.11 (Corvus Belli), pages 13-14.",
+  "source": "ITS-Competitive-Rules-Overheat.pdf, pp.13-14",
+  "tournament_points": {
+    "victory": 4,
+    "tie": 2,
+    "defeat": 0,
+    "offensive_bonus": 1,
+    "offensive_bonus_condition": "Earning 5 or more Objective Points",
+    "defensive_bonus": 1,
+    "defensive_bonus_condition": "Losing by 2 or less Objective Points"
+  },
+  "tiebreak_order": [
+    "Tournament Points",
+    "Objective Points",
+    "Victory Points (Surviving Army Points)"
+  ],
+  "tournament_rounds_by_players": [
+    { "players": "4-8", "rounds": 3 },
+    { "players": "9-16", "rounds": 4 },
+    { "players": "17+", "rounds": 5 }
+  ],
+  "rounds_note": "Guideline; the Organizer decides but never fewer than 3.",
+  "scoresheet_fields": [
+    "round_number", "scenario", "table", "player",
+    "objective_points", "victory_points", "tournament_points"
+  ],
+  "_scoresheet_note": "Confirmed by control-tables.pdf (tournament control chart: Objective Points, Victory Points, Tournament Points per round)."
+}

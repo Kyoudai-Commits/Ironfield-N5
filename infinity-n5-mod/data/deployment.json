@@ -1,0 +1,25 @@
+{
+  "_note": "Authoritative ITS deployment table sizes by Army Points. Source: ITS Season 18: Overheat, v2026.09.11 (Corvus Belli), page 41 (and scenario-specific variants on pp.134, 148).",
+  "source": "ITS-Competitive-Rules-Overheat.pdf, pp.41, 134, 148",
+  "deployment_table": [
+    { "armyPoints": 150, "swc": 3, "tableSize": "24 in x 32 in", "deploymentZone": "8 in x 24 in" },
+    { "armyPoints": 200, "swc": 4, "tableSize": "32 in x 48 in", "deploymentZone": "12 in x 32 in" },
+    { "armyPoints": 250, "swc": 5, "tableSize": "32 in x 48 in", "deploymentZone": "12 in x 32 in" },
+    { "armyPoints": 300, "swc": 6, "tableSize": "48 in x 48 in", "deploymentZone": "12 in x 48 in" },
+    { "armyPoints": 350, "swc": 7, "tableSize": "48 in x 48 in", "deploymentZone": "12 in x 48 in" },
+    { "armyPoints": 400, "swc": 8, "tableSize": "48 in x 48 in", "deploymentZone": "12 in x 48 in" }
+  ],
+  "variants": {
+    "battleground": {
+      "note": "Battleground deployment zones (pp.134): 8 in x 32 cm at 150pts, else 12 in x 32/48 in.",
+      "150": "8 in x 32 cm",
+      "200_plus": "12 in x 32 in (200/250), 12 in x 48 in (300-400)"
+    },
+    "uplink_center": {
+      "note": "Uplink Center deployment zones (p.148): 12 in x 32 cm at 150pts, else 16 in x 32/48 in.",
+      "150": "12 in x 32 cm",
+      "200_plus": "16 in x 32 in (200/250), 16 in x 48 in (300-400)"
+    }
+  },
+  "end_of_mission": "Limited time frame: automatically finishes at the end of the third Game Round. If a player starts their Active Turn in a Retreat! situation, the game ends at the end of that Turn."
+}

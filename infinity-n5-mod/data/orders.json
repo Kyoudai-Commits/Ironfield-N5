@@ -1,0 +1,36 @@
+{
+  "_note": "Authoritative N5.3 orders, Order Pool, and ARO mechanics. Source: Infinity N5 rulebook v5.3, pp.11-15.",
+  "source": "eng-n5-update-5-3_compressed.pdf, pp.11-15",
+  "order_types": [
+    { "id": "regular", "name": "Regular Order", "note": "Part of the Order Pool. Each Regular Trooper deployed (Model/Marker, non-Null) contributes one." },
+    { "id": "irregular", "name": "Irregular Order", "note": "Not part of the Order Pool. Irregular troops activate via these." },
+    { "id": "lieutenant", "name": "Lieutenant Special Order", "note": "Not part of the Order Pool. The Lieutenant's special order." },
+    { "id": "tactical", "name": "Tactical Order", "note": "Not part of the Order Pool. Used with Command Tokens." }
+  ],
+  "order_pool": {
+    "definition": "Number of Regular Orders available to an Army List in its Active Turn.",
+    "combat_groups": "Each Combat Group has its own Order Pool; cannot be transferred between groups.",
+    "recalculation": "Recalculated at the start of each Active Turn during the Tactical Phase.",
+    "contribution": "Each Regular Trooper deployed as a Model or Marker (not in Null State) contributes one Order to their Combat Group's Pool.",
+    "peripherals": "Peripherals do NOT contribute Orders; activated by the same Order as their Controller.",
+    "spending": "No limit on Orders spent to activate the same Trooper; can alternate between Troopers; not required to spend all."
+  },
+  "order_expenditure_sequence": [
+    "1. Active Player spends an Order and declares the first Skill.",
+    "2. Reactive Player declares AROs of all Troopers who can react.",
+    "3. Active Player declares the second Skill (if any).",
+    "4. Reactive Player declares AROs triggered by the second Skill.",
+    "5. Both players determine MODs; Active Player applies Fireteam Level Bonuses; Rolls are made.",
+    "6. Conclusion: movement from Guts Rolls; Coherency Check for Fireteams."
+  ],
+  "aro": {
+    "definition": "Automatic Reaction Order — the opponent's response to the Active Player's declared Skill.",
+    "burst_reactive": "In ARO, the Burst (B) value is always reduced to 1 (unless a rule/Skill modifies it).",
+    "movement_trigger": "If the target declared Move plus a Short Skill, the Reactive Player may declare ARO at any point along the movement.",
+    "single_aro": "Each enemy Trooper gets only one ARO against a whole Fireteam.",
+    "all_at_once": "AROs are declared all at once after the Active Player declares each Skill."
+  },
+  "initiative": {
+    "roll": "Initiative Roll determines who takes the first Active Turn. Roll off; ties re-rolled."
+  }
+}

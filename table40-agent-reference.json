@@ -1,0 +1,260 @@
+{
+  "reference": "Table40 — unofficial Warhammer 40,000 tabletop mod for the Ironfield platform (agent reference)",
+  "generated": {
+    "date": "2026-12-28",
+    "method": "Synthesized from a direct clone of the GitHub repository, its README, game.json manifest, example session file, licence files, and the v1.3.10 GitHub release metadata",
+    "note": "Every field, version number, hash, size and behaviour below is taken from the repository contents and release data. Nothing is inferred beyond what the sources state."
+  },
+  "sources": [
+    "https://github.com/RedDevilCommander/Table40",
+    "https://github.com/RedDevilCommander/Table40/releases/download/v1.3.10/Table40.ironfield",
+    "https://github.com/RedDevilCommander/Table40/releases/tag/v1.3.10"
+  ],
+  "project": {
+    "name": "Table40",
+    "description": "An unofficial tabletop for Warhammer 40,000. Start with the guided battle or bring your own army.",
+    "type": "Unofficial community mod/extension for Warhammer 40,000 built on the Ironfield platform",
+    "platform": "Ironfield (desktop client, early access)",
+    "repository": "https://github.com/RedDevilCommander/Table40",
+    "author": "Ironfield (per game.json author field)",
+    "latest_release": {
+      "version": "1.3.10",
+      "tag": "v1.3.10",
+      "release_name": "Table40 1.3.10 — Local model collections",
+      "published": "2026-12-28T13:43:26Z",
+      "prerelease": false,
+      "download": "https://github.com/RedDevilCommander/Table40/releases/download/v1.3.10/Table40.ironfield",
+      "client_requirement": "Works with the existing Ironfield alpha.42 client",
+      "release_focus": "Import local model collections from Armies → Model collections; preview miniatures, see which files need attention and open an included army as a draft; in Review models, filter by collection and choose a sculpt for each loadout; existing automatic matches remain available. Collection authors supply JSON, OBJ meshes and textures separately. Import file also opens standard TXT, ROS, ROSZ and exported Army Builder lists."
+    },
+    "historical_releases_referenced": {
+      "1.1.0": "Legacy Miniatures client ZIP (Table40-v1.1.0.zip) for users who still use the legacy client; the new edition installs separately and does not copy the previous client's library.",
+      "1.3.4": "Terrain event layouts with corrected joins and edge projections (e.g. Purge the Foe vs Disruption A gate and barricade meet at a right angle). Existing saves keep original terrain; start a new match or reapply the layout.",
+      "1.3.5": "Movement distance stays beside the picked-up model; excess glows yellow with the largest group excess shown. Leaders, retinues and bodyguards share 2-inch and 9-inch coherency checks; attachment labels read from army lists.",
+      "1.3.6": "Terrain drops (release a lifted model over terrain to settle; broad platforms support, narrow rails tip); right-click miniature for Unit options rotation; Miniature dropdown to try another sculpt from the local library; scoreboard no longer shows linked model and counter totals; Missing models troubleshooting.",
+      "1.3.7": "Dice tray wound adjustment in Screen bottom or Snap to board; unit coherency toggle to split squads and hide 2-inch/9-inch warnings; Game settings → Gameplay → Battlefield toggle.",
+      "1.3.8": "Army builder separates specialist loadouts; Review models with red missing and amber stand-in markers, up to 100 suggestions per loadout; Tutorial with 20 Basic and 40 Advanced lessons; private room model sharing with Use army confirmation.",
+      "1.3.9": "Sync models mid-game in private matches; name a miniature via right-click Edit model; flip models to show bases; select by base (Frame models: touching any part counts); unit attachments for leaders; review model matches.",
+      "1.3.10": "Local model collections import, preview and per-loadout sculpt selection."
+    }
+  },
+  "ironfield_integration": {
+    "format": "ironfield.extension/1",
+    "note": "Table40 ships as an approved Ironfield extension, not a plain ironfield.community/1 game. The extension manifest carries an approval signature that the client verifies before running.",
+    "requires": {
+      "isolated-view": 1,
+      "local-collections": 1,
+      "scoped-storage": 1,
+      "room-network": 1
+    },
+    "saveVersion": 1,
+    "approval": "Present in game.json (an 88-character approval string). An unsigned archive cannot be installed; the client verifies the approval and the parts before running the extension.",
+    "install_methods": {
+      "from_github": [
+        "In My Games choose Import game → From GitHub.",
+        "Paste https://github.com/RedDevilCommander/Table40 and leave Private repository unchecked.",
+        "Choose Preview game. Check for Warhammer 40,000 · 1.3.10, then Install game → Play.",
+        "No GitHub account is required to install this public game."
+      ],
+      "update_via_github": [
+        "Restart Ironfield while online and open My Games. Ironfield checks automatically.",
+        "Choose Update · v1.3.10 on the game card, review the update and confirm installation.",
+        "Alternatively open the card menu and choose Check for updates."
+      ],
+      "offline": [
+        "Download Table40.ironfield and choose Import game → Open local file. The file includes the approved game and rules data.",
+        "For an existing local install, download Table40.ironfield and choose Manage → Open updated file.",
+        "Both players should use the same release."
+      ]
+    },
+    "client_notes": {
+      "artwork": "Ironfield alpha.36 and later show the Cinder Ridge artwork in My Games. Standalone versions alpha.34 and alpha.35 show the default card.",
+      "model_library_remember": "Remember this model library is available on Ironfield clients that support saved libraries (alpha.37 or later). Alpha.36 and earlier require a new scan or folder selection each time.",
+      "legacy": "Users of the legacy Miniatures client keep the 1.1.0 ZIP until they update Ironfield.",
+      "privacy": "Keep your profile and replay exports private."
+    }
+  },
+  "extension_manifest": {
+    "file": "game.json (repository root, at the tagged revision)",
+    "bytes": 928,
+    "fields": {
+      "format": "ironfield.extension/1",
+      "id": "ironfield-table40",
+      "title": "Warhammer 40,000",
+      "version": "1.3.10",
+      "author": "Ironfield",
+      "licence": "Unofficial community playtest. External rules, models and other material remain with their respective owners.",
+      "objective": "Choose a mission and deployment, bring your armies to the table and score the battle over five rounds. Play offline or host a room, then revisit the match in Replays.",
+      "requires": { "isolated-view": 1, "local-collections": 1, "scoped-storage": 1, "room-network": 1 },
+      "saveVersion": 1,
+      "parts": "Array of 3 bundle parts, each {sha256, bytes}; all three sha256 values match files in assets/",
+      "approval": "88-character approval signature string"
+    },
+    "parts": [
+      { "sha256": "edb3df96833c5c345e629f610287056d27b8d5c0aab2de37c384568859b76a62", "bytes": 5242880 },
+      { "sha256": "2e740d80ee5bb5a17f7a8b7aaa3190fe49362e37459d2ad6e9ffef762953e6eb", "bytes": 2010294 },
+      { "sha256": "7ee06e4569f756c4c32988552443a4b8b4a1409d52772d81257d01272841cdfc", "bytes": 4716568 }
+    ]
+  },
+  "bundle_and_assets": {
+    "assets_directory": "assets/",
+    "naming_convention": "assets/<sha256>.bin — hashed binary assets",
+    "file_count": 22,
+    "total_bytes": 79643056,
+    "total_mib": "approximately 76 MiB",
+    "gitattributes": "/game.json -text and /assets/*.bin binary — Ironfield verifies the exact bytes of these release files.",
+    "observed_distribution": "game.json lists 3 parts; the assets directory contains 22 hashed .bin files (~76 MiB) in total, including the 3 listed parts."
+  },
+  "gameplay": {
+    "overview": "Choose a mission and deployment, bring your armies to the table and score the battle over five rounds. Play offline or host a room, then revisit the match in Replays.",
+    "game_flow": {
+      "mission_generation": "Host selects Generate Mission & Layout and picks a layout after dispositions are chosen.",
+      "rounds": 5,
+      "start": "Deploy armies, press P and select Start game to roll for first turn.",
+      "match_setup": "Choose Play Offline (both armies, Generate Mission & Layout, ready both sides) or Play Online (Host or join → Create private room; share the code; opponent enters it under Join with a code and selects Join game).",
+      "requirements": "Both players need the same edition and data to play together."
+    },
+    "content_scale": {
+      "datasheets": 1518,
+      "event_layouts": 45,
+      "searchable_entries": 1669,
+      "data_revision": "9 December 2026",
+      "rules_updates": "Use Search rules updates on the setup screen to check a unit or ability."
+    },
+    "tutorial": {
+      "lessons": "20 Basic and 40 Advanced lessons under Play → Tutorial.",
+      "checklist": "A searchable checklist saves progress on this device.",
+      "settings": "Use the gear to choose Minimal or Advanced in Table40 settings. Both modes include every lesson.",
+      "sample_list": "The sample list includes nine Marines; Table40 matches each to your local collection and uses a counter for any missing model."
+    },
+    "mechanics_and_rules_tools": {
+      "objective_control": {
+        "description": "Each model contributes Objective Control (OC) to objectives. The floor shows totals per side; totals disappear when the last model leaves. A question mark means a model's OC is unknown.",
+        "example": "The three-model example (examples/OC-example.json) has each model contributing 2 OC; moving one red model off an objective turns a 4-2 lead into a 2-2 tie, moving the other turns it to 0-2.",
+        "sticky_markers": "Right-click terrain and choose Make sticky for Blue or Make sticky for Red. The marker records who controls the objective while the numbers keep showing what the models contribute. Right-click again to remove. Use the padlock to move or rotate scenery.",
+        "indicators": "Turn on Table Indicators → Objectives if the numbers are hidden."
+      },
+      "coherency": "2-inch and 9-inch unit coherency checks. Leaders, retinues and bodyguards share the checks; attachment labels are read from army lists. Unit coherency can be switched off per unit (right-click a model) or globally (Game settings → Gameplay → Battlefield).",
+      "transports": "Drag a squad onto a transport (e.g. Impulsor) until Release to embark appears; select the transport, choose Unload and drag the circle until outlines turn green.",
+      "auras": "Select a model, open Ability, choose an ability (e.g. Onslaught) and select Apply to show a range ring (e.g. 6 inches) that follows the model.",
+      "deep_strike": "Press J until your side appears; drag a model outside red exclusion zones and release when Clear to arrive appears.",
+      "secondary_scoring": "Press P and select Start game; reopen the scorecard, choose Draw 2 on your side and click the points on a card when earned.",
+      "terrain_drops": "Release a lifted model over terrain to let it settle; broad platforms support the base, narrow rails can tip the model off. Hold both mouse buttons to slide along the current floor.",
+      "deployment": "Deploy leaders with their squads via Unit attachments when several squads fit."
+    }
+  },
+  "controls_and_hotkeys": {
+    "hotkeys": {
+      "R": "Roll dice on an empty tray (rolls six dice by default; + buttons add more, then choose Roll all).",
+      "P": "Start game; also opens the scorecard at low camera angles when clicking the score badge (Esc returns to play).",
+      "J": "Cycle to your side for Deep Strike landing selection.",
+      "Shift+Space": "Focus the whole table.",
+      "Esc": "Return to play from the scorecard."
+    },
+    "dice_tray": "The shared tray groups results by face; drag just the dice you want to reroll into the grinder on the left. Wounds can be adjusted with the tray in Screen bottom or Snap to board mode.",
+    "sidebar_tools": ["Select", "Table Indicators", "Table Aids", "Drawing", "Advanced Aids"],
+    "right_click": {
+      "miniature": "Edit model (name or restore original; datasheet and stats unchanged); Unit options (rotate); Unit rules; Unit coherency toggle; Unit attachments (Attach/Detach bodyguards).",
+      "terrain": "Sticky objective markers for Blue/Red; padlock to move or rotate scenery."
+    },
+    "selection": "Drag a box to select; dragging past a banner or weapon leaves the miniature unselected. For Frame models, touching any part of the frame counts. Flip models to show just bases; vehicles without bases keep a selectable footprint."
+  },
+  "armies_and_models": {
+    "army_builder": {
+      "entry": "Armies → New army",
+      "inputs": "Paste a list and select Review list, or choose Open file for a .ros or .rosz roster.",
+      "review": "Choose Review models to see missing miniatures first, or Step through to check each loadout in order. Keep the recommendation or choose a different miniature. Select Save army when done.",
+      "supported_formats": ["TXT", "ROS", "ROSZ", "exported Army Builder JSON"],
+      "loadouts": "Imported lists separate specialist loadouts (e.g. different miniatures for a Cadian vox-caster, meltagun and plasma gun).",
+      "matching": "Matching recognises more names, including Chaos Cultists; close matches are labelled as stand-ins.",
+      "review_models": "Missing models appear first in red; amber marks stand-ins. Choose a loadout to browse up to 100 suggestions from the local collection, search by name or weapon, and preview a replacement. Undo the change or keep the counter."
+    },
+    "model_collections": {
+      "version": "1.3.10",
+      "source": "Collection authors supply the collection JSON and matching model files (OBJ meshes and textures) separately. The game download includes the importer; model files are supplied separately.",
+      "linking": "Add supplied OBJ files to Models and textures to Images, keeping the existing index and avoiding overwrites; relink the library after adding files. For a self-contained collection, choose the parent folder containing Workshop, Models and Images.",
+      "review": "In Armies → Model collections, choose Choose JSON file or Review linked file. Table40 checks each local file and shows the miniatures. Open an included army as a draft or use the list alone with counters.",
+      "choosing": "Import the collection, open an army, go to Review models → All models. Pick a collection, select a miniature for each loadout, then Done → Save army. Previous matches stay in place until changed.",
+      "removal": "Use Model collections to update or remove a collection. Removing it leaves your files and saved armies in place. A regular army list still opens from Armies → Import file or Open file in Army Builder."
+    },
+    "model_sync": {
+      "version": "1.3.9",
+      "behaviour": "In a private match, open Armies → Sync models to retry missing miniatures. Both players must agree before sharing new models outside the original selection. Either player can stop or restart sharing in Match setup without rejoining."
+    },
+    "model_sharing_privacy": {
+      "default": "Share and download models starts checked in private rooms.",
+      "confirmation": "Both players confirm their choice with Use army. If both agree, Table40 exchanges missing visuals for the selected armies. Only share models you have permission to share.",
+      "ip_warning": "A direct connection can reveal your IP address to your opponent. For relay-only play, turn sharing off before choosing your army and leave Use direct play even without model sharing off. Stopping sharing leaves an existing direct game connection open."
+    },
+    "local_library": {
+      "setup": "On Prepare your game, choose Scan for models and review the access request, then Play game. Alternatively Choose folder to select a library yourself, or Play with counters to start immediately.",
+      "remember": "Tick Remember this model library in the access request (clients supporting saved libraries, alpha.37 or later). If the library moves or its index changes, reconnect it on the setup screen.",
+      "settings": "In Game settings → Model library you can scan again, choose a different folder, or disconnect and forget the library. Choose Show setup on next launch to revisit import settings and rules updates."
+    }
+  },
+  "session_file_format": {
+    "example_file": "examples/OC-example.json",
+    "purpose": "A three-model objective-control example session, opened with Session → Open session at an offline table.",
+    "structure": {
+      "ironfield": 1,
+      "state": {
+        "pieces": [
+          {
+            "type": "area",
+            "fields": ["t", "x", "z", "a", "id", "mm", "name", "hp", "range", "areaIndex", "kit", "mirror", "tabMask", "terrainClass", "width", "depth", "polygon"]
+          },
+          {
+            "type": "scout",
+            "fields": ["t", "x", "z", "a", "id", "mm", "name", "hp", "range", "unit", "elevation", "scribe"]
+          }
+        ],
+        "piece_types_observed": ["area", "scout"],
+        "piece_fields_observed": {
+          "area": { "terrain": "terrainClass (e.g. Dense), width, depth, kit (e.g. hall), areaIndex, mirror, tabMask, polygon" },
+          "scout": { "fields": "unit (e.g. Group 0), elevation, scribe (id, i, details, individual, variant)" }
+        },
+        "top_level_state_fields": ["flip", "reverseMissions", "round", "scores", "theme", "grid", "objectives", "event", "zones", "match"],
+        "match": {
+          "fields": ["names", "first", "turn", "running", "done", "phase", "cpEach", "records"],
+          "records": "Per-side records with scores (five rounds), bonus, notes and start score"
+        }
+      },
+      "assets": {},
+      "log": [],
+      "pools": [
+        {
+          "fields": ["dice", "bank", "undoRolls", "target", "stage", "extra", "lethal", "auto", "counter", "batch", "pending"],
+          "observed": "target 4, stage Hit"
+        }
+      ]
+    },
+    "note": "This is a desktop session save format (separate from Encounter API checkpoints). In the example, two red and one blue Intercessor each contribute 2 OC to the manufacturing hall objective."
+  },
+  "licensing_and_attribution": {
+    "repository_license": {
+      "file": "LICENSE",
+      "type": "MIT",
+      "copyright": "Copyright (c) 2026 Ironfield contributors"
+    },
+    "game_licence": "Unofficial community playtest. External rules, models and other material remain with their respective owners.",
+    "third_party_components": [
+      { "name": "three", "license": "MIT", "source": "Third-party.txt" },
+      { "name": "lucide-static", "license": "ISC", "source": "Third-party.txt" },
+      { "name": "@fontsource/barlow", "license": "SIL Open Font License 1.1", "source": "Third-party.txt" },
+      { "name": "@fontsource/barlow-condensed", "license": "SIL Open Font License 1.1", "source": "Third-party.txt" },
+      { "name": "@fontsource/ibm-plex-mono", "license": "SIL Open Font License 1.1", "source": "Third-party.txt" },
+      { "name": "Rapier (physics engine)", "license": "Apache License 2.0", "source": "Rapier-license.txt" }
+    ],
+    "unofficial_status": "Table40 is an unofficial mod. Warhammer 40,000 is a trademark of its respective owner; external rules, models and other material remain with their respective owners."
+  },
+  "notes_for_agents": [
+    "Table40 is distributed as an approved Ironfield extension (ironfield.extension/1), not a plain ironfield.community/1 game file.",
+    "The manifest requires four capabilities: isolated-view, local-collections, scoped-storage and room-network (all version 1).",
+    "The client verifies the approval string and the exact bytes of game.json and assets/*.bin before running the extension (.gitattributes marks these for byte-exact verification).",
+    "Model content is supplied separately from the game download; the extension includes the importer but not the OBJ meshes and textures.",
+    "Both players must use the same game version and data revision to play together.",
+    "The latest release (1.3.10) was published on 2026-12-28 and targets the Ironfield alpha.42 client.",
+    "Session saves (e.g. examples/OC-example.json) use a desktop-specific format with state.pieces (area/scout types), match records and dice pools; they are distinct from Encounter API checkpoints.",
+    "The game licence is an unofficial community playtest statement; the repository code is MIT-licensed."
+  ]
+}

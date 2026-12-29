@@ -1,0 +1,34 @@
+{
+  "_note": "Authoritative N5.3 movement mechanics. Source: Infinity N5 rulebook v5.3, Movement Module (pp.27-35).",
+  "source": "eng-n5-update-5-3_compressed.pdf, pp.27-35",
+  "measurement": {
+    "unit": "Inches (in)",
+    "horizontal": "Measured in a straight line on the table surface.",
+    "complex_paths": "Path can be broken into segments; total distance is the sum of all segments.",
+    "vertical": "Ladders and vertical surfaces measured separately (climbing)."
+  },
+  "move_skill": {
+    "general": "A Trooper's MOV Attribute is the distance they can move with an Order. Usually two values: first move (first time in an Order), second move (second time).",
+    "stationary": "A '-' MOV means the Trooper is stationary and immobile; cannot move.",
+    "movement_label": "Move is a Skill with the Movement Label. In a Fireteam Order, all members perform it."
+  },
+  "movement_and_obstacles": {
+    "rule": "Obstacles and terrain can impede or block movement. Difficult Terrain (e.g. Dazer ZoC) affects movement.",
+    "cautious_movement": "Cautious Movement allows moving through cover/obstacles with appropriate MODs.",
+    "terrain_total": "Troopers with Terrain (Total) Special Skill ignore Difficult Terrain effects."
+  },
+  "climb": {
+    "rule": "Climbing vertical surfaces uses the Climb Skill. Vertical measurement applies.",
+    "climbing_plus": "Climbing Plus Special Skill modifies climbing movement."
+  },
+  "jump": {
+    "rule": "Jump Skill allows leaping over gaps/obstacles. Combat Jump is a Special Skill variant."
+  },
+  "dodge": {
+    "rule": "Dodge is a Skill with the Movement Label. Used to avoid Attacks (Face to Face PH Roll against BS Attacks).",
+    "movement_label": "Dodge counts as a Movement-Label Skill for Fireteam Orders."
+  },
+  "movement_in_aro": {
+    "rule": "If the target declared Move plus a Short Skill, the Reactive Player may declare ARO at any point along the movement."
+  }
+}
