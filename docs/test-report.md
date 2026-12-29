@@ -204,3 +204,31 @@ python3 scripts/validate.py  # descriptor+payload PASS; WARNING approval unsigne
 
 NOT tested this pass: full 1153-test suite on this branch, desktop
 import/install, signing, or provenance/rights review of patch data.
+
+---
+
+## Update 2026-12-29 (later) — playable guest surface + full suite
+
+`src/guest/entry.js` now renders a playable manual-adjudication table in
+the real extension runtime (map select from the 205 IGL maps with terrain,
+add/select/move troopers, orders/HP/state toggles, dice, round/score,
+scoped-storage persistence). Verified this pass:
+
+```text
+cd infinity-n5-mod && node --test
+# tests 1153 · pass 1153 · fail 0 · skipped 0
+
+python3 scripts/build.py && python3 scripts/validate.py
+# 2 parts (guest script 35098 B + gzip-b64 data 3333196 B);
+# descriptor+payload PASS, WARNING approval unsigned placeholder
+
+node --check <assembled guest script>        # OK
+simulated-host harness: init -> decode -> render -> dice3 -> store op  # OK
+real data-part decode: rulesStatus=present, maps=205, weapons=117     # OK
+python3 tools/validate.py game.json          # root community package PASS (43/62)
+```
+
+Still NOT tested: desktop import/install (Windows client unavailable in
+sandbox) and signing — the extension remains unsigned (`64 zero bytes`
+placeholder) until Ironfield release review. Rules adjudication from
+`src/rules/` is not yet wired into the guest UI.
