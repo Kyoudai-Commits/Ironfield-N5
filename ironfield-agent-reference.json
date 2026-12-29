@@ -1,0 +1,1014 @@
+{
+  "reference": "Ironfield platform and game-building mechanics reference for AI agents",
+  "generated": {
+    "date": "2026-12-28",
+    "method": "Synthesized from the official Ironfield website pages and published schema/capability files, fetched directly from playironfield.com",
+    "note": "Every field, limit, default and status below is taken verbatim from the source material. Nothing is inferred beyond what the sources state."
+  },
+  "sources": [
+    "https://playironfield.com/index.html",
+    "https://playironfield.com/features.html",
+    "https://playironfield.com/docs.html",
+    "https://playironfield.com/game-builder.html",
+    "https://playironfield.com/account.html",
+    "https://playironfield.com/schema/1/capabilities.json",
+    "https://playironfield.com/schema/1/manifest.schema.json"
+  ],
+  "platform": {
+    "name": "Ironfield",
+    "tagline": "Build your own tabletop game.",
+    "description": "A 3D tabletop platform for building and playing your own tabletop games. Set out the pieces, add modules for movement, dice and scoring, play a turn on desktop, change a rule and try it again.",
+    "category": "3D tabletop platform / game builder",
+    "status": "In development",
+    "website": "https://playironfield.com",
+    "pricing": "Free",
+    "account": {
+      "required_for_download": true,
+      "type": "Free Ironfield account",
+      "sign_in": "One-time code emailed to the user; no password needed. The same email restores access to the account.",
+      "download_requirement": "Verify your email to download for Windows, macOS or Linux. No invitation or multiplayer profile required.",
+      "download_page": "https://playironfield.com/account.html?join#downloads"
+    },
+    "platforms": {
+      "desktop": ["Windows", "macOS", "Linux"],
+      "browser": "Templates, the package checker, the widget sandbox and starter-file creation work in the browser; full 3D playtests and the Live editor require the desktop preview.",
+      "current_desktop_build": "Unreleased Windows preview (editor walkthroughs reference Windows RC4)"
+    },
+    "developer_zone": "Developer Zone with an unreleased Windows preview; walkthroughs are labeled Windows RC4.",
+    "creator_kit": {
+      "name": "Creator Kit",
+      "version": "1.0.0-alpha.25",
+      "access": "Public kit",
+      "download": "https://playironfield.com/schema/1/creator-kit.zip",
+      "purpose": "Check a game file and test encounters locally; share the kit with your group.",
+      "requirements": "Node.js 22.12 or newer. No extra packages required.",
+      "includes": [
+        "check.mjs (package checker CLI)",
+        "package-check.js (checkPackage, describe)",
+        "manifest.js (readManifest)",
+        "modules.js (enable)",
+        "session.js (Encounter API, startSession)",
+        "README.md (Creator Kit guide alpha.25)",
+        "live-editor.md (Live editor notes)",
+        "fleet.md (fleet profile guide)",
+        "Widget-brief.txt and Object-brief.txt",
+        "Example game files (nine complete projects)"
+      ]
+    }
+  },
+  "core_concepts": {
+    "play_edit_loop": "Play a turn, change a rule, play again. Edit a single value (e.g. a link's build cost) in the editor, start a fresh playtest and compare the result with the previous test.",
+    "who_runs_the_rules": [
+      {
+        "mode": "Players run the table",
+        "status": "Supported",
+        "detail": "A manual table for dice, counters, widgets, formations and transports. Players can agree on a ruling as they play while modules track turns, health and score."
+      },
+      {
+        "mode": "Rules run the turn",
+        "status": "Supported with limits",
+        "detail": "Automate legal actions, rolls and scoring. For a fixed path with property and money, choose a route game."
+      },
+      {
+        "mode": "Your own tools",
+        "status": "Supported",
+        "detail": "Use the Creator Kit to check a game file and test encounters locally. Share the file with your group."
+      }
+    ],
+    "game_file_format": "Open ironfield.community/1 format. Game files are plain JSON containing rules, embedded media and reusable settings. Private matches and linked local files stay separate.",
+    "engine": {
+      "engineVersion": "1.0.0-alpha.25",
+      "apiVersion": 1,
+      "manifest": "ironfield.community/1",
+      "schema": "manifest.schema.json"
+    }
+  },
+  "desktop_app": {
+    "entry_points": {
+      "my_games": "Library hub for created, imported and installed games.",
+      "create_a_game": "Create new games: Start from scratch, Start from an example, More tools, Import game.json.",
+      "playtest": "Run a playtest of the current draft; includes a Console for forced dice results and a Lobby for multiplayer.",
+      "back_to_editor": "Return from playtest to the editor to revise rules.",
+      "export": "Review title, author and objective, then Save .ironfield (or Save game.json in browser flows)."
+    },
+    "more_tools": [
+      "Check a design file",
+      "Edit a scene from a file (Live editor for 3D module tables and fleet campaigns)",
+      "Import game.json",
+      "Physics lab",
+      "Scene editing",
+      "Project folders (data projects, private preview)",
+      "Classic templates"
+    ],
+    "editor_ui": {
+      "pieces_panel": "Select pieces, paint and shape models (Paint & shape model, model workshop, Paint all parts of this colour toggle).",
+      "board_menu": "Board → Draw terrain for terrain presets.",
+      "seats": "Set up seats; drag a figure from a player's mat onto the board.",
+      "inspect_object": "Open a piece's fields; hover shows its name; click for a lime selection ring.",
+      "rules_panel": "Rules for player actions, connections, costs and victory conditions; Test rules runs two short simulations (low and high rolls).",
+      "widgets_panel": "Create custom buttons with instruction code.",
+      "objects_panel": "Import objects, set roles (e.g. carrier for Transports), add beacons.",
+      "game_hub": "Full editor → Game Hub → Home & sidebar for menus, pages and rosters.",
+      "tests_panel": "Record scenarios and rerun checks after edits."
+    },
+    "camera_and_selection_controls": {
+      "move_camera": "W, A, S, D move relative to the camera.",
+      "pan": "Drag with the right mouse button.",
+      "orbit_and_zoom": "Drag with the middle mouse button, or hold Alt and drag with the left button. Scroll the wheel to zoom.",
+      "inspect": "Hover for the name; click for a lime selection ring, then Inspect object.",
+      "move_group": "Drag over empty space to select several pieces. Shift-click to add or remove one. Drag any selected piece to move the group. One Undo restores the whole move.",
+      "cancel": "Escape cancels a drag or clears the selection."
+    },
+    "draw_terrain": {
+      "tool": "Board → Draw terrain",
+      "workflow": "Drag across the grid to mark a region; while the tool is active, dragging outlines terrain.",
+      "presets": ["Hills", "Trees", "Wall with a gap"],
+      "description_preview": "You can type a description such as 'Hills near the bay' and choose Preview description. Keywords select offline presets.",
+      "commit": "Choose Keep terrain to place the anchored pieces. Undo removes the whole strip in one step.",
+      "blank_grid_size": "The blank grid in 'Start from scratch' measures 30 x 22 inches."
+    },
+    "playtest_behavior": {
+      "standard_graphics": "Playtests use standard module graphics, exported pieces, positions, ownership and configured rules. The room, trays, detailed preview models, practice dice and design notes stay in the editor.",
+      "saving": "Installed games save match actions on the host device. Reopen the table and the score is still there. Temporary playtests and guest sessions stay separate.",
+      "console": "Open Playtest → Console to set the next dice results (e.g. '6 5') and Set results."
+    }
+  },
+  "browser_tools": {
+    "game_builder": "Create a starter file in the browser: choose a template, name it, customize rules, review the starter file and Save game.json. 3D editing and playtesting require desktop access.",
+    "package_checker": "Validate a game or convert a layout in the browser. All checks run in the tab; closing it discards edits.",
+    "widget_sandbox": "Test custom button instructions (Widget sandbox) without the desktop app.",
+    "try_it_here": "In-browser working example: Sky Harvest rule tester."
+  },
+  "workflows": [
+    {
+      "name": "Start from scratch",
+      "summary": "Place pieces, move the camera and draw terrain on a blank board.",
+      "steps": ["My Games → Create a game → Start from scratch", "Choose Seats and set places", "Drag figures onto the board", "Board → Draw terrain for presets", "Playtest, revise, retest"]
+    },
+    {
+      "name": "Make a starter file",
+      "summary": "Choose a table, switch on modules and save game.json.",
+      "steps": ["Pick a browser template", "Set the title", "Open Customise rules to adjust modules", "Review starter file → Save game.json"]
+    },
+    {
+      "name": "Set up a miniature battle",
+      "summary": "Configure movement, line of sight, formations and objectives.",
+      "steps": ["Enable Movement, Line of sight, Terrain, Measurement, Objectives", "Add neutral anchored terrain pieces", "Test gaps, blocked shots, squad moves and transports"]
+    },
+    {
+      "name": "Edit a table in the desktop preview (Live editor)",
+      "summary": "Place a scoreboard, save a scenario and replay it after a change.",
+      "steps": ["More tools → Edit a scene from a file", "Develop here → place a Scoreboard", "Drag or set X, Y and width in the Item inspector", "Tests → record a scenario, change points, rerun checks"]
+    },
+    {
+      "name": "Work in a code editor",
+      "summary": "Run local checks and add them to your build.",
+      "steps": ["Extract the Creator Kit", "node check.mjs <file>", "Capture reports with --json for builds"]
+    },
+    {
+      "name": "Remix Stormbreak Bay (Windows walkthrough)",
+      "summary": "Make a working copy of the lighthouse game, change the Spark goal from three to two, play a turn and share the version.",
+      "steps": ["My Games → Create a game → Start from an example → Stormbreak Bay", "Make my own copy (e.g. 'Stormbreak Bay at Dusk')", "Rules → Change the Spark target to 2; Add a Spark shows gauge 1 / 2; Keep change", "Playtest: bring a guardian within reach of East Light, press Roll (3 dice, each 4+ earns a Spark)", "Back to editor → Export → check title/author/objective → Save .ironfield", "In another library: My Games → Import game → Open local file → Install game → Play"]
+    },
+    {
+      "name": "Playtest a single change (The Sundown Line)",
+      "summary": "Two railway companies race to own the railway; change one link's cost and retest the same move.",
+      "steps": ["My Games → Create a game → Start from scratch → Explore my idea", "Describe the idea, choose 'Own the routes', name game and companies, Preview my table, Keep design", "Pieces → Blackwick → Paint & shape model: paint one block red, Keep model", "Playtest: each company has six Crowns; Build to Marlwater spends 2 Crowns, earns 2 Prestige", "Back to editor → Rules → Player actions → Connections → change Cost to build from 2 to 3", "All connections → All player actions → Review changes → Keep rules", "Fresh Playtest: same move now leaves 3 Crowns and 2 Prestige"]
+    },
+    {
+      "name": "Design a rule around a decision (Brasswake)",
+      "summary": "Set a bonus for controlling a second port and test the same turn with and without it.",
+      "steps": ["Open Brasswake → Rules & board → Rules → Add rule", "Name it 'Port income'; When = End of turn; During = Any phase", "Condition 'sites >= 2'; first effect 'add coins 1'", "Test rules (two short simulations), apply changes, Playtest", "Expand 'Why did this happen?' after ending a turn to see when the bonus paid out or was skipped"]
+    }
+  ],
+  "game_file_format": {
+    "format_id": "ironfield.community/1",
+    "json_schemas": {
+      "game": "https://playironfield.com/schema/1/manifest.schema.json",
+      "object": "https://playironfield.com/schema/1/object.schema.json",
+      "module_preset": "https://playironfield.com/schema/1/modules.schema.json",
+      "widget": "https://playironfield.com/schema/1/widget.schema.json",
+      "centred_layout": "https://playironfield.com/schema/1/layout.schema.json",
+      "licence": "https://playironfield.com/schema/1/LICENSE.txt",
+      "module_library": "https://playironfield.com/schema/1/module-library.json",
+      "capabilities": "https://playironfield.com/schema/1/capabilities.json"
+    },
+    "validation_rules": [
+      "Extra fields, including a $schema property inside a game, are rejected.",
+      "Remove Markdown fences, comments and trailing commas before importing.",
+      "Link an editor to the JSON Schema files through workspace settings, outside the game file.",
+      "The MIT licence accompanies the kit; each game declares its own licence.",
+      "Game packages contain data and cannot run external JavaScript.",
+      "Private matches and linked local files stay separate from the game file."
+    ],
+    "required_fields": ["format", "id", "title", "version", "author", "licence", "table", "pieces", "objective"],
+    "field_constraints": {
+      "format": { "value": "ironfield.community/1", "note": "const" },
+      "id": { "pattern": "^[a-z][a-z0-9-]{2,47}$", "note": "lowercase, 3-48 characters, starts with a letter" },
+      "title": { "type": "string", "note": "label" },
+      "version": { "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$", "maxLength": 32, "note": "dotted numeric, e.g. 1.0.0" },
+      "author": { "type": "string", "note": "label" },
+      "licence": { "minLength": 1, "maxLength": 500 },
+      "objective": { "minLength": 1, "maxLength": 1000 },
+      "table": "object: widthIn and depthIn required; optional surface, movement, impulse, railBounce",
+      "pieces": "array of piece objects, minItems 1, maxItems 400",
+      "modules": "object with keys from the fixed list of 28 module IDs"
+    },
+    "optional_sections": [
+      "hub",
+      "tableDisplays",
+      "encounter",
+      "engine",
+      "identity",
+      "flow",
+      "route",
+      "widgets",
+      "design",
+      "simulation",
+      "victory",
+      "rules",
+      "media",
+      "expedition"
+    ]
+  },
+  "extension_format": {
+    "format_id": "ironfield.extension/1",
+    "discovered_via": "Real-world approved extension: Table40, an unofficial Warhammer 40,000 mod (https://github.com/RedDevilCommander/Table40)",
+    "purpose": "An approved, signed extension bundle for full custom games/controllers hosted by Ironfield, beyond the plain ironfield.community/1 game file.",
+    "manifest_fields_observed": {
+      "format": "ironfield.extension/1",
+      "id": "unique extension ID (e.g. ironfield-table40)",
+      "title": "display title (e.g. Warhammer 40,000)",
+      "version": "semver (e.g. 1.3.10)",
+      "author": "string",
+      "licence": "string (may be an unofficial community playtest statement)",
+      "objective": "string describing the game",
+      "requires": "map of capability name to version 1 (observed: isolated-view, local-collections, scoped-storage, room-network)",
+      "saveVersion": "integer label (e.g. 1)",
+      "parts": "array of {sha256, bytes} entries referencing hashed bundle parts",
+      "approval": "approval signature string; an unsigned archive cannot be installed. The client verifies the approval and the parts before running the extension."
+    },
+    "bundle": {
+      "asset_convention": "assets/<sha256>.bin — hashed binary assets, byte-exact verified by the client",
+      "install": "My Games → Import game → From GitHub (paste repository URL) or Open local file for the .ironfield archive",
+      "updates": "Restart Ironfield online; choose Update · <version> on the game card or Check for updates; local installs use Manage → Open updated file",
+      "client_verification": "The client verifies the approval and each part before running; import never runs project scripts or build commands."
+    }
+  },
+  "table": {
+    "fields": {
+      "widthIn": { "required": true, "type": "size" },
+      "depthIn": { "required": true, "type": "size" },
+      "surface": { "enum": ["slate", "moss", "sand", "glacier"] },
+      "movement": { "enum": ["both", "move", "flick"], "note": "both allows move and flick" },
+      "impulse": { "min": 0.25, "max": 12, "note": "table impulse multiplier that scales flick strength" },
+      "railBounce": { "min": 0, "max": 1, "note": "bounce of the board edge" }
+    },
+    "geometry": {
+      "units": "inches",
+      "origin": "xIn runs right and yIn runs down from the top left. Keep the whole base inside.",
+      "3d_table_limits": "Sides of 4-240 inches, aspect ratio up to 5 to 1.",
+      "centred_layout": {
+        "format": "ironfield.layout/1",
+        "origin": "centre",
+        "note": "Each piece uses signed xIn and zIn. Positive Z points toward the bottom. The checker converts coordinates before opening a draft or saving a game.",
+        "conversion": "game.xIn = layout.xIn + widthIn / 2; game.yIn = layout.zIn + depthIn / 2 (example: 60 x 44 inches, (-20, 12) → (10, 34))"
+      }
+    }
+  },
+  "pieces": {
+    "array_limits": "1-400 pieces on a manual table; a 3D table allows 100 pieces, at most 600 parts in total and up to 32 parts per piece.",
+    "fields": {
+      "id": "unique piece ID (lowercase hyphenated pattern ^[a-z0-9][a-z0-9-]*$)",
+      "label": "display name",
+      "team": "blue, red, green or neutral (examples)",
+      "shape": "disc or pawn (examples)",
+      "diameterIn": "base diameter in inches (examples use 1.6)",
+      "xIn": "position right from the top left, inches",
+      "yIn": "position down from the top left, inches",
+      "physics": "optional; if a physics block is supplied, include all six fields",
+      "parts": "optional array of visual part primitives",
+      "beacon": "optional; true marks an objectives beacon",
+      "transport": "optional per-piece transport role (listed in capability conflicts)",
+      "rigid": "optional rigid-body description for physics (shape, material, elevation, etc.)",
+      "moveIn": "optional per-piece movement distance override (check for it if a model moves farther than expected)"
+    },
+    "physics_block": {
+      "note": "Values live in pieces[].physics. If you supply a physics block, include all six fields.",
+      "body": { "enum": ["dynamic", "anchored", "ghost"], "default": "dynamic", "note": "Move on contact, stay fixed, or pass through other bases (ghost marker)." },
+      "hull": { "enum": ["circle", "box"], "default": "circle", "note": "Circular base or axis-aligned square. A tower defaults to a box and other shapes use a circle." },
+      "mass": { "min": 0.1, "max": 50, "default": 1, "note": "Higher mass reduces the initial speed from the same impulse." },
+      "friction": { "min": 0, "max": 2, "default": 0.5, "note": "Resists sliding and contributes to how quickly a piece slows." },
+      "bounce": { "min": 0, "max": 1, "default": 0.35, "note": "Controls rebound. The higher of the two contact values wins." },
+      "drag": { "min": 0.5, "max": 20, "default": 3, "note": "Higher drag brings a sliding piece to rest sooner." }
+    },
+    "parts_primitives": {
+      "kinds_observed": ["cylinder", "cone", "gem"],
+      "fields": ["kind", "x", "y", "z", "width", "height", "depth", "colour"]
+    },
+    "rigid_body_block": {
+      "note": "Observed in physics examples (pieces[].rigid).",
+      "shape_observed": ["ball", "box", "dice", "oval", "base"],
+      "fields_observed": ["shape", "width", "height", "depth", "material", "density", "elevation", "centre", "slope", "magnet", "rotation", "modelScale", "measure"],
+      "materials_observed": ["stone", "wood", "ice", "plastic", "glass", "rubber"]
+    },
+    "object_import": {
+      "supported": "Import an object file (.object.json) or an untextured OBJ under 2 MB with up to 3,000 triangles.",
+      "choice": "Choose either parts or triangles.",
+      "note": "Repeated meshes take space for each copy. Import an OBJ model, position it on the board and make copies. Add artwork, sounds and custom components."
+    },
+    "model_library": {
+      "purpose": "Save and reuse local models. Match a roster by label, or choose a sculpt for an existing piece.",
+      "local_collection": "Players choose Manage → Local collection and review model or reference sheet matches by label or localKey.",
+      "note": "Matches are specific to an installed release. The reader uses selected files only. Compatible save data can supply names and mesh references."
+    }
+  },
+  "physics": {
+    "engine": "Rapier physics",
+    "physics_lab": {
+      "access": "Desktop preview: Create a game → More tools → Physics lab on an open table, or start from one of the example files.",
+      "experiments": "Start with a flat board or open one of seven 3D experiments.",
+      "seven_experiments_observed": ["Castle Siege (physics-siege)", "Tower Balance (physics-tower)", "Tabletop Rally (physics-rally)", "Marble Workshop (physics-marble)", "Harbour (physics-harbour)", "Miniature Battlefield (physics-field)", "Orbital Arena (physics-orbit)"],
+      "contact_practice": "Flat-board experiment comparing the same flick against three targets; only the target's body type changes (dynamic vs anchored vs ghost). Files contain a frames array of positions recorded at 90 simulation steps per second."
+    },
+    "movement_models": {
+      "move": "Places a base at the destination and resolves contact there.",
+      "flick": "Applies an impulse in the direction of travel. The first eight inches of drag set its strength. The table's impulse multiplier scales that strength, and railBounce sets the bounce of the board edge."
+    },
+    "simulation_module": {
+      "required_field": "mode",
+      "mode": { "enum": ["tabletop", "realistic", "custom"], "note": "tabletop (locked), realistic (free) or custom motion." },
+      "gravity": { "type": "array", "items": 3, "min": -240, "max": 240, "note": "Vectors run right, up and down the board, in inches. [0,-80,0] pulls downwards." },
+      "quality": { "enum": ["fast", "balanced", "high"], "note": "The World tab sets the floor and 60, 90 or 120 Hz quality." },
+      "floor": { "enum": ["custom", "wood", "steel", "stone", "rubber", "plastic", "glass", "ice", "felt"] },
+      "friction": { "min": 0, "max": 2 },
+      "bounce": { "min": 0, "max": 1 },
+      "lift": { "min": 0, "max": 24 },
+      "sound": "boolean",
+      "effects": "boolean",
+      "zones": { "maxItems": 16, "kinds_observed": ["trigger", "water", "gravity"], "note": "trigger: at, size, widget. water: at, size, lift, drag, vector (models lift, drag and a current). gravity: at, size, vector." },
+      "joints": { "maxItems": 48, "types_observed": ["fixed", "hinge"], "note": "fixed: a, b, type, from, to, breakSpeed. hinge: type, a, b, to, axis. Use Joints for a hinge, slider, spring or rigid link." },
+      "runtime": "Each action runs until rest or four simulated seconds. The host runs the solver and streams motion to peers. Replays restore action results including rotations, points and broken links. All players need a compatible preview."
+    },
+    "design_guidance": {
+      "body_controls": "Body controls shape, material and rotation. Mint outlines show contact, gold marks the centre of mass and gravity, and pink marks a socket. Use an oval base, a convex hull fitted to a solid OBJ, or a compound of boxes and spheres. You can set a separate outline for measuring distances.",
+      "presets": "Presets saves body settings on this device and gives you a reusable object brief. Only Apply physics changes the draft.",
+      "terrain_note": "For a wall that blocks sight but allows movement, anchor a neutral scenery piece, enable Terrain and Line of sight, and turn off solid terrain while keeping sight blocking on. This setting applies across the table."
+    }
+  },
+  "modules": {
+    "total": 28,
+    "ship_in": "All 28 modules ship in the 1.0.0-alpha.25 creator preview.",
+    "module_ids": ["lobby", "network", "chat", "replay", "controls", "score", "turns", "initiative", "dice", "void", "cards", "tokens", "animation", "camera", "environment", "deployment", "measure", "sight", "terrain", "objects", "movement", "ranks", "transports", "health", "auras", "objectives", "army", "models"],
+    "groups": {
+      "Session": ["lobby", "network", "chat", "replay", "controls"],
+      "Game flow": ["score", "turns", "initiative", "dice", "void", "cards", "tokens", "animation"],
+      "Table": ["camera", "environment", "deployment", "measure", "sight", "terrain", "objects"],
+      "Miniatures": ["movement", "ranks", "transports", "health", "auras", "objectives", "army", "models"]
+    },
+    "definitions": [
+      {
+        "id": "lobby",
+        "name": "Lobby",
+        "group": "Session",
+        "help": "Choose player names and a room title before the first turn. Choose the number of seats in Game rules.",
+        "needs": [],
+        "settings": { "title": { "default": "Game night", "limit": 50 }, "blue": { "default": "Blue", "limit": 22 }, "red": { "default": "Red", "limit": 22 } }
+      },
+      {
+        "id": "network",
+        "name": "Multiplayer",
+        "group": "Session",
+        "help": "Host a private WebRTC playtest for the seats in Game rules. Exchange an invitation and a reply. Both sides open the same game file.",
+        "needs": ["lobby"],
+        "settings": { "watch": { "default": true, "label": "Allow spectators" }, "stun": { "default": false, "label": "Internet discovery via STUN" } }
+      },
+      {
+        "id": "chat",
+        "name": "Chat & pings",
+        "group": "Session",
+        "help": "Post messages in the room. Pick a point on the table to signal it to other players.",
+        "needs": [],
+        "settings": { "seconds": { "default": 5, "min": 1, "max": 12, "label": "Ping seconds" }, "chat": { "default": true, "label": "Text chat" } }
+      },
+      {
+        "id": "replay",
+        "name": "Replay",
+        "group": "Session",
+        "help": "Step through completed actions, review the dice and return to the live match.",
+        "needs": [],
+        "settings": { "undo": { "default": true, "label": "Allow local undo" }, "branch": { "default": true, "label": "Allow local branching" } }
+      },
+      {
+        "id": "controls",
+        "name": "Hotkeys",
+        "group": "Session",
+        "help": "Choose shortcuts for this table. Keys work when focus is outside a text field.",
+        "needs": [],
+        "settings": { "roll": { "default": "R", "limit": 1 }, "end": { "default": "N", "limit": 1 }, "view": { "default": "V", "limit": 1 }, "ping": { "default": "P", "limit": 1 } }
+      },
+      {
+        "id": "score",
+        "name": "Scoreboard",
+        "group": "Game flow",
+        "help": "Adjust each score or let objectives award points. Zero disables the win target.",
+        "needs": [],
+        "settings": { "x": { "default": 50, "min": 0, "max": 100, "label": "Across table %" }, "y": { "default": 4, "min": 0, "max": 100, "label": "Down table %" }, "label": { "default": "Points", "limit": 16 }, "target": { "default": 10, "min": 0, "max": 999, "label": "Win target" }, "start": { "default": 0, "min": 0, "max": 999, "label": "Starting score" } }
+      },
+      {
+        "id": "turns",
+        "name": "Turn manager",
+        "group": "Game flow",
+        "help": "Set a phase sequence and round limit. Use zero for unlimited rounds.",
+        "needs": [],
+        "settings": { "phases": { "default": "Move, Act", "limit": 100, "label": "Phases, comma separated" }, "movePhase": { "default": 0, "min": 0, "max": 50, "label": "Movement phase #, 0 for any" }, "drawPhase": { "default": 0, "min": 0, "max": 50, "label": "Card draw phase #, 0 for any" }, "rounds": { "default": 6, "min": 0, "max": 100, "label": "Round limit" }, "enforce": { "default": true, "label": "Move own pieces only" } }
+      },
+      {
+        "id": "initiative",
+        "name": "Initiative",
+        "group": "Game flow",
+        "help": "Roll off for the first player, repeating ties. Run once before other actions.",
+        "needs": [],
+        "settings": { "sides": { "default": 6, "min": 2, "max": 20, "label": "Sides per die" } }
+      },
+      {
+        "id": "dice",
+        "name": "Dice tray",
+        "group": "Game flow",
+        "help": "Roll a pool of dice, count successes and reroll misses.",
+        "needs": [],
+        "settings": { "x": { "default": 14, "min": 0, "max": 100 }, "y": { "default": 91, "min": 0, "max": 100 }, "sides": { "default": "D6", "values": ["D3", "D4", "D6", "D8", "D10", "D12", "D20", "D100"] }, "count": { "default": 5, "min": 1, "max": 50 }, "hit": { "default": 4, "min": 1, "max": 100, "label": "Success on" }, "reroll": { "default": true, "label": "Reroll misses" } }
+      },
+      {
+        "id": "void",
+        "name": "Dice void",
+        "group": "Game flow",
+        "help": "Clear the current pool. Drop the tray result here or click the void.",
+        "needs": ["dice"],
+        "settings": { "x": { "default": 36, "min": 0, "max": 100 }, "y": { "default": 91, "min": 0, "max": 100 }, "label": { "default": "Clear", "limit": 16 } }
+      },
+      {
+        "id": "cards",
+        "name": "Cards",
+        "group": "Game flow",
+        "help": "Draw, reveal or discard. Game rules controls who receives card identities. Cover hands hides the cards on screen.",
+        "needs": [],
+        "settings": { "x": { "default": 87, "min": 0, "max": 100 }, "y": { "default": 91, "min": 0, "max": 100 }, "deck": { "default": "Advance\\nShield\\nDash\\nRepair\\nRally\\nSurge", "limit": 1000, "label": "Cards, one per line" }, "cover": { "default": true, "label": "Cover hands" }, "recycle": { "default": true, "label": "Recycle discards" } }
+      },
+      {
+        "id": "tokens",
+        "name": "Tokens",
+        "group": "Game flow",
+        "help": "Track a resource separately for each player.",
+        "needs": [],
+        "settings": { "x": { "default": 85, "min": 0, "max": 100 }, "y": { "default": 5, "min": 0, "max": 100 }, "label": { "default": "Energy", "limit": 20 }, "start": { "default": 3, "min": 0, "max": 999, "label": "Initial amount" }, "cap": { "default": 10, "min": 1, "max": 999, "label": "Limit" }, "cardCost": { "default": 0, "min": 0, "max": 999, "label": "Cost per card draw" } }
+      },
+      {
+        "id": "animation",
+        "name": "Event effects",
+        "group": "Game flow",
+        "help": "Animate the latest action, including rolls, turns and scores.",
+        "needs": [],
+        "settings": { "tint": { "default": "#bdf462", "label": "Accent" }, "style": { "default": "Lift", "values": ["Lift", "Pulse", "Sweep"], "label": "Entrance" } }
+      },
+      {
+        "id": "camera",
+        "name": "Camera",
+        "group": "Table",
+        "help": "Choose the starting view and zoom. Drag empty space to pan. Scroll to zoom.",
+        "needs": [],
+        "settings": { "top": { "default": false, "label": "Start overhead" }, "zoom": { "default": 1, "min": 0.75, "max": 3, "step": 0.05, "label": "Starting zoom" } }
+      },
+      {
+        "id": "environment",
+        "name": "Environment",
+        "group": "Table",
+        "help": "Customise the mat and grid. Set the size and surface under Game.",
+        "needs": [],
+        "settings": { "grid": { "default": true, "label": "Grid lines" }, "mat": { "default": "#475862", "label": "Mat colour" }, "intensity": { "default": 1, "min": 0.25, "max": 2, "step": 0.05, "label": "Light" } }
+      },
+      {
+        "id": "deployment",
+        "name": "Deployment zones",
+        "group": "Table",
+        "help": "Show opposing bands of the table and switch them off after setup.",
+        "needs": [],
+        "settings": { "axis": { "default": "Left / right", "values": ["Left / right", "Top / bottom"], "label": "Facing edges" }, "depth": { "default": 20, "min": 5, "max": 45, "label": "Depth %" }, "hide": { "default": true, "label": "Hide after first round" } }
+      },
+      {
+        "id": "measure",
+        "name": "Measurement",
+        "group": "Table",
+        "help": "Check gaps between bases or mark two points on the mat. Table geometry is stored in inches.",
+        "needs": [],
+        "settings": { "units": { "default": "in", "values": ["in", "cm"], "label": "Display units" }, "precision": { "default": 1, "min": 0, "max": 2, "label": "Decimal places" } }
+      },
+      {
+        "id": "sight",
+        "name": "Line of sight",
+        "group": "Table",
+        "help": "Test a centre line against solid, anchored terrain footprints. Use with terrain and measurement.",
+        "needs": ["measure", "terrain"],
+        "settings": { "pieces": { "default": false, "label": "Other movable pieces block" } }
+      },
+      {
+        "id": "terrain",
+        "name": "Terrain",
+        "group": "Table",
+        "help": "Use neutral anchored pieces as terrain. Set their collision behaviour and sight blocking.",
+        "needs": [],
+        "settings": { "solid": { "default": true, "label": "Solid terrain" }, "blocks": { "default": true, "label": "Blocks sight" }, "tint": { "default": "#889ba6", "label": "Terrain colour" } }
+      },
+      {
+        "id": "objects",
+        "name": "Object manager",
+        "group": "Table",
+        "help": "Copy a piece into the match or remove a spawned copy. Save and import reusable objects in the editor.",
+        "needs": [],
+        "settings": { "copies": { "default": 10, "min": 1, "max": 40, "label": "Additional pieces" } }
+      },
+      {
+        "id": "movement",
+        "name": "Movement",
+        "group": "Miniatures",
+        "help": "Limit a placement or warn when it exceeds the allowance. A piece can override the default distance.",
+        "needs": [],
+        "settings": { "distance": { "default": 6, "min": 0.1, "max": 240, "step": 0.1, "label": "Default inches" }, "rule": { "default": "Clamp", "values": ["Clamp", "Warn"], "label": "At the limit" }, "once": { "default": false, "label": "One move per turn" } }
+      },
+      {
+        "id": "ranks",
+        "name": "Formations",
+        "group": "Miniatures",
+        "help": "Arrange movable teammates around the selected leader. Check their spacing against the cohesion range.",
+        "needs": [],
+        "settings": { "rows": { "default": 2, "min": 1, "max": 12, "label": "Rows" }, "gap": { "default": 0.1, "min": 0, "max": 5, "step": 0.1, "label": "Gap in inches" }, "cohesion": { "default": 2, "min": 0, "max": 24, "step": 0.1, "label": "Coherency in inches" } }
+      },
+      {
+        "id": "transports",
+        "name": "Transports",
+        "group": "Miniatures",
+        "help": "Choose a carrier under Object → Role. Load adjacent allies and unload onto a legal point.",
+        "needs": [],
+        "settings": { "reach": { "default": 3, "min": 0, "max": 30, "step": 0.1, "label": "Boarding range in inches" }, "friendly": { "default": true, "label": "Friendly only" } }
+      },
+      {
+        "id": "health",
+        "name": "Health",
+        "group": "Miniatures",
+        "help": "Track health on individual pieces. Set a different maximum for any model under Object.",
+        "needs": [],
+        "settings": { "label": { "default": "Health", "limit": 16, "label": "Stat name" }, "max": { "default": 3, "min": 1, "max": 999, "label": "Starting health" }, "show": { "default": false, "label": "Show full health" } }
+      },
+      {
+        "id": "auras",
+        "name": "Auras",
+        "group": "Miniatures",
+        "help": "Toggle a range ring around an individual piece. Radius starts at the base edge.",
+        "needs": [],
+        "settings": { "radius": { "default": 3, "min": 0.1, "max": 120, "step": 0.1, "label": "Radius in inches" }, "tint": { "default": "#ffe083", "label": "Ring colour" } }
+      },
+      {
+        "id": "objectives",
+        "name": "Objectives",
+        "group": "Miniatures",
+        "help": "Add beacons under Objects. At the end of a turn, score each one where the active side has more pieces in range.",
+        "needs": ["score"],
+        "settings": { "radius": { "default": 3, "min": 0.1, "max": 120, "step": 0.1, "label": "Range in inches" }, "points": { "default": 1, "min": 1, "max": 100, "label": "Points per beacon" } }
+      },
+      {
+        "id": "army",
+        "name": "Army builder",
+        "group": "Miniatures",
+        "help": "Build rosters from a points budget. Assign costs and squads under Object, or paste a roster in the editor.",
+        "needs": [],
+        "settings": { "budget": { "default": 100, "min": 1, "max": 100000, "label": "Points per side" }, "enforce": { "default": false, "label": "Enforce budget" } }
+      },
+      {
+        "id": "models",
+        "name": "Model library",
+        "group": "Miniatures",
+        "help": "Save and reuse local models. Match a roster by label, or choose a sculpt for an existing piece.",
+        "needs": [],
+        "settings": { "match": { "default": true, "label": "Match roster names" }, "scale": { "default": 1.6, "min": 0.1, "max": 12, "step": 0.1, "label": "Default base in inches" } }
+      }
+    ]
+  },
+  "module_profiles": {
+    "note": "Project types from capabilities.json. Eligibility is a project-type check; dependencies, pieces, settings and budgets still apply.",
+    "profiles": {
+      "encounter": {
+        "name": "Site encounter",
+        "modules": ["camera", "environment", "movement", "measure", "health", "replay"],
+        "required": ["movement", "measure", "health", "replay"],
+        "optional": ["camera", "environment"],
+        "example": "orbital-salvage.json",
+        "status": "Experimental, community access"
+      },
+      "table": {
+        "name": "Manual 3D table",
+        "modules": ["lobby", "network", "chat", "replay", "controls", "score", "turns", "initiative", "dice", "void", "cards", "tokens", "animation", "camera", "environment", "deployment", "measure", "sight", "terrain", "objects", "movement", "ranks", "transports", "health", "auras", "objectives", "army", "models"],
+        "required": [],
+        "example": "table-harvest.json",
+        "status": "Supported, community access. All 28 modules are individually eligible."
+      },
+      "flow": {
+        "name": "Automated rules",
+        "modules": ["lobby", "network", "camera", "replay", "environment", "measure", "movement", "terrain", "health", "sight"],
+        "required": ["replay"],
+        "example": "starfall-watch.json",
+        "status": "Supported, community access. 10 eligible modules."
+      },
+      "route": {
+        "name": "Route game",
+        "modules": ["lobby", "network", "camera", "replay", "environment"],
+        "required": ["replay"],
+        "example": "brasswake.json",
+        "status": "Supported, community access. Five eligible modules."
+      }
+    },
+    "conflicts": {
+      "encounter": ["route", "flow", "widgets", "simulation", "victory", "rules", "design.goals", "design.stats", "pieces[].transport", "pieces[].rigid"],
+      "flow": ["route", "widgets", "simulation", "victory", "rules", "design.goals", "design.stats", "pieces[].transport", "pieces[].rigid"],
+      "route": ["flow", "widgets", "simulation", "victory", "rules", "design.goals", "design.stats", "pieces[].transport", "pieces[].rigid", "pieces[].beacon"]
+    },
+    "sample_checks": {
+      "encounter": { "module": "movement", "action": "Make a measured advance, spend drive and replay that order." },
+      "table": { "module": "objects", "action": "Enable Object manager and copy the first pilot once." },
+      "flow": { "module": "movement", "action": "Move the first scout one inch and advance the phase." },
+      "route": { "module": "replay", "action": "Replay a route roll and reproduce the same position and die." }
+    },
+    "evidence_note": "Only the specified sample actions have runtime evidence in the catalogue. Other combinations need playtesting."
+  },
+  "widgets": {
+    "definition": "A widget is a button that runs a short set of instructions. Widgets live in the widgets array (1-12 widgets per game).",
+    "limits": {
+      "maxInstructions": 32,
+      "maxCharacters": 1400,
+      "maxDepth": 4,
+      "maxCost": 48,
+      "note": "Maximum 32 instructions, 1,400 characters, 4 nested conditions, 48 dice and stat changes combined."
+    },
+    "language_rules": [
+      "Write only Ironfield widget instructions, one per line.",
+      "No JavaScript, markdown, loops or links.",
+      "Never write the word 'then'.",
+      "Use if <condition> then a NEW LINE of actions, optional else on its own line, and end on its own line."
+    ],
+    "commands": {
+      "roll": { "args": "count 1..20", "example": "roll 2", "note": "rolls 1-20 dice" },
+      "score": { "args": "signed delta ±1..20", "example": "score +1", "note": "changes the active score" },
+      "health": { "args": "signed delta ±1..20", "example": "health +1", "note": "changes the selected model's health" },
+      "tokens": { "args": "signed delta ±1..20", "example": "tokens +1", "note": "changes the active resource" },
+      "add": { "args": "stat.id or var.id, integer -9999..9999", "example": "add var.energy 1" },
+      "set": { "args": "stat.id or var.id, integer -9999..9999", "example": "set var.energy 1" },
+      "message": { "args": "text 1..96 characters", "example": "message Ready" },
+      "require": { "args": "metric, operator, integer -9999..9999", "example": "require round >= 1\\nmessage Ready", "note": "aborts the whole button if false" },
+      "if": { "args": "metric, operator, integer -9999..9999", "example": "if side == 1\\nmessage Blue\\nelse\\nmessage Red\\nend" },
+      "draw": { "args": [], "example": "draw", "note": "takes one card" },
+      "aura": { "args": [], "example": "aura", "note": "toggles the selected aura" },
+      "ranks": { "args": [], "example": "ranks", "note": "forms a squad" },
+      "copy": { "args": [], "example": "copy", "note": "duplicates a model" },
+      "clear": { "args": [], "example": "clear", "note": "empties dice" },
+      "next": { "args": [], "example": "next", "note": "advances a phase" }
+    },
+    "metrics_and_conditions": {
+      "metrics": ["side (1 to player count)", "round", "phase", "score", "tokens", "health", "wounded (0 or 1)", "selected (0 or 1)", "hits", "last (last die)", "var.name", "stat.name"],
+      "operators": ["==", "!=", ">", "<", ">=", "<="],
+      "metric_pattern": "^(?:side|round|phase|score|tokens|health|wounded|hits|last|selected|(?:stat|var)\\.[a-z][a-z0-9_]{0,17})$",
+      "variables": "set var.charge 0 and add var.charge 1 change shared counters. Names start with var. and use up to 18 lowercase letters, digits or underscores, starting with a letter. {var.charge} displays a counter in labels or messages.",
+      "statistics": "set stat.mana 3 or add stat.mana -1 use declared statistic IDs. Player stats use the active seat; model stats use the selected piece. Use {stat.mana} in messages and labels.",
+      "dependencies": { "score": "score module", "tokens": "tokens module", "health": "health module", "wounded": "health module", "hits": "dice module", "last": "dice module", "roll": "dice module", "clear": "void module", "aura": "auras module", "draw": "cards module", "ranks": "ranks module", "copy": "objects module", "phase": "turns module" }
+    },
+    "example_mine_button": {
+      "label": "Mine · {stat.ore} ore",
+      "code": "roll 2\\nif hits >= 1\\n add stat.ore 1\\nend\\nif hits >= 2\\n add stat.ore 2\\nend\\nmessage Hold contains {stat.ore} ore",
+      "note": "Roll two dice. Award one Ore per hit and one bonus Ore if both hit. Show the new total."
+    }
+  },
+  "rules_and_flow": {
+    "rule_design": {
+      "seats": "Set one to six seats for a module game.",
+      "stats": "Add up to 12 integer statistics for players or pieces. Give each a short ID, bounds and a starting value.",
+      "goals": "Choose Any or All for up to eight goals. Combine score, resources, a statistic, beacon control, survival, rounds, defeat or a shared counter. Test simultaneous wins and the round limit.",
+      "agreement": "Some rules still need agreement between players."
+    },
+    "design_block": {
+      "required": ["players"],
+      "players": { "min": 1, "max": 6 },
+      "additional": { "maxItems": 4, "itemMaxLength": 22, "note": "additional player names" },
+      "privateHands": "boolean",
+      "all": "boolean",
+      "stats": {
+        "maxItems": 12,
+        "item": { "id": "^[a-z][a-z0-9_]{0,17}$, maxLength 18", "label": "maxLength 24", "scope": "player | model", "min": "-9999..9999", "max": "-9999..9999", "start": "-9999..9999" }
+      },
+      "goals": {
+        "maxItems": 8,
+        "item": { "kind": "score | tokens | stat | hold | last | survive | defeat | counter", "key": "maxLength 48", "seat": "0..6", "target": "-9999..9999" }
+      },
+      "sounds": {
+        "maxItems": 10,
+        "events": ["move", "roll", "draw", "reveal", "end", "score", "hp", "stat", "widget", "win"],
+        "tones": ["Chime", "Click", "Drum", "Rise", "Fall", "Fanfare", "Sample"],
+        "volume": "0..100",
+        "pcm": "base64 string, maxLength 32000",
+        "note": "Custom clips are limited to two seconds and 3 MB of input. Their converted audio counts toward the package budget."
+      }
+    },
+    "append_rules_syntax": {
+      "example": { "appendRules": [{ "name": "Port income", "phase": "*", "when": "end", "if": ["sites >= 2"], "do": ["add coins 1", "message Port income +1"] }] },
+      "note": "Rules can be written by hand or created in the editor. In 1.0.0-alpha.25 the unreleased Windows preview also has optional AI editing."
+    },
+    "flow_block": {
+      "fields": ["bluff", "phases", "rounds", "die", "resources", "equity", "rank", "path", "nodes", "cards", "rules", "art", "clip"],
+      "required": ["phases", "rounds", "die", "resources", "rank", "path", "nodes", "cards", "rules"],
+      "events": { "button": "Press a button", "move": "Move a piece", "target": "Choose an opponent", "play": "Play a card", "shop": "Choose a market card", "land": "Land on a space", "lap": "Complete a lap", "rolled": "After rolling", "enter": "Enter a zone", "end": "End of turn", "start": "Next player starts" },
+      "effects": ["add", "set", "spend", "pay", "claim", "advance", "roll", "phase", "next", "draw", "discard", "acquire", "damage", "heal", "win", "message", "sound"],
+      "metrics": ["die", "extra", "round", "hand", "deck", "sites", "owned", "mine", "price", "fee", "value", "spot", "lap", "card.cost", "card.value", "card.id", "range", "visible", "health", "enemies", "allies", "moved", "seat"],
+      "cues": ["Chime", "Click", "Rise", "Fall", "Fanfare", "Drum", "Clip"],
+      "dice_conflict_fix": "If an automated project flags modules.dice, remove that setting and any dependent tray controls. Set flow.die to 6 for a D6. Add 'roll' to the relevant rule's do array. Keep the other actions in order."
+    },
+    "route_block": {
+      "required": ["turn", "spaces"],
+      "turn": { "minLength": 1, "maxLength": 500 },
+      "spaces": { "minLength": 1, "maxLength": 700 },
+      "art": "base64 webp, maxLength 110000"
+    },
+    "encounter_block": {
+      "fields": ["unit", "scale", "range", "moveCost", "resource", "reward", "income", "damage", "die", "ties", "red", "flagships", "objective", "buttons"],
+      "required": ["unit", "scale", "range", "moveCost", "resource", "reward", "income", "damage", "die", "ties", "red", "flagships", "objective"],
+      "note": "Change encounter.range or encounter.reward in the game file. Choose red: 'human' for local pass and play."
+    },
+    "victory_block": { "type": "control (const)", "target": "1..99", "radiusIn": "size", "rounds": "1..50" },
+    "haul_rules_block": { "type": "haul (const)", "dice": "2..6", "distance": "2..6", "target": "1..5", "rounds": "2..20" }
+  },
+  "multiplayer": {
+    "technology": "Private WebRTC playtest. Both sides open the same game file. Desktop playtests use a direct connection, which some networks may block.",
+    "lobby": {
+      "title": "Room title (lobby.title)",
+      "seats": "Blue and Red seat names (lobby.blue, lobby.red)"
+    },
+    "invite_flow": [
+      "Host: In your project choose Invite friends. Pick a seat, click Invite player, then Save game + invite. Send that file privately to one friend and leave the table open.",
+      "Join: Your friend chooses Import game → Open local file, opens the invitation and selects Join & create reply. They send the reply back privately.",
+      "Confirm: Paste their reply and choose Accept reply. Repeat with a new invitation for each other seat. Guests confirm first, then the host."
+    ],
+    "code_based_flow": [
+      "Host chooses a free seat, clicks Invite player and privately sends the Code to share to that friend.",
+      "Friend pastes it into Code received, clicks Join & create reply and sends their code back.",
+      "Host pastes the reply into Code received and clicks Accept reply. Repeat for the other seat.",
+      "Guests confirm first, then the host."
+    ],
+    "internet_play": {
+      "stun": "Turn on Multiplayer → Internet discovery via STUN before exporting. Send the updated file to all players. This uses Cloudflare for discovery.",
+      "caveat": "Direct connections may still fail on some networks. Reopen the same game and exchange fresh codes if you retry."
+    },
+    "spectators": "Choose Invite viewer in the lobby to add a spectator.",
+    "hidden_information": {
+      "private_hands": "Private hands hide picks from other players and spectators. The host holds the full state.",
+      "testing": "On a shared device, pass the screen with hands covered. Test both another seat and a spectator before sharing a hidden-information game."
+    },
+    "invitation_caveat": "Invitation codes can include network addresses. Exchange them privately with people you trust."
+  },
+  "playtesting": {
+    "console": "Playtest → Console. Set the next dice values (e.g. '6 5') and choose Set results. Reset your test after forcing outcomes and before pairing.",
+    "why_did_this_happen": "After ending a turn, expand 'Why did this happen?' to see when a rule fired or why it was skipped.",
+    "replay": {
+      "module": "replay",
+      "features": ["undo", "branch"],
+      "note": "Drag the video timeline to revisit a move. In Ironfield, step through each action or resume a local game from an earlier point."
+    },
+    "scenarios_and_tests": {
+      "scope": "Scenarios are local to the device and game ID.",
+      "limits": "A game can hold 15 named scenarios, up to 1,500 actions each and 500,000 JSON characters in total.",
+      "export_note": "Exporting a game leaves its tests on this device.",
+      "workflow": "In Tests, record the moves that take control of a beacon. End the turn, verify the points and choose Save scenario. Change the points awarded, rerun the checks and confirm the comparison flags the new score."
+    },
+    "watch_file": {
+      "behavior": "Watch file follows the selected file in compatible browsers. Use Review update to resolve conflicting edits or Reload file for a manual refresh.",
+      "failure": "If a change fails, the last valid board stays open. Inspect the failing field in Source.",
+      "saving": "Use Save copy for a local game or Apply to draft → Export game for a draft. Increase the game version before installing an update."
+    }
+  },
+  "sharing_and_publishing": {
+    "export": {
+      "desktop": "Choose Export. Check the title, author and objective. The reminder to review them allows you to continue. Choose Save .ironfield.",
+      "browser": "Check → Export game → Save game.json. Send the file to your group.",
+      "before_sharing": "Fill in the author and licence, keep the source credits and test a fresh install."
+    },
+    "import": "My Games → Import game → Open local file. Select the exported file, review it and choose Install game.",
+    "github_publishing": [
+      "Use an original ID and include only material you can share. Keep a copy of each exported file for old matches.",
+      "Try My Games → Import game → Open local file and review the source before installing. Reopen offline and finish a turn.",
+      "Put game.json at the repository root. Create a stable public release with a matching tag, such as v1.0.0. The importer reads this file at the tag. It skips repository scripts and release attachments.",
+      "In From GitHub paste the repository or release URL.",
+      "Bump the game version when changing the file. Manage keeps one previous installation for rollback. Give a fork its own ID."
+    ],
+    "file_formats": {
+      "game_json": "The ironfield.community/1 game file (text).",
+      "ironfield": "Desktop export archive for offline transfer or release attachments."
+    }
+  },
+  "validation": {
+    "package_checker": {
+      "behavior": "Checks file compatibility. Errors stop compilation; fix the first one and check again. Warnings flag possible play issues like overlapping bases; you can still save. A pass checks import compatibility. You still need to test game balance, permissions and individual turns.",
+      "browser": "Paste a game or choose a file. All checks run in the tab. Closing it discards your edits.",
+      "desktop": "My Games → Create a game → More tools → Check a design file. Select your file, adjust Fog of war and choose Playtest file to try it without installing it. Save a copy to keep edits."
+    },
+    "cli": {
+      "tool": "check.mjs in the extracted Creator Kit",
+      "requirement": "Node.js 22.12 or newer; no extra packages",
+      "commands": [
+        "node check.mjs",
+        "node check.mjs game.json",
+        "node check.mjs table-harvest.json --json",
+        "node check.mjs --capabilities",
+        "node check.mjs wide-table.layout.json --out test-game.json",
+        "node check.mjs ./game.json --json > report.json"
+      ],
+      "arguments": "A file path, a directory containing game.json, or a layout file. With no argument, the checker reads the bundled game next to the script. Quote a path containing spaces.",
+      "exit_codes": { "0": "Pass: import succeeded (with or without warnings).", "1": "Invalid: read the reported issues, fix the source file and rerun.", "2": "Tool error: check the command, input path, permissions and output filename." },
+      "output_note": "The compiler writes compact JSON to a fresh path. --out refuses to overwrite a file and never writes a failed import. Keep the report as a separate build artifact."
+    },
+    "diagnostics": {
+      "IMPORT": "Check JSON syntax, the game format and field names. Remove Markdown fences, comments and trailing commas. Link your editor to the schema outside the game file. Extra fields such as $schema are rejected.",
+      "SIZE": "Standard files allow 256 KiB and fleet campaigns allow 2 MiB. A warning appears as spare capacity falls to 10% or less. Simplify embedded models and shorten audio.",
+      "COPY_CAPACITY": "Reserve space for copies. To request ten new objects on a 100-object table, start with 90 or fewer. Check the 600-part setup limit as well.",
+      "PLACEMENT": "Inspect the named overlapping bases. Compare their coordinates and sizes, reposition the pieces and replay setup.",
+      "COLLECTION": "A local model key needs the Model library module. Verify the built-in appearance on a device without your personal collection.",
+      "NETWORK": "The file uses local discovery. For a remote session, review Internet discovery in the relevant editor and test a private invitation."
+    },
+    "encounter_api": {
+      "requirement": "Node.js 22.12 or newer. Save check-encounter.mjs alongside session.js and orbital-salvage.json in the extracted Creator Kit.",
+      "factory": "startSession(game, options)",
+      "options": { "checkpoint": "restore a captured session" },
+      "methods": {
+        "view(seat)": "Returns a detached observation for Blue (0) or Red (1). A winner value of 2 means a draw.",
+        "legal(seat)": "Lists commands available to that seat. Inspect again after each state change.",
+        "submit(seat, action)": "Applies a command to the current position. Use board inches for move coordinates. An actor is identified by its piece ID.",
+        "stepComputer()": "Advance computer-controlled Red one step. Check which seat is active before requesting the next action.",
+        "onEvent(fn)": "Observe recorded events. Call the returned function to unsubscribe.",
+        "checkpoint()": "Capture the session for the matching game. Keep the same game content when resuming. Desktop saves use a separate format.",
+        "retry()": "On a failed persist callback, store the pending event. Further commands cannot commit until that succeeds.",
+        "close()": "Release the session when your test ends, including after a failure."
+      },
+      "actions": ["move", "salvage", "end", "attack", "shield", "damage", "settle"],
+      "test_hooks": { "persist": "Pass a synchronous persist(checkpoint) callback to startSession. Return true after a successful write.", "die": "For repeatable rolls, a die(sides) test hook must return an integer from 1 through sides. Keep the test script outside the game." }
+    }
+  },
+  "portable_engine": {
+    "status": "Private preview. Requires the private SDK and preview client.",
+    "requirements": "Node.js 24 and Chrome. Run npm ci --ignore-scripts --no-audit --no-fund from the preview SDK root; npm test builds the browser preview and checks the editor; npm run test:ui runs UI tests.",
+    "data_projects": {
+      "format": "ironfield.project/1",
+      "project_json": { "files": "maps each game field to one unique relative JSON path", "requires": "map requesting version 1 of modules (e.g. flow, orders, sound)" },
+      "folder_layout_observed": { "world/table.json": "board size", "pieces.json": "places pieces", "interface/design.json": "player count (games with custom menus can also have identity.json)", "rules/modules.json": "module settings", "rules/flow.json": "turns and resources", "rules/orders.json": "custom orders", "rules/version.json": "version (keep stable across releases)" },
+      "commands": ["npm run project -- split relay.json relay", "npm run project -- check relay", "npm run project -- build relay-edited relay-dist", "npm run project -- inspect relay-dist/relay-run.ironfield"],
+      "workflow": "Create a project folder, edit an order (e.g. Boost: extra distance, cost, uses per piece, sound cue), playtest, export with Save .ironfield or Save source folder, and check the saved files."
+    },
+    "campaigns": {
+      "format": "ironfield.session/1",
+      "purpose": "Choose this path when a game needs its own JavaScript controller. You write the rules, AI, menus and media; Ironfield hosts the approved build in an isolated view.",
+      "requirements": "Preview SDK, compatible client and release review. The visual editor and data project checker cannot open ironfield.session/1 source.",
+      "project_json": { "format": "ironfield.session/1", "entry": "main.js", "requires": { "isolated-view": 1, "saves": 1, "sound": 1 }, "saveVersion": 1 },
+      "controller_contract": "Export start from the entry module. Add controls inside mount and call back() to exit. The campaign compiler resolves the sound helper from the SDK.",
+      "compile": "npm run package:campaign -- ../voyage ../voyage-dist (expect 'needs review'). The compiler bundles the entry and its dependencies into at most eight 4 MiB parts. The generated game.json lists hashes and sizes of parts in assets/. An unsigned archive cannot be installed.",
+      "approval": "Only run --approved after a reviewer supplies approval for that exact build. The client verifies the approval and each part before it runs the campaign. For every changed build, increase version, compile again and request fresh approval.",
+      "host_capabilities": "The isolated view supports local saves, sound and a return to the library. There is no unrestricted plugin loader or bridge to networks, accounts, multiplayer or desktop services.",
+      "save_handling": "The host isolates local saves by game ID and save version on this device. Keep the ID stable and use saveVersion 1 for this preview. Store strings and handle older save data when rules change."
+    },
+    "archives": {
+      "format": "Deterministic IFP1 archive",
+      "builder": "The data builder reads declared JSON and referenced assets. Import never runs project scripts or build commands.",
+      "release_contents": { "game.json": "Place the generated ironfield.community/1 file at the root of the tagged revision. Keep source project.json in the editable project.", "assets/": "Include each referenced binary as assets/<sha256>.bin at the same revision.", "relay-run.ironfield": "Use this single file for offline transfer or attach it to the release. Inspect the final archive before sharing." },
+      "limits": { "entries": 512, "per_file": "up to 5 MiB", "total": "500 MiB", "header": "200,000 bytes" },
+      "versioning": "Keep the ID stable. Increase rules/version.json before replacing a published game, rebuild and match the tag to the version (e.g. 1.0.1 uses v1.0.1)."
+    }
+  },
+  "ai_features": {
+    "pip": {
+      "availability": "Unreleased Windows test build",
+      "unlock": "Build by hand first. In the Windows test build, a successful model test unlocks optional advice and AI editing. Pip answers questions. You decide which edits to apply.",
+      "ask_pip": "Select a piece and open Ask Pip → What Pip sees → Exact context. A question can include your selection, a board summary, public rules, a recent playtest summary and recent messages. Asking a question leaves the pieces and rules unchanged."
+    },
+    "connections": {
+      "openrouter": "Choose Connect OpenRouter and review the spending limit and expiry in your browser before approving. Pick a model and check its pricing. Tests and requests can use your own OpenRouter credits.",
+      "ollama": "Start Ollama on this PC and select an installed local model. This option runs on your computer.",
+      "test_connection": "The check uses a small sample without board data. Pip and AI editing stay locked until the selected model passes. A failed check leaves the manual editor available."
+    },
+    "ai_editing": {
+      "controls": "In a supported editor, choose Ask AI or Draft with AI. For a movement or scoring change, choose Ask for a preview. Check which pieces and rules would change. Cancel or apply the proposal, replay the same turn and use Undo if you prefer the original.",
+      "disconnect": "Disconnect locks the tools again. Forget on this PC removes the local OpenRouter credential. Use Manage or revoke key to revoke it with OpenRouter.",
+      "caveats": "Provider connections have been tested with simulations. Live sign-in and responses still need verification. The Creator Kit alpha.25 guide describes an older assistant; ChatGPT sign-in is confined to a separate private experiment. The standard Windows candidate offers OpenRouter and Ollama."
+    },
+    "browser_agent_workflow": {
+      "note": "A separate workflow uses your own agent to build a game file (the docs page provides a prompt and the Sky Harvest starter).",
+      "prompt_requirements": [
+        "Return only a complete game.json with no Markdown or commentary.",
+        "Give the prototype a new title and a unique lowercase hyphenated id of 3-48 characters.",
+        "Use only ironfield.community/1 fields and known modules.",
+        "Preserve the starter credits and licence.",
+        "Keep all bases on the board. Use original names, pieces and text.",
+        "Make the smallest playable version. Keep the objective consistent with the enabled rules and victory conditions.",
+        "Remove incompatible goals. Keep networking local. No URLs, scripts, or external assets."
+      ],
+      "workflow": [
+        "Ask your assistant (paste the prompt into a local AI chat; include the game schema and module catalogue if it accepts files).",
+        "Check its work in the package checker. Fix errors, review warnings and save game.json.",
+        "Play one turn in the desktop preview (Create a game → More tools → Import game.json → Playtest). Try one win and one loss."
+      ],
+      "local_note": "The widget-drafting page runs locally in your browser. It never sends a prompt to a model."
+    }
+  },
+  "examples_and_templates": {
+    "nine_example_games": [
+      { "name": "Ford Duel", "type": "Manual table", "mechanic": "Two discs, a ruler and a move limit. Change the distance and check the rules text.", "file": "https://playironfield.com/ford-duel.json" },
+      { "name": "Signal Run", "type": "Miniatures", "mechanic": "Compare a runner's movement allowance with the radius of a scoring beacon.", "file": "https://playironfield.com/schema/1/game.json" },
+      { "name": "Beacon Patrol", "type": "Rosters", "mechanic": "Select a patrol, spend its budget and test a custom control.", "file": "https://playironfield.com/schema/1/beacon-patrol.json" },
+      { "name": "Sky Harvest", "type": "Table tools", "mechanic": "Trace the Mine button from a dice roll to a change in Ore.", "file": "https://playironfield.com/schema/1/table-harvest.json" },
+      { "name": "Starfall Watch", "type": "Automated rules", "mechanic": "Follow a scout into a beacon zone and inspect the automatic score.", "file": "https://playironfield.com/schema/1/starfall-watch.json" },
+      { "name": "Brasswake", "type": "Route game", "mechanic": "Trace the cost of moving one extra space after a roll.", "file": "https://playironfield.com/schema/1/brasswake.json" },
+      { "name": "Liar's Dice", "type": "Hidden information", "mechanic": "Compare two players' views before and after a challenge.", "file": "https://playironfield.com/schema/1/liars-dice.json" },
+      { "name": "Orbital Salvage", "type": "Site encounter", "mechanic": "Move the flagship, collect cargo and restore a checkpoint.", "file": "https://playironfield.com/schema/1/orbital-salvage.json" },
+      { "name": "Harbour", "type": "Physics", "mechanic": "Inspect how a current moves a raft across the table.", "file": "https://playironfield.com/schema/1/physics-harbour.json" }
+    ],
+    "note": "Ford Duel is the companion file for the quickstart guide. The other eight examples come from the alpha.25 Creator Kit. Give a separate game its own ID before installing a copy.",
+    "templates": {
+      "browser_builder": "Choose a template, name it and save a game.json file in your browser. To place pieces or play, you need the desktop app.",
+      "skirmish_template": { "players": 2, "contents": "Includes pieces and rules. Artwork shown is illustrative.", "optional_modules": ["Move limit: one move per turn", "6-inch default movement"], "checker_note": "In Windows RC4, choose My Games → Create a game → More tools → Check a design file. Select your game.json, then choose Open draft → Playtest." },
+      "four_ready_made_combinations": "The game builder offers four ready-made module combinations for manual tables."
+    },
+    "featured_walkthroughs": {
+      "stormbreak_bay": {
+        "summary": "Ironfield's lighthouse game. Four guardians are trying to light East Light.",
+        "edit": "Change the goal from three Sparks to two. Play a turn (bring a guardian within reach of East Light, roll three dice; each 4+ earns a Spark) and share your version.",
+        "copy_steps": "My Games → Create a game → Start from an example → Stormbreak Bay → Make my own copy → name it → Create my copy. The six-topic tour is read-only."
+      },
+      "the_sundown_line": {
+        "summary": "Two companies racing to own the railway. Six stations on an illustrated map.",
+        "rules": "Each company starts with six Crowns. Building the short Blackwick→Marlwater link costs 2 Crowns and earns 2 Prestige; the longer route to Greyhaven costs 4. First to ten Prestige wins. Owned links make the route back free for the owner.",
+        "edit": "Change the Blackwick↔Marlwater Cost to build from 2 to 3 Crowns (leave build points, fare and round income alone) and retest the same move."
+      },
+      "sky_harvest": {
+        "summary": "Race to 3 Ore while controlling the central beacon. Three players (Cobalt, Ember, Jade).",
+        "rules": "Each turn: move one pilot, draw one tactic, use Mine once. Mine rolls two dice; each 4+ earns one Ore. Reveal a tactic to use its effect by agreement, then discard it. The player with the most pilots in range controls the beacon (ties uncontrolled; a pilot at zero health cannot claim). After seven rounds without a winner, draw."
+      },
+      "ford_duel": {
+        "summary": "Two-player race with two discs. The table enforces the move limit and players call the winner.",
+        "setup": "30 x 20 inch table. Blue starts at (5, 8), Red at (25, 12), measured in inches from the upper left. Each disc has a 1.6-inch diameter. Players race along separate rows.",
+        "rules": "turns sets one Act phase per turn; movement caps a move at six inches; measure lets players check distance. The finish line is described in objective and judged by the players."
+      }
+    }
+  },
+  "limits": {
+    "file_size": {
+      "standard": "256 KiB (262,144 bytes) including audio and artwork",
+      "fleet_campaigns": "2 MiB with embedded miniatures and cards",
+      "warning": "A SIZE warning appears as spare capacity falls to 10% or less."
+    },
+    "pieces": { "manual_table_max": 400, "3d_table_max": 100, "parts_total_max": 600, "parts_per_piece_max": 32 },
+    "table": { "side_min_in": 4, "side_max_in": 240, "aspect_ratio_max": "5 to 1", "blank_editor_grid": "30 x 22 inches" },
+    "modules": { "count": 28, "widgets_max": 12, "table_displays_max": 12, "zones_max": 16, "joints_max": 48 },
+    "design": { "seats_min": 1, "seats_max": 6, "stats_max": 12, "goals_max": 8, "sounds_max": 10, "additional_names_max": 4 },
+    "game_rules": { "seats": "one to six seats for a module game", "dice_tray_count_max": 50, "deck_chars_max": 1000, "tokens_cap_max": 999 },
+    "scenarios": { "named_scenarios_max": 15, "actions_per_scenario_max": 1500, "total_json_characters_max": 500000 },
+    "object_import": { "obj_max_bytes": "2 MB", "obj_triangles_max": 3000 },
+    "sound": { "events_max": 10, "custom_clip_seconds_max": 2, "custom_clip_input_mb_max": 3, "custom_cue_conversion": "The editor converts a custom cue to 12 kHz mono." },
+    "model_library": "Default base scale 0.1-12 inches; match roster names by default.",
+    "archive": { "entries_max": 512, "per_file_max": "5 MiB", "total_max": "500 MiB", "header_bytes_max": 200000 },
+    "campaign_bundle": "At most eight 4 MiB parts.",
+    "encounter": { "seats": 2, "actions": ["move", "salvage", "end", "attack", "shield", "damage", "settle"] }
+  },
+  "feature_status": [
+    { "name": "Manual tables", "status": "supported", "access": "community" },
+    { "name": "Automated rules", "status": "supported", "access": "community" },
+    { "name": "Route games", "status": "supported", "access": "community" },
+    { "name": "Rule conditions and effects", "status": "supported", "access": "community" },
+    { "name": "Local playtest simulation", "status": "experimental", "access": "community" },
+    { "name": "Custom controllers", "status": "planned", "access": "unavailable" },
+    { "name": "Reusable campaign actions", "status": "planned", "access": "unavailable" },
+    { "name": "Campaign migration", "status": "planned", "access": "unavailable" },
+    { "name": "Local site encounters and Red computer seat", "status": "experimental", "access": "community" },
+    { "name": "Fog of war", "status": "planned", "access": "unavailable" },
+    { "name": "Arbitrary repository scripts", "status": "unsupported", "access": "unavailable" }
+  ],
+  "gotchas": [
+    "Extra fields in a game file, including a $schema property, are rejected.",
+    "Switching templates does not convert existing rules.",
+    "Introduce one change at a time, validate the file and play a turn.",
+    "The save version in engine is a label for your data. It does not migrate an existing save.",
+    "The optional engine.optional list cannot make an incompatible setting valid; a feature listed as optional must have a working fallback.",
+    "A widget cannot run arbitrary JavaScript; it is a short instruction list with hard limits.",
+    "Game packages contain data and cannot run external JavaScript.",
+    "Only the compiled game goes into My Games for layout conversions; physical off-board trays, raised floors and legacy scripts have no layout equivalent in this preview.",
+    "Exporting a game leaves its tests on the device.",
+    "Increase the game version before installing an update.",
+    "Give a fork its own ID before installing a copy.",
+    "Desktop saves use a separate format from Encounter API checkpoints.",
+    "The host runs the physics solver and streams motion to peers; all players need a compatible preview.",
+    "Dice duel uses its own two-player rules; module games set one to six seats.",
+    "Removing a seat makes its pieces neutral.",
+    "The checker verifies IDs, widget dependencies, winning conditions and base placement; it does not test game balance or individual turns.",
+    "Standard games must fit in 256 KiB; with embedded miniatures and cards the file can reach 2 MiB for fleet campaigns."
+  ]
+}

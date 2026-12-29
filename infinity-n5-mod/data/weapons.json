@@ -1,0 +1,2976 @@
+{
+  "_note": "Authoritative weapon catalogue from the official Infinity Army 7.3.0 (infinityuniverse.com/army/infinity). Every weapon's PS, Burst, Ammunition, Saving Roll, Rangebands, and Traits are sourced from this page. Cross-referenced with the infi-sim combat.js ARMS data model (MIT, validated).",
+  "source": "https://infinityuniverse.com/army/infinity (Infinity Army v7.3.0)",
+  "source_date": "2026-12-29",
+  "cross_reference": "infi-sim dist/combat.js ARMS (MIT, 591 tests pass)",
+  "range_mod_format": "[[maxRange, mod]] — the mod applies when edge-to-edge distance is <= maxRange inches",
+  "weapons": [
+    {
+      "id": "combi-rifle",
+      "name": "Combi Rifle",
+      "en": "Combi Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          16,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "spitfire",
+      "name": "Spitfire",
+      "en": "Spitfire",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 4,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "heavy-machine-gun",
+      "name": "Heavy Machine Gun",
+      "en": "Heavy Machine Gun",
+      "kind": "bs",
+      "ps": 5,
+      "burst": 4,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          32,
+          3
+        ],
+        [
+          48,
+          -3
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "rifle",
+      "name": "Rifle",
+      "en": "Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          -3
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "marksman-rifle",
+      "name": "Marksman Rifle",
+      "en": "Marksman Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "sniper-rifle",
+      "name": "Sniper Rifle",
+      "en": "Sniper Rifle",
+      "kind": "bs",
+      "ps": 5,
+      "burst": 2,
+      "ammo": "Shock",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          -3
+        ]
+      ],
+      "traits": [
+        "Anti-materiel"
+      ]
+    },
+    {
+      "id": "submachine-gun",
+      "name": "Submachine Gun",
+      "en": "Submachine Gun",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "pistol",
+      "name": "Pistol",
+      "en": "Pistol",
+      "kind": "bs",
+      "ps": 9,
+      "burst": 2,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ]
+    },
+    {
+      "id": "heavy-pistol",
+      "name": "Heavy Pistol",
+      "en": "Heavy Pistol",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 2,
+      "ammo": "Shock",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ]
+    },
+    {
+      "id": "assault-pistol",
+      "name": "Assault Pistol",
+      "en": "Assault Pistol",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 4,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ]
+    },
+    {
+      "id": "mk12",
+      "name": "Mk12",
+      "en": "Mk12",
+      "kind": "bs",
+      "ps": 5,
+      "burst": 3,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          32,
+          3
+        ],
+        [
+          48,
+          -3
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "t2-rifle",
+      "name": "T2 Rifle",
+      "en": "T2 Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "T2",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          -3
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Anti-materiel",
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "t2-marksman-rifle",
+      "name": "T2 Marksman Rifle",
+      "en": "T2 Marksman Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "T2",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Anti-materiel",
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "t2-sniper-rifle",
+      "name": "T2 Sniper Rifle",
+      "en": "T2 Sniper Rifle",
+      "kind": "bs",
+      "ps": 5,
+      "burst": 2,
+      "ammo": "T2",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          -3
+        ]
+      ],
+      "traits": [
+        "Anti-materiel"
+      ]
+    },
+    {
+      "id": "t2-boarding-shotgun",
+      "name": "T2 Boarding Shotgun",
+      "en": "T2 Boarding Shotgun",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 2,
+      "ammo": "T2",
+      "saves": "ARM",
+      "bands": [
+        [
+          0,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ]
+      ],
+      "traits": [
+        "Anti-materiel"
+      ]
+    },
+    {
+      "id": "ap-rifle",
+      "name": "AP Rifle",
+      "en": "AP Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "AP",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          -3
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ],
+      "ap": true
+    },
+    {
+      "id": "ap-marksman-rifle",
+      "name": "AP Marksman Rifle",
+      "en": "AP Marksman Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "AP",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ],
+      "ap": true
+    },
+    {
+      "id": "ap-sniper-rifle",
+      "name": "AP Sniper Rifle",
+      "en": "AP Sniper Rifle",
+      "kind": "bs",
+      "ps": 5,
+      "burst": 2,
+      "ammo": "AP",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          -3
+        ]
+      ],
+      "ap": true
+    },
+    {
+      "id": "ap-spitfire",
+      "name": "AP Spitfire",
+      "en": "AP Spitfire",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 4,
+      "ammo": "AP",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ],
+      "ap": true
+    },
+    {
+      "id": "ap-heavy-machine-gun",
+      "name": "AP Heavy Machine Gun",
+      "en": "AP Heavy Machine Gun",
+      "kind": "bs",
+      "ps": 5,
+      "burst": 4,
+      "ammo": "AP",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          32,
+          3
+        ],
+        [
+          48,
+          -3
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ],
+      "ap": true
+    },
+    {
+      "id": "ap-submachine-gun",
+      "name": "AP Submachine Gun",
+      "en": "AP Submachine Gun",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "AP",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ],
+      "ap": true
+    },
+    {
+      "id": "ap-heavy-pistol",
+      "name": "AP Heavy Pistol",
+      "en": "AP Heavy Pistol",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 2,
+      "ammo": "AP",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ],
+      "ap": true
+    },
+    {
+      "id": "ap-red-fury",
+      "name": "AP Red Fury",
+      "en": "AP Red Fury",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 4,
+      "ammo": "AP",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ],
+      "ap": true
+    },
+    {
+      "id": "breaker-rifle",
+      "name": "Breaker Rifle",
+      "en": "Breaker Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "AP",
+      "saves": "BTS/2",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          -3
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "breaker-combi-rifle",
+      "name": "Breaker Combi Rifle",
+      "en": "Breaker Combi Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "AP",
+      "saves": "BTS/2",
+      "bands": [
+        [
+          16,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "breaker-marksman-rifle",
+      "name": "Breaker Marksman Rifle",
+      "en": "Breaker Marksman Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "AP",
+      "saves": "BTS/2",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "breaker-pistol",
+      "name": "Breaker Pistol",
+      "en": "Breaker Pistol",
+      "kind": "bs",
+      "ps": 8,
+      "burst": 2,
+      "ammo": "AP",
+      "saves": "BTS/2",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ]
+    },
+    {
+      "id": "shock-rifle",
+      "name": "Shock Rifle",
+      "en": "Shock Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "Shock",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          -3
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "shock-marksman-rifle",
+      "name": "Shock Marksman Rifle",
+      "en": "Shock Marksman Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "Shock",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "shock-cc-weapon",
+      "name": "Shock CC Weapon",
+      "en": "Shock CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "Shock",
+      "saves": "ARM",
+      "traits": [
+        "CC"
+      ]
+    },
+    {
+      "id": "red-fury",
+      "name": "Red Fury",
+      "en": "Red Fury",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 4,
+      "ammo": "Shock",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "kobra-pistol",
+      "name": "Kobra Pistol",
+      "en": "Kobra Pistol",
+      "kind": "mixed",
+      "ps": 7,
+      "burst": 2,
+      "ammo": "Shock",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          -3
+        ]
+      ],
+      "traits": [
+        "Anti-materiel"
+      ],
+      "extra_modes": [
+        "cc"
+      ]
+    },
+    {
+      "id": "viral-rifle",
+      "name": "Viral Rifle",
+      "en": "Viral Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "N",
+      "saves": "BTS",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          -3
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Bioweapon (DA+SHOCK)",
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "viral-combi-rifle",
+      "name": "Viral Combi Rifle",
+      "en": "Viral Combi Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "N",
+      "saves": "BTS",
+      "bands": [
+        [
+          16,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Bioweapon (DA+SHOCK)",
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "viral-marksman-rifle",
+      "name": "Viral Marksman Rifle",
+      "en": "Viral Marksman Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "N",
+      "saves": "BTS",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Bioweapon (DA+SHOCK)",
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "viral-pistol",
+      "name": "Viral Pistol",
+      "en": "Viral Pistol",
+      "kind": "bs",
+      "ps": 8,
+      "burst": 2,
+      "ammo": "N",
+      "saves": "BTS",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ],
+      "traits": [
+        "Bioweapon (DA+SHOCK)"
+      ]
+    },
+    {
+      "id": "viral-sniper-rifle",
+      "name": "Viral Sniper Rifle",
+      "en": "Viral Sniper Rifle",
+      "kind": "bs",
+      "ps": 5,
+      "burst": 2,
+      "ammo": "N",
+      "saves": "BTS",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          -3
+        ]
+      ],
+      "traits": [
+        "Bioweapon (DA+SHOCK)"
+      ]
+    },
+    {
+      "id": "viral-cc-weapon",
+      "name": "Viral CC Weapon",
+      "en": "Viral CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "BTS",
+      "traits": [
+        "CC",
+        "Bioweapon (DA+SHOCK)"
+      ]
+    },
+    {
+      "id": "e/mitter",
+      "name": "E/Mitter",
+      "en": "E/Mitter",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 2,
+      "ammo": "E/M",
+      "saves": "BTS/2",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          0
+        ]
+      ],
+      "traits": [
+        "Non-lethal"
+      ]
+    },
+    {
+      "id": "e/m-carbine",
+      "name": "E/M Carbine",
+      "en": "E/M Carbine",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 2,
+      "ammo": "E/M",
+      "saves": "BTS/2",
+      "bands": [
+        [
+          8,
+          3
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ],
+      "traits": [
+        "Non-lethal"
+      ]
+    },
+    {
+      "id": "e/marat",
+      "name": "E/Marat",
+      "en": "E/Marat",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 2,
+      "ammo": "E/M",
+      "saves": "BTS/2",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "traits": [
+        "Non-lethal",
+        "Intuitive Attack"
+      ],
+      "template": "large-teardrop",
+      "intuitive": true
+    },
+    {
+      "id": "blitzen",
+      "name": "Blitzen",
+      "en": "Blitzen",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 1,
+      "ammo": "E/M",
+      "saves": "BTS/2",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          -3
+        ]
+      ],
+      "traits": [
+        "Non-lethal"
+      ]
+    },
+    {
+      "id": "zapper",
+      "name": "Zapper",
+      "en": "Zapper",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 2,
+      "ammo": "E/M",
+      "saves": "BTS/2",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "traits": [
+        "Non-lethal",
+        "Intuitive Attack"
+      ],
+      "template": "small-teardrop",
+      "intuitive": true
+    },
+    {
+      "id": "k1-combi-rifle",
+      "name": "K1 Combi Rifle",
+      "en": "K1 Combi Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "N",
+      "saves": "ARM=0",
+      "bands": [
+        [
+          16,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Anti-materiel",
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "k1-marksman-rifle",
+      "name": "K1 Marksman Rifle",
+      "en": "K1 Marksman Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "N",
+      "saves": "ARM=0",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Anti-materiel",
+        "Suppressive Fire"
+      ]
+    },
+    {
+      "id": "k1-sniper-rifle",
+      "name": "K1 Sniper Rifle",
+      "en": "K1 Sniper Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 2,
+      "ammo": "N",
+      "saves": "ARM=0",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          -3
+        ]
+      ],
+      "traits": [
+        "Anti-materiel"
+      ]
+    },
+    {
+      "id": "multi-rifle",
+      "name": "MULTI Rifle",
+      "en": "MULTI Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          3
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ],
+      "extra_modes": [
+        "anti-materiel",
+        "shock"
+      ]
+    },
+    {
+      "id": "multi-marksman-rifle",
+      "name": "MULTI Marksman Rifle",
+      "en": "MULTI Marksman Rifle",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 3,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ],
+      "extra_modes": [
+        "anti-materiel",
+        "shock"
+      ]
+    },
+    {
+      "id": "multi-pistol",
+      "name": "MULTI Pistol",
+      "en": "MULTI Pistol",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 2,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ],
+      "extra_modes": [
+        "anti-materiel",
+        "shock"
+      ]
+    },
+    {
+      "id": "multi-red-fury",
+      "name": "MULTI Red Fury",
+      "en": "MULTI Red Fury",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 4,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ],
+      "extra_modes": [
+        "anti-materiel",
+        "shock"
+      ]
+    },
+    {
+      "id": "multi-sniper-rifle",
+      "name": "MULTI Sniper Rifle",
+      "en": "MULTI Sniper Rifle",
+      "kind": "bs",
+      "ps": 5,
+      "burst": 2,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          -3
+        ]
+      ],
+      "extra_modes": [
+        "anti-materiel",
+        "shock"
+      ]
+    },
+    {
+      "id": "multi-heavy-machine-gun",
+      "name": "MULTI Heavy Machine Gun",
+      "en": "MULTI Heavy Machine Gun",
+      "kind": "bs",
+      "ps": 5,
+      "burst": 4,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          32,
+          3
+        ],
+        [
+          48,
+          -3
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ],
+      "extra_modes": [
+        "anti-materiel",
+        "shock"
+      ]
+    },
+    {
+      "id": "spitfire-multi",
+      "name": "Spitfire MULTI",
+      "en": "Spitfire MULTI",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 4,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          -3
+        ],
+        [
+          48,
+          -6
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ],
+      "extra_modes": [
+        "anti-materiel",
+        "shock"
+      ]
+    },
+    {
+      "id": "hyper-rapid-magnetic-cannon",
+      "name": "Hyper-Rapid Magnetic Cannon",
+      "en": "Hyper-Rapid Magnetic Cannon",
+      "kind": "bs",
+      "ps": 5,
+      "burst": 5,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          0
+        ]
+      ],
+      "traits": [
+        "Suppressive Fire"
+      ],
+      "extra_modes": [
+        "anti-materiel",
+        "shock"
+      ]
+    },
+    {
+      "id": "light-shotgun",
+      "name": "Light Shotgun",
+      "en": "Light Shotgun",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 2,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          0,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ]
+      ]
+    },
+    {
+      "id": "heavy-shotgun",
+      "name": "Heavy Shotgun",
+      "en": "Heavy Shotgun",
+      "kind": "bs",
+      "ps": 5,
+      "burst": 2,
+      "ammo": "AP",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          0,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ]
+      ],
+      "ap": true
+    },
+    {
+      "id": "boarding-shotgun",
+      "name": "Boarding Shotgun",
+      "en": "Boarding Shotgun",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 2,
+      "ammo": "AP",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          0,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ]
+      ],
+      "ap": true
+    },
+    {
+      "id": "vulkan-shotgun",
+      "name": "Vulkan Shotgun",
+      "en": "Vulkan Shotgun",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 2,
+      "ammo": "AP",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          0,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ]
+      ],
+      "continuous": true,
+      "ap": true
+    },
+    {
+      "id": "light-flamethrower",
+      "name": "Light Flamethrower",
+      "en": "Light Flamethrower",
+      "kind": "direct",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "ARM",
+      "template": "small-teardrop",
+      "continuous": true,
+      "intuitive": true
+    },
+    {
+      "id": "heavy-flamethrower",
+      "name": "Heavy Flamethrower",
+      "en": "Heavy Flamethrower",
+      "kind": "direct",
+      "ps": 6,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "ARM",
+      "template": "large-teardrop",
+      "continuous": true,
+      "intuitive": true
+    },
+    {
+      "id": "chain-rifle",
+      "name": "Chain Rifle",
+      "en": "Chain Rifle",
+      "kind": "direct",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "ARM",
+      "template": "large-teardrop",
+      "intuitive": true
+    },
+    {
+      "id": "chain-colt",
+      "name": "Chain-colt",
+      "en": "Chain-colt",
+      "kind": "direct",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "ARM",
+      "template": "small-teardrop",
+      "intuitive": true
+    },
+    {
+      "id": "pulzar",
+      "name": "Pulzar",
+      "en": "Pulzar",
+      "kind": "direct",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "BTS",
+      "template": "large-teardrop",
+      "intuitive": true
+    },
+    {
+      "id": "nanopulser",
+      "name": "Nanopulser",
+      "en": "Nanopulser",
+      "kind": "direct",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "BTS",
+      "template": "small-teardrop",
+      "intuitive": true
+    },
+    {
+      "id": "contender",
+      "name": "Contender",
+      "en": "Contender",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 2,
+      "ammo": "T2",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          32,
+          0
+        ],
+        [
+          40,
+          -3
+        ]
+      ],
+      "traits": [
+        "Anti-materiel"
+      ]
+    },
+    {
+      "id": "ohotnik",
+      "name": "Ohotnik",
+      "en": "Ohotnik",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 2,
+      "ammo": "T2",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          -3
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Anti-materiel"
+      ]
+    },
+    {
+      "id": "panzerfaust",
+      "name": "Panzerfaust",
+      "en": "Panzerfaust",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 1,
+      "ammo": "AP+Exp",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          -3
+        ]
+      ],
+      "traits": [
+        "Anti-materiel",
+        "Disposable (2)"
+      ],
+      "ap": true
+    },
+    {
+      "id": "portable-autocannon",
+      "name": "Portable Autocannon",
+      "en": "Portable Autocannon",
+      "kind": "bs",
+      "ps": 5,
+      "burst": 2,
+      "ammo": "AP+Exp",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          -3
+        ]
+      ],
+      "traits": [
+        "Anti-materiel"
+      ],
+      "ap": true
+    },
+    {
+      "id": "feuerbach",
+      "name": "Feuerbach",
+      "en": "Feuerbach",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 2,
+      "ammo": "AP+DA",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          0
+        ]
+      ],
+      "traits": [
+        "Anti-materiel"
+      ],
+      "ap": true,
+      "extra_modes": [
+        "explosive"
+      ]
+    },
+    {
+      "id": "katyusha-mrl",
+      "name": "Katyusha MRL",
+      "en": "Katyusha MRL",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 1,
+      "ammo": "DA",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          24,
+          0
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Anti-materiel",
+        "Speculative Attack"
+      ],
+      "template": "circle"
+    },
+    {
+      "id": "uragan-mrl",
+      "name": "Uragan MRL",
+      "en": "Uragan MRL",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 3,
+      "ammo": "AP+Shock",
+      "saves": "ARM/2",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          24,
+          0
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Speculative Attack",
+        "Burst: Single Target"
+      ],
+      "template": "circle",
+      "ap": true
+    },
+    {
+      "id": "missile-launcher",
+      "name": "Missile Launcher",
+      "en": "Missile Launcher",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 1,
+      "ammo": "Exp",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          40,
+          3
+        ],
+        [
+          96,
+          -3
+        ]
+      ],
+      "traits": [
+        "Anti-materiel",
+        "Impact Template (Circular)"
+      ],
+      "template": "circle",
+      "extra_modes": [
+        "hit"
+      ]
+    },
+    {
+      "id": "heavy-rocket-launcher",
+      "name": "Heavy Rocket Launcher",
+      "en": "Heavy Rocket Launcher",
+      "kind": "bs",
+      "ps": 6,
+      "burst": 2,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          -3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          32,
+          -3
+        ]
+      ],
+      "traits": [
+        "Continuous Damage",
+        "Impact Template (Circular)"
+      ],
+      "template": "circle",
+      "continuous": true,
+      "extra_modes": [
+        "hit"
+      ]
+    },
+    {
+      "id": "light-rocket-launcher",
+      "name": "Light Rocket Launcher",
+      "en": "Light Rocket Launcher",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 2,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ],
+      "traits": [
+        "Continuous Damage",
+        "Impact Template (Circular)"
+      ],
+      "template": "circle",
+      "continuous": true,
+      "extra_modes": [
+        "hit"
+      ]
+    },
+    {
+      "id": "tactical-bow",
+      "name": "Tactical Bow",
+      "en": "Tactical Bow",
+      "kind": "bs",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "DA",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          -3
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "traits": [
+        "Anti-materiel",
+        "Silent (-6)"
+      ]
+    },
+    {
+      "id": "silenced-pistol",
+      "name": "Silenced Pistol",
+      "en": "Silenced Pistol",
+      "kind": "bs",
+      "ps": 8,
+      "burst": 2,
+      "ammo": "AP+Shock",
+      "saves": "BTS/2",
+      "bands": [
+        [
+          8,
+          3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          -3
+        ]
+      ],
+      "traits": [
+        "Silent (-6)"
+      ]
+    },
+    {
+      "id": "flash-pulse",
+      "name": "Flash Pulse",
+      "en": "Flash Pulse",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "Stun",
+      "saves": "BTS",
+      "traits": [
+        "BS Weapon (WIP)",
+        "State: Stunned",
+        "Non-lethal"
+      ],
+      "intuitive": true
+    },
+    {
+      "id": "stun-pistol",
+      "name": "Stun Pistol",
+      "en": "Stun Pistol",
+      "kind": "bs",
+      "ps": 8,
+      "burst": 2,
+      "ammo": "Stun",
+      "saves": "BTS",
+      "bands": [
+        [
+          8,
+          3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          -3
+        ]
+      ],
+      "traits": [
+        "State: Stunned",
+        "Non-lethal"
+      ]
+    },
+    {
+      "id": "jammer",
+      "name": "Jammer",
+      "en": "Jammer",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "BTS",
+      "traits": [
+        "BS Weapon (WIP)",
+        "Comms. Attack",
+        "Intuitive Attack",
+        "Disposable (2)",
+        "State: Isolated",
+        "Non-lethal",
+        "No LoF",
+        "Zone of Control"
+      ],
+      "intuitive": true
+    },
+    {
+      "id": "pt-endgame",
+      "name": "PT: Endgame",
+      "en": "PT: Endgame",
+      "kind": "hack",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "AP",
+      "saves": "BTS/2",
+      "traits": [
+        "Technical Weapon",
+        "Comms. Attack",
+        "Disposable (2)",
+        "Target (VITA)",
+        "No LoF",
+        "Zone of Control"
+      ],
+      "ap": true
+    },
+    {
+      "id": "pt-eraser",
+      "name": "PT: Eraser",
+      "en": "PT: Eraser",
+      "kind": "hack",
+      "ps": 6,
+      "burst": 2,
+      "ammo": "DA",
+      "saves": "BTS",
+      "traits": [
+        "Technical Weapon",
+        "Comms. Attack",
+        "Target (VITA)",
+        "State: Isolated",
+        "Non-lethal",
+        "No LoF",
+        "Zone of Control"
+      ]
+    },
+    {
+      "id": "pt-mirrorball",
+      "name": "PT: Mirrorball",
+      "en": "PT: Mirrorball",
+      "kind": "hack",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "Eclipse",
+      "saves": "-",
+      "traits": [
+        "Technical Weapon",
+        "Comms. Attack",
+        "Impact Template (Circular)",
+        "Non-lethal",
+        "Reflective",
+        "No LoF",
+        "Targetless",
+        "Zone of Control"
+      ],
+      "template": "circle"
+    },
+    {
+      "id": "ap-mine",
+      "name": "AP Mine",
+      "en": "AP Mine",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "AP",
+      "saves": "ARM/2",
+      "traits": [
+        "Intuitive Attack",
+        "Concealed",
+        "Disposable (3)",
+        "Direct Template (Small Teardrop)",
+        "Deployable"
+      ],
+      "template": "small-teardrop",
+      "intuitive": true,
+      "ap": true
+    },
+    {
+      "id": "shock-mine",
+      "name": "Shock Mine",
+      "en": "Shock Mine",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "Shock",
+      "saves": "ARM",
+      "traits": [
+        "Intuitive Attack",
+        "Concealed",
+        "Disposable (3)",
+        "Direct Template (Small Teardrop)",
+        "Deployable"
+      ],
+      "template": "small-teardrop",
+      "intuitive": true
+    },
+    {
+      "id": "para-mine",
+      "name": "PARA Mine",
+      "en": "PARA Mine",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "PARA",
+      "saves": "PH-6",
+      "traits": [
+        "Intuitive Attack",
+        "Concealed",
+        "Disposable (3)",
+        "Direct Template (Small Teardrop)",
+        "Non-lethal",
+        "Deployable"
+      ],
+      "template": "small-teardrop",
+      "intuitive": true,
+      "nonlethal": true
+    },
+    {
+      "id": "e/m-mine",
+      "name": "E/M Mine",
+      "en": "E/M Mine",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "E/M",
+      "saves": "BTS/2",
+      "traits": [
+        "Intuitive Attack",
+        "Concealed",
+        "Disposable (3)",
+        "Direct Template (Small Teardrop)",
+        "Non-lethal",
+        "Deployable"
+      ],
+      "template": "small-teardrop",
+      "intuitive": true,
+      "nonlethal": true
+    },
+    {
+      "id": "viral-mine",
+      "name": "Viral Mine",
+      "en": "Viral Mine",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "BTS",
+      "traits": [
+        "Intuitive Attack",
+        "Bioweapon (DA+SHOCK)",
+        "Concealed",
+        "Disposable (3)",
+        "Direct Template (Small Teardrop)",
+        "Deployable"
+      ],
+      "template": "small-teardrop",
+      "intuitive": true
+    },
+    {
+      "id": "monofilament-mine",
+      "name": "Monofilament Mine",
+      "en": "Monofilament Mine",
+      "kind": "bs",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "ARM=0",
+      "traits": [
+        "Intuitive Attack",
+        "Concealed",
+        "Disposable (3)",
+        "Direct Template (Small Teardrop)",
+        "Deployable",
+        "State: Dead"
+      ],
+      "template": "small-teardrop",
+      "intuitive": true
+    },
+    {
+      "id": "trench-hammer",
+      "name": "Trench-Hammer",
+      "en": "Trench-Hammer",
+      "kind": "mixed",
+      "ps": 6,
+      "burst": 1,
+      "ammo": "DA",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ]
+      ],
+      "traits": [
+        "Anti-materiel",
+        "BS Weapon (PH)"
+      ],
+      "extra_modes": [
+        "cc"
+      ]
+    },
+    {
+      "id": "vorpal-cc-weapon",
+      "name": "Vorpal CC Weapon",
+      "en": "Vorpal CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "ARM=0",
+      "traits": [
+        "CC",
+        "State: Dead"
+      ]
+    },
+    {
+      "id": "grenades",
+      "name": "Grenades",
+      "en": "Grenades",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          3
+        ],
+        [
+          16,
+          -3
+        ]
+      ],
+      "traits": [
+        "Speculative Attack",
+        "BS Weapon (PH)",
+        "Impact Template (Circular)"
+      ],
+      "template": "circle"
+    },
+    {
+      "id": "grenade-launcher",
+      "name": "Grenade Launcher",
+      "en": "Grenade Launcher",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "ARM",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ],
+      "traits": [
+        "Speculative Attack",
+        "Impact Template (Circular)"
+      ],
+      "template": "circle"
+    },
+    {
+      "id": "e/m-grenades",
+      "name": "E/M Grenades",
+      "en": "E/M Grenades",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "E/M",
+      "saves": "BTS/2",
+      "bands": [
+        [
+          8,
+          3
+        ],
+        [
+          16,
+          -3
+        ]
+      ],
+      "traits": [
+        "Speculative Attack",
+        "BS Weapon (PH)",
+        "Impact Template (Circular)",
+        "Non-lethal"
+      ],
+      "template": "circle",
+      "nonlethal": true
+    },
+    {
+      "id": "e/m-grenade-launcher",
+      "name": "E/M Grenade Launcher",
+      "en": "E/M Grenade Launcher",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "E/M",
+      "saves": "BTS/2",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ],
+      "traits": [
+        "Speculative Attack",
+        "Non-lethal",
+        "Impact Template (Circular)"
+      ],
+      "template": "circle",
+      "nonlethal": true
+    },
+    {
+      "id": "smoke-grenades",
+      "name": "Smoke Grenades",
+      "en": "Smoke Grenades",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "Smoke",
+      "saves": "-",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ]
+      ],
+      "traits": [
+        "Speculative Attack",
+        "BS Weapon (PH)",
+        "Impact Template (Circular)",
+        "Non-lethal",
+        "Targetless"
+      ],
+      "template": "circle",
+      "nonlethal": true
+    },
+    {
+      "id": "smoke-grenade-launcher",
+      "name": "Smoke Grenade Launcher",
+      "en": "Smoke Grenade Launcher",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "Smoke",
+      "saves": "-",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ],
+      "traits": [
+        "Speculative Attack",
+        "Non-lethal",
+        "Impact Template (Circular)",
+        "Targetless"
+      ],
+      "template": "circle",
+      "nonlethal": true
+    },
+    {
+      "id": "eclipse-grenades",
+      "name": "Eclipse Grenades",
+      "en": "Eclipse Grenades",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "Eclipse",
+      "saves": "-",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ]
+      ],
+      "traits": [
+        "Speculative Attack",
+        "BS Weapon (PH)",
+        "Impact Template (Circular)",
+        "Non-lethal",
+        "Reflective",
+        "Targetless"
+      ],
+      "template": "circle",
+      "nonlethal": true
+    },
+    {
+      "id": "eclipse-grenade-launcher",
+      "name": "Eclipse Grenade Launcher",
+      "en": "Eclipse Grenade Launcher",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "Eclipse",
+      "saves": "-",
+      "bands": [
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          -3
+        ],
+        [
+          24,
+          -6
+        ]
+      ],
+      "traits": [
+        "Speculative Attack",
+        "Non-lethal",
+        "Impact Template (Circular)",
+        "Reflective",
+        "Targetless"
+      ],
+      "template": "circle",
+      "nonlethal": true
+    },
+    {
+      "id": "deactivator",
+      "name": "Deactivator",
+      "en": "Deactivator",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "-",
+      "saves": "-",
+      "traits": [
+        "BS Weapon (WIP)"
+      ]
+    },
+    {
+      "id": "medikit",
+      "name": "MediKit",
+      "en": "MediKit",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "-",
+      "saves": "-",
+      "traits": [
+        "Non-lethal"
+      ]
+    },
+    {
+      "id": "gizmokit",
+      "name": "GizmoKit",
+      "en": "GizmoKit",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "-",
+      "saves": "-",
+      "traits": [
+        "Non-lethal"
+      ]
+    },
+    {
+      "id": "forward-observer",
+      "name": "Forward Observer",
+      "en": "Forward Observer",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "-",
+      "saves": "-",
+      "traits": [
+        "BS Weapon (WIP)",
+        "Non-lethal",
+        "State: Targeted"
+      ]
+    },
+    {
+      "id": "discover",
+      "name": "Discover",
+      "en": "Discover",
+      "kind": "bs",
+      "ps": 7,
+      "burst": 1,
+      "ammo": "-",
+      "saves": "-",
+      "traits": [
+        "BS Weapon (WIP)"
+      ]
+    },
+    {
+      "id": "cc-weapon",
+      "name": "CC Weapon",
+      "en": "CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "ARM",
+      "traits": [
+        "CC"
+      ]
+    },
+    {
+      "id": "para-cc-weapon",
+      "name": "PARA CC Weapon",
+      "en": "PARA CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "PARA",
+      "saves": "PH-6",
+      "traits": [
+        "CC",
+        "Non-lethal",
+        "State: IMM-A"
+      ],
+      "nonlethal": true
+    },
+    {
+      "id": "ap-cc-weapon",
+      "name": "AP CC Weapon",
+      "en": "AP CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "AP",
+      "saves": "ARM/2",
+      "traits": [
+        "CC",
+        "Anti-materiel"
+      ],
+      "ap": true
+    },
+    {
+      "id": "ap--da-cc-weapon",
+      "name": "AP + DA CC Weapon",
+      "en": "AP+DA CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "AP+DA",
+      "saves": "ARM/2",
+      "traits": [
+        "CC",
+        "Anti-materiel"
+      ],
+      "ap": true
+    },
+    {
+      "id": "ap--exp-cc-weapon",
+      "name": "AP + EXP CC Weapon",
+      "en": "AP+Exp CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "AP+Exp",
+      "saves": "ARM/2",
+      "traits": [
+        "CC",
+        "Anti-materiel"
+      ],
+      "ap": true
+    },
+    {
+      "id": "ap--shock-cc-weapon",
+      "name": "AP + Shock CC Weapon",
+      "en": "AP+Shock CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "AP+Shock",
+      "saves": "ARM/2",
+      "traits": [
+        "CC"
+      ],
+      "ap": true
+    },
+    {
+      "id": "ap--t2-cc-weapon",
+      "name": "AP + T2 CC Weapon",
+      "en": "AP+T2 CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "AP+T2",
+      "saves": "ARM/2",
+      "traits": [
+        "CC",
+        "Anti-materiel"
+      ],
+      "ap": true
+    },
+    {
+      "id": "da-cc-weapon",
+      "name": "DA CC Weapon",
+      "en": "DA CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "DA",
+      "saves": "ARM",
+      "traits": [
+        "CC",
+        "Anti-materiel"
+      ]
+    },
+    {
+      "id": "exp-cc-weapon",
+      "name": "EXP CC Weapon",
+      "en": "Exp CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "Exp",
+      "saves": "ARM",
+      "traits": [
+        "CC",
+        "Anti-materiel"
+      ]
+    },
+    {
+      "id": "e/m-cc-weapon",
+      "name": "E/M CC Weapon",
+      "en": "E/M CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "N+E/M",
+      "saves": "BTS/2",
+      "traits": [
+        "CC"
+      ],
+      "nonlethal": true
+    },
+    {
+      "id": "t2-cc-weapon",
+      "name": "T2 CC Weapon",
+      "en": "T2 CC Weapon",
+      "kind": "cc",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "T2",
+      "saves": "ARM",
+      "traits": [
+        "CC",
+        "Anti-materiel"
+      ]
+    },
+    {
+      "id": "viral-tactical-bow",
+      "name": "Viral Tactical Bow",
+      "en": "Viral Tactical Bow",
+      "kind": "bs",
+      "ps": 8,
+      "burst": 1,
+      "ammo": "N",
+      "saves": "BTS",
+      "bands": [
+        [
+          8,
+          3
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          24,
+          -3
+        ]
+      ],
+      "traits": [
+        "Bioweapon (DA+SHOCK)",
+        "Silent (-6)"
+      ]
+    },
+    {
+      "id": "heavy-riotstopper",
+      "name": "Heavy Riotstopper",
+      "en": "Heavy Riotstopper",
+      "kind": "direct",
+      "ps": 0,
+      "burst": 1,
+      "ammo": "PARA",
+      "saves": "PH-6",
+      "traits": [
+        "State: IMM-A",
+        "Non-lethal",
+        "Direct Template (Large Teardrop)",
+        "Intuitive Attack"
+      ],
+      "template": "large-teardrop",
+      "intuitive": true,
+      "nonlethal": true
+    },
+    {
+      "id": "light-riotstopper",
+      "name": "Light Riotstopper",
+      "en": "Light Riotstopper",
+      "kind": "direct",
+      "ps": 0,
+      "burst": 1,
+      "ammo": "PARA",
+      "saves": "PH-6",
+      "traits": [
+        "State: IMM-A",
+        "Non-lethal",
+        "Direct Template (Small Teardrop)",
+        "Intuitive Attack"
+      ],
+      "template": "small-teardrop",
+      "intuitive": true,
+      "nonlethal": true
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "ironfield-infinity-n5",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ironfield extension controller for Infinity N5 (fan project). Controller layer only in this repo so far: src/rules/ and data/ from the previous session were not merged (see docs/prompt-audit.md).",
+  "scripts": {
+    "test": "node --test"
+  }
+}

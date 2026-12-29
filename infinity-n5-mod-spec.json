@@ -1,0 +1,566 @@
+{
+  "reference": "Infinity N5 mod for Ironfield — agent reference and build specification",
+  "generated": {
+    "date": "2026-12-28",
+    "method": "Synthesized from the supplied Tabletop Simulator save (TS_Save_12524.json, analyzed directly), the official Infinity wiki Introduction page, and the Ironfield platform reference (module system, widgets, extension format) plus the Table40 precedent",
+    "note": "Facts about the TTS mod and the rules structure are taken from the supplied sources. The Ironfield mapping and data model are proposals derived from those sources and the platform's documented mechanics; items needing confirmation from the user's official rules are flagged."
+  },
+  "sources": {
+    "tts_save": "/tmp/arena-coding-uploads/TS_Save_12524.json (6,331,354 bytes)",
+    "tts_mod_workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=2986970635 (Infinity the Game, WorkshopID 2986970635)",
+    "tts_models_workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=2987737442 (models are supplied in a separate workshop)",
+    "rules_wiki": "https://infinitythewiki.com/Introduction",
+    "ironfield_platform": "https://playironfield.com (see ironfield-agent-reference.json)",
+    "precedent": "https://github.com/RedDevilCommander/Table40 (see table40-agent-reference.json)"
+  },
+  "project": {
+    "goal": "Build an unofficial Infinity N5 mod for the Ironfield 3D tabletop platform, modelled on the Tabletop Simulator mod and the official Corvus Belli rules.",
+    "game": "Infinity N5 — a sci-fi miniatures skirmish game of Direct Action operations by Corvus Belli.",
+    "current_rules_edition": "N5.3 (wiki updated with N5.3 changes and a v0.1 FAQ; October 2025 minor text changes in N5.2)",
+    "user_supplied_materials": {
+      "official_rules": "Full official rules are available to the user.",
+      "tokens": "Physical/token markers are available to the user.",
+      "tts_mod_information": "The user can share any available information from the Tabletop Simulator mod (the supplied TS_Save_12524.json is one such artifact)."
+    }
+  },
+  "official_rules_structure": {
+    "source": "https://infinitythewiki.com/Introduction (Main Sections)",
+    "game_summary": "Infinity is a competitive miniatures game pitting two rival armies against each other in a struggle to complete tactical objectives. The game lasts three rounds, or until all of a player's units are eliminated. Mission details and End-Game modes determine the winner.",
+    "turn_structure": "The game is organized through Game Rounds. In each Round each player has an Active Turn, assigning Orders to Troopers to activate: moving, attacking enemy Troopers and accomplishing scenario objectives. The opponent reacts to Active Turn actions via Automatic Reaction Orders (ARO).",
+    "scoring": "Once the game ends, players check Objective Points and Victory Points to determine the winner.",
+    "main_sections": [
+      "Introduction",
+      "Basic Rules",
+      "Movement Module",
+      "Combat Module",
+      "Ammunition and Weaponry",
+      "Skills and Equipment Module",
+      "Command Module",
+      "Fireteams Module",
+      "Terrain and Scenery Structures",
+      "Triumph and Defeat Module",
+      "Setting up the Gaming Table",
+      "Scenarios",
+      "Game States and Glossary",
+      "Quick Reference Charts",
+      "Infinity Reinforcements",
+      "ITS FAQ"
+    ],
+    "recommended_start": "The wiki recommends beginning with the Quick Start Rules at infinityuniverse.com, then the full rules book."
+  },
+  "tts_mod_analysis": {
+    "metadata": {
+      "save_name": "Infinity the Game",
+      "game_author": "Iskandar",
+      "workshop_id": "2986970635",
+      "version_number": "v20.0.8",
+      "workshop_updated_at": 1777206763,
+      "save_epoch_time": 1798511851,
+      "save_date": "12/28/2026 9:37:31 PM",
+      "game_mode": "Infinity the Game",
+      "game_type": "Game",
+      "game_complexity": "Low Complexity",
+      "player_counts": [
+        2,
+        2
+      ],
+      "tags": [
+        "Miniature Games",
+        "Dice",
+        "Figurines",
+        "English"
+      ],
+      "gravity": 0.5,
+      "play_area": 0.499998957,
+      "table": "Table_Custom",
+      "sky": "Sky_Forest",
+      "description_summary": "Continuation of the original mod by Azrael, TheWarof1812 and Whyrocknodie. Models are supplied in a separate workshop (id 2987737442); the base mod can additive-load the models workshop for the old experience.",
+      "discord": "TTS Infinity/Areisteia! Discord (link in GameDescription); Infinity Global League runs TTS tournaments."
+    },
+    "table_state": {
+      "turns": {
+        "enable": false,
+        "type": 0,
+        "turn_order": [],
+        "reverse": false,
+        "skip_empty": false,
+        "disable_interactions": false,
+        "pass_turns": true,
+        "turn_color": ""
+      },
+      "hands": {
+        "enable": true,
+        "disable_unused": false,
+        "hiding": 0
+      },
+      "snap_points": "9 snap points (positions and rotations around the table, at y≈0.96) used for deployment/table setup.",
+      "grid": {
+        "type": 0,
+        "lines": true,
+        "color": "green (0,1,0)",
+        "opacity": 0.5258621,
+        "thick_lines": false,
+        "snapping": false,
+        "offset": false,
+        "both_snapping": false,
+        "x_size": 4.0,
+        "y_size": 4.0
+      },
+      "component_tags": {
+        "labels": [
+          {
+            "displayed": "AutoReturn",
+            "normalized": "autoreturn"
+          },
+          {
+            "displayed": "NoSave",
+            "normalized": "nosave"
+          },
+          {
+            "displayed": "064b2c",
+            "normalized": "064b2c"
+          },
+          {
+            "displayed": "17d980",
+            "normalized": "17d980"
+          },
+          {
+            "displayed": "MovementTray",
+            "normalized": "movementtray"
+          }
+        ],
+        "note": "Tags drive the mod's behaviour: AutoReturn bags auto-return their contents, NoSave objects are excluded from map saves, colour codes tag faction/player colours, MovementTray tags movement trays."
+      },
+      "decal_pallet": [
+        {
+          "name": "PanO",
+          "size": 3.0
+        },
+        {
+          "name": "Yu Jing",
+          "size": 3.0
+        },
+        {
+          "name": "Ariadna",
+          "size": 3.0
+        },
+        {
+          "name": "Nomads",
+          "size": 3.0
+        },
+        {
+          "name": "Combined Army",
+          "size": 3.0
+        },
+        {
+          "name": "Tohaa",
+          "size": 3.0
+        },
+        {
+          "name": "NA2",
+          "size": 3.0
+        },
+        {
+          "name": "Haqqislam",
+          "size": 1.0
+        },
+        {
+          "name": "Aleph",
+          "size": 3.0
+        },
+        {
+          "name": "O-12",
+          "size": 3.0
+        }
+      ],
+      "factions_observed": [
+        "PanO",
+        "Yu Jing",
+        "Ariadna",
+        "Nomads",
+        "Combined Army",
+        "Tohaa",
+        "NA2",
+        "Haqqislam",
+        "Aleph",
+        "O-12"
+      ],
+      "tab_states": {
+        "13": "Color Copier — hot keys: Key 1 copies the tint of an object under the mouse, Key 2 pastes it, Key 3 pastes to all selected objects.",
+        "10": "Discord — link to the TTS Infinity Official Discord.",
+        "14": "Checking Line of Fire — press 'P' to cycle the camera between 3rd person, 1st person and Top Down for LoF checking; Space returns the camera to the base position.",
+        "12": "Die Rollers — place a die on the gray die icon, use +/- to set the number of dice, click the bottom number to roll; results print in chat while Print On is set.",
+        "11": "Tips — enable physics 'Semi-Lock'; hold TAB to measure distances in inches (rangeband); hold N and slowly push a model for b2b movement.",
+        "16": "Script-o-Tron — blue template + blue pad, empty red bag + red pad, models into the red bag, click Copy Script, scripted models appear in a green bag on the green pad; clear pads before scripting more.",
+        "15": "Stage & Premade Maps — CLEAR TABLE button, drop a SET bag onto DROP BAGS HERE to generate a premade map, SAVE TABLE button saves the current map and a new SET bag appears above Stage."
+      }
+    },
+    "component_model": {
+      "object_states_count": 134,
+      "object_types": {
+        "Custom_Tile": {
+          "count": 31,
+          "role": "Map tiles / premade map terrain pieces"
+        },
+        "Custom_Model_Infinite_Bag": {
+          "count": 28,
+          "role": "Bag holding Infinity models (storage/spawn container)"
+        },
+        "Custom_Model_Bag": {
+          "count": 27,
+          "role": "Generic model bag (faction-tinted)"
+        },
+        "Custom_Token": {
+          "count": 13,
+          "role": "Markers and tools (dice pads, rangebands, triggers)"
+        },
+        "Custom_Model": {
+          "count": 7,
+          "role": "Trooper miniatures and custom models (timers, holds)"
+        },
+        "FogOfWarTrigger": {
+          "count": 6,
+          "role": "Fog of war area triggers"
+        },
+        "DeckCustom": {
+          "count": 6,
+          "role": "Custom card decks"
+        },
+        "HandTrigger": {
+          "count": 5,
+          "role": "Hand/deck triggers"
+        },
+        "ScriptingTrigger": {
+          "count": 3,
+          "role": "Scripting workflow triggers"
+        },
+        "Die_20": {
+          "count": 2,
+          "role": "D20 dice"
+        },
+        "Notecard": {
+          "count": 2,
+          "role": "Information notecards"
+        },
+        "Custom_Assetbundle": {
+          "count": 2,
+          "role": "Asset bundles"
+        },
+        "BlockSquare": {
+          "count": 1,
+          "role": "Auto player promoter (host powers for all players)"
+        },
+        "Infinite_Bag": {
+          "count": 1,
+          "role": "Infinity bag container"
+        }
+      },
+      "object_fields_observed": [
+        "GUID",
+        "Name",
+        "Transform (posX/posY/posZ, rotX/rotY/rotZ, scaleX/scaleY/scaleZ)",
+        "Nickname",
+        "Description",
+        "GMNotes",
+        "AltLookAngle",
+        "ColorDiffuse",
+        "LayoutGroupSortIndex",
+        "Value",
+        "Locked",
+        "Grid",
+        "Snap",
+        "IgnoreFoW",
+        "MeasureMovement",
+        "DragSelectable",
+        "Autoraise",
+        "Sticky",
+        "Tooltip",
+        "GridProjection",
+        "HideWhenFaceDown",
+        "HiddenSilhouette",
+        "Hands",
+        "FogColor",
+        "LuaScript",
+        "LuaScriptState",
+        "XmlUI"
+      ],
+      "dice_pad": {
+        "description": "Place any die into the center of the pad. Press + or - to set how many dice to roll. Press the Print button to turn on/off printing. Click the number to roll the dice. On each roll, any previously rolled dice will be deleted.",
+        "lua_state": {
+          "hmd": 1,
+          "pr": true
+        },
+        "script_features": [
+          "distanceFromTool = 3 (die spawn distance, scales with tool scale)",
+          "organizeDice = false",
+          "autoCleanDelay = 5 (auto-cleanup delay in seconds; -1 off, 0 no delay)",
+          "reset to number of dice option",
+          "light effect transition timing",
+          "double-click delete delay"
+        ]
+      },
+      "scripts_observed": {
+        "global_bag_autoreturn": "onLoad tracks bags tagged AutoReturn; onObjectSearchStart sets searching; onObjectLeaveContainer clones objects (locked while searching, placed back on search end) or returns them into the bag; onObjectSearchEnd returns queued clones to the bag.",
+        "custom_model_timer": "Hold timers (holding/holdTime, holdColor, holdPlayer) with start/seconds/bonus/delay data — used for turn/order timing.",
+        "custom_tile_save_map": "createButton 'Save Map' (invisible button) plus NoSave tag handling for map saving.",
+        "custom_token_table_tracker": "onCollisionEnter captures the table entity (tag 'Surface') and disables grid projection.",
+        "custom_token_list_adder": "onPickedUp sets a flag; onCollisionEnter adds the collided object to a list (ADDED message).",
+        "custom_token_bag_button": "Buttons created via createButton with click_function 'btnBag' and color tinting."
+      },
+      "tools_and_helpers": {
+        "color_copier": "Copy/paste object tints via hot keys (1 copy, 2 paste, 3 paste to selection).",
+        "die_roller": "Adjustable-count dice roller that prints results to chat.",
+        "line_of_fire_camera": "Camera cycling (P) for LoF checking, including top-down view.",
+        "rangeband": "Hold TAB to measure distances in inches.",
+        "b2b_movement": "Hold N and push a model for base-to-base movement.",
+        "semi_lock_physics": "Recommended physics setting (Semi-Lock).",
+        "script_o_tron": "Pad-based workflow to script models (blue/red/green pads and bags).",
+        "stage_premade_maps": "CLEAR TABLE, SET bags for premade maps, SAVE TABLE."
+      }
+    },
+    "limitations_of_this_save": "The save is a table state, not the full mod. The mod's full Lua logic, datasheet data and model stat blocks live in the mod's script files and the separate Models workshop, which are not included in this save. Additional TTS mod information from the user would refine the data model."
+  },
+  "ironfield_mapping": {
+    "delivery_format": {
+      "recommendation": "ironfield.extension/1 approved extension bundle, following the Table40 precedent — Infinity N5 needs a custom rules controller (ARO resolution, combat, skills) that exceeds plain module configuration.",
+      "requires_observed_in_precedent": {
+        "isolated-view": 1,
+        "local-collections": 1,
+        "scoped-storage": 1,
+        "room-network": 1
+      },
+      "note": "If the rules can be reduced to Ironfield's 28 modules + widgets, a plain ironfield.community/1 game file with a package checker pass is the lighter alternative; the ARO/combat flow likely requires the extension controller."
+    },
+    "mechanics_mapping": [
+      {
+        "infinity_mechanic": "Three-round game, Active Turn per player",
+        "ironfield_equivalent": "turns module (phases, rounds=3, enforce) — custom extension controller manages Active Turn state",
+        "source": "official rules; platform"
+      },
+      {
+        "infinity_mechanic": "Automatic Reaction Orders (ARO)",
+        "ironfield_equivalent": "custom controller logic in the extension (state machine over legal actions); replay module required for review",
+        "source": "official rules"
+      },
+      {
+        "infinity_mechanic": "Base-to-base (b2b) movement and movement allowances",
+        "ironfield_equivalent": "measurement module (inches) + movement module (Clamp/Warn, per-piece moveIn override); TTS N-key push-b2b maps to drag-move with clamp",
+        "source": "official rules; TTS Tips"
+      },
+      {
+        "infinity_mechanic": "Rangebands / distance measurement",
+        "ironfield_equivalent": "measurement module (inches/cm) with auras or measurement markers; TTS TAB-hold rangeband maps to the measure tool",
+        "source": "TTS Tips; platform"
+      },
+      {
+        "infinity_mechanic": "Line of fire checking",
+        "ironfield_equivalent": "sight module + terrain module (centre-line vs anchored terrain footprints); TTS P-key LoF camera maps to the camera/orbit controls",
+        "source": "TTS LoF tab; platform"
+      },
+      {
+        "infinity_mechanic": "Combat rolls (D20-based rolling observed in the TTS mod)",
+        "ironfield_equivalent": "dice tray (D20 side) + widgets or flow rules for roll effects; TTS die roller/dice pads map to a dice widget",
+        "source": "TTS Die_20 + dice pad; dice details to confirm from official rules"
+      },
+      {
+        "infinity_mechanic": "Wounds, unconscious/eliminated troopers",
+        "ironfield_equivalent": "health module (per-piece max, show) + object manager copies for markers/tokens",
+        "source": "official rules; platform"
+      },
+      {
+        "infinity_mechanic": "Terrain and scenery structures",
+        "ironfield_equivalent": "terrain module (solid/blocks/tint) with anchored neutral pieces; TTS Custom_Tile maps to anchored terrain pieces; draw terrain presets for setup",
+        "source": "official rules; TTS tiles"
+      },
+      {
+        "infinity_mechanic": "Fireteams",
+        "ironfield_equivalent": "custom data (unit grouping) in the extension; ranks/formations module can arrange squads around a leader",
+        "source": "official rules"
+      },
+      {
+        "infinity_mechanic": "Scenarios, objectives, Triumph and Defeat",
+        "ironfield_equivalent": "objectives module (beacons, radius, points) + score module; scenario deployment via extension scene tools",
+        "source": "official rules"
+      },
+      {
+        "infinity_mechanic": "Reinforcements (spawning units)",
+        "ironfield_equivalent": "object manager (copies) or extension spawn tool; TTS model bags map to spawn containers",
+        "source": "official rules; TTS bags"
+      },
+      {
+        "infinity_mechanic": "Hidden information / private lists in some scenarios",
+        "ironfield_equivalent": "cards module with cover (private hands); extension-level hidden state",
+        "source": "platform"
+      },
+      {
+        "infinity_mechanic": "Card decks (TTS DeckCustom)",
+        "ironfield_equivalent": "cards module (deck, cover, recycle)",
+        "source": "TTS DeckCustom"
+      },
+      {
+        "infinity_mechanic": "Faction identification and colour coding",
+        "ironfield_equivalent": "piece teams + identity accent; TTS faction decals map to decal/marker assets and colour tints",
+        "source": "TTS decals/tags"
+      },
+      {
+        "infinity_mechanic": "Online play with a friend",
+        "ironfield_equivalent": "network module (WebRTC, invite/reply) or room-network capability in the extension; host holds full state",
+        "source": "platform; extension precedent"
+      },
+      {
+        "infinity_mechanic": "Turn/order timing (TTS hold timers)",
+        "ironfield_equivalent": "extension timer widget/controller",
+        "source": "TTS Custom_Model timer script"
+      }
+    ]
+  },
+  "data_model_proposal": {
+    "note": "Structure proposal derived from the rules sections and TTS mod component model. Field names and exact values must be filled from the official rules and the full TTS mod data.",
+    "factions": {
+      "source": "TTS decal pallet",
+      "observed": [
+        "PanO",
+        "Yu Jing",
+        "Ariadna",
+        "Nomads",
+        "Combined Army",
+        "Tohaa",
+        "NA2",
+        "Haqqislam",
+        "Aleph",
+        "O-12"
+      ]
+    },
+    "datasheets": {
+      "description": "Per unit-type statistics, from the official rules (Movement Module, Combat Module, Ammunition and Weaponry, Skills and Equipment Module).",
+      "fields_to_confirm_from_rules": [
+        "movement value / movement allowances",
+        "BS (Ballistic Skill)",
+        "PH (Physical Attribute)",
+        "AR (Armour)",
+        "WD (Wounds)",
+        "MI (Movement Interval)",
+        "CC (Close Combat)",
+        "WC (Weapon Characteristic)",
+        "traits and special rules",
+        "equipment/weapons list"
+      ]
+    },
+    "weapons": {
+      "description": "From Ammunition and Weaponry.",
+      "fields_to_confirm_from_rules": [
+        "range / rangebands",
+        "BS value",
+        "damage",
+        "ammunition types",
+        "special rules"
+      ]
+    },
+    "fireteams": {
+      "description": "From the Fireteams Module.",
+      "fields_to_confirm_from_rules": [
+        "fireteam composition and size",
+        "command/leader requirements",
+        "bonuses"
+      ]
+    },
+    "orders_and_aro": {
+      "description": "From the Command Module and Combat Module.",
+      "fields_to_confirm_from_rules": [
+        "order types (Active Turn orders)",
+        "ARO list and conditions",
+        "reaction resolution order"
+      ]
+    },
+    "scenarios": {
+      "description": "From the Scenarios section and Triumph and Defeat Module.",
+      "fields_to_confirm_from_rules": [
+        "objective types",
+        "deployment rules",
+        "End-Game conditions",
+        "scoring (Objective Points / Victory Points)"
+      ]
+    },
+    "terrain": {
+      "description": "From Terrain and Scenery Structures.",
+      "fields_to_confirm_from_rules": [
+        "terrain types and heights",
+        "cover/obstacle behaviour",
+        "sight blocking"
+      ]
+    }
+  },
+  "rules_flow_proposal": {
+    "setup": "Generate mission and layout; deploy armies (guided by snap points, like TTS snap points); confirm both sides ready.",
+    "round_loop": "Start round → Active Turn player assigns Orders to Troopers (move, attack, special) → opponent resolves Automatic Reaction Orders → resolve combat → check unit status (wounds/elimination) → next trooper → end Active Turn → next player's Active Turn.",
+    "end_game": "Three rounds complete or all of a player's units eliminated → check End-Game mode → score Objective Points and Victory Points → determine winner.",
+    "turn_timing": "Optional order/hold timers (TTS hold timers precedent) in the extension controller.",
+    "replay": "Every action recorded for the replay module (undo/branch) and for post-game review."
+  },
+  "build_plan": {
+    "status": "UPGRADED — see UPGRADED-PLAN.md (v2, 2026-12-29)",
+    "superseded_by": "UPGRADED-PLAN.md",
+    "completed": [
+      "Platform / Table40 / Infinity N5 research (4 agent-reference JSON files)",
+      "Parity target (37 rows, P0:13 / P1:20 / P2:4)",
+      "Real engine schema extracted from Ironfield client binary (29 modules)",
+      "Authoritative validator (community JSON Schema + Vw() extension logic)",
+      "Build/pack pipeline (archive-pack, 2-8 part engine constraint, validates PASS)",
+      "Extension manifest (ironfield.extension/1, validates PASS)",
+      "Authoritative data layer: 13 structured JSON files from N5.3 rulebook + ITS Season 18"
+    ],
+    "remaining_phases": [
+      "Phase A — 3D assets and table layout",
+      "Phase B — Rules controller core (turns, ARO, combat, scoring) (rules engine ported from infi-sim — see docs/infi-sim-reference.md)",
+      "Phase C — Table tools and widgets",
+      "Phase D — Scenario and deployment tools",
+      "Phase E — Army and model management",
+      "Phase F — Online play",
+      "Phase G — Tutorials, updates, and release"
+    ],
+    "note": "The original 7-phase plan assumed schema-page-only knowledge. The upgraded plan incorporates the real engine schema (29 modules incl. combat), the Vw() 2-8 part cap, the authoritative N5.3 + ITS data files, and a working build pipeline. The data layer (the hardest part) is complete; remaining work is engineering.",
+    "rules_engine_reference": {
+      "name": "infi-sim",
+      "source": "https://github.com/sz8265493-cecil/infi-sim",
+      "license": "MIT (code)",
+      "validation": "591/591 automated tests pass (npm test)",
+      "role": "rules-engine reference implementation for Phase B",
+      "documentation": "docs/infi-sim-reference.md",
+      "adoption": "Port pure-logic functions into the Ironfield extension controller; adapt 2D geometry to Ironfield's 3D engine; wire authoritative data files; port test suite as validation harness.",
+      "avoids": "Reconstructing N5 rules from rulebook text — porting validated code instead."
+    }
+  },
+  "tokens_and_markers": {
+    "source": "User-supplied tokens plus the TTS mod's marker system.",
+    "tts_observed": {
+      "marker_system": "Custom_Token objects carry descriptions, tooltips, Lua scripts and colour tints; faction colour codes are tagged (e.g. 064b2c, 17d980) and a movement-tray tag exists.",
+      "marker_roles": [
+        "dice pads",
+        "rangeband/measurement aids",
+        "triggers (HandTrigger, FogOfWarTrigger, ScriptingTrigger)",
+        "markers and counters"
+      ]
+    },
+    "ironfield_approach": "Tokens become Ironfield pieces (counters/markers) using object manager copies, health/stat tracking per piece, and faction colour tints via team/identity accent. Physical tokens can be represented as 2D/3D markers in the model library."
+  },
+  "licensing_considerations": {
+    "status": "Unofficial mod — Corvus Belli owns Infinity and its IP.",
+    "precedent": "Table40 sets the pattern: repository code MIT-licensed; the game manifest carries an unofficial community playtest licence statement that external rules, models and material remain with their respective owners.",
+    "recommendation": "Use the same unofficial-playtest licence statement in the extension manifest; do not redistribute official rules text, official artwork or trademarked material in the bundle; supply rules data and model assets separately or as user-supplied collections."
+  },
+  "open_items_for_user": [
+    "Full TTS mod Lua scripts and datasheet data (the save file contains only table state and selected per-object scripts) to refine the data model and controller logic.",
+    "Official rules details to confirm: datasheet stat fields, weapon ranges/damage, fireteam compositions, order/ARO lists, scenario objectives and End-Game modes.",
+    "Token inventory: which markers/tokens are needed and their sizes/artwork.",
+    "Faction and model list to scope the initial release.",
+    "Confirmation of the target Ironfield client version (precedent: Table40 1.3.10 targets alpha.42)."
+  ],
+  "notes_for_agents": [
+    "Infinity N5 is a three-round skirmish game with Active Turns and Automatic Reaction Orders; the ARO layer is the main driver for the extension controller rather than plain modules.",
+    "The TTS mod is a mature reference (v20.0.8, 134 objects in this save) with a clear component model: tiles, model bags, models, tokens, decks, triggers and dice.",
+    "Ten factions are observable from the TTS decal pallet: PanO, Yu Jing, Ariadna, Nomads, Combined Army, Tohaa, NA2, Haqqislam, Aleph, O-12.",
+    "TTS tooling to port: dice roller/pads, rangeband (TAB), b2b push (N), LoF camera (P), colour copier, Script-o-Tron, Stage/premade maps, AutoReturn bags, NoSave tags, MovementTray tags.",
+    "Follow the Table40 delivery pattern: ironfield.extension/1 manifest with capability requires, hashed assets/<sha256>.bin parts, approval signature, byte-exact verification, GitHub release install/update flow.",
+    "Current rules edition is N5.3 — align the mod data with the latest data revision."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "_note": "Authoritative N5.3 combat mechanics. Source: Infinity N5 rulebook v5.3, Combat Module (pp.36-62).",
+  "source": "eng-n5-update-5-3_compressed.pdf, pp.36-62",
+  "attack_types": [
+    { "id": "bs", "name": "Ballistic Skills (BS) Attack", "attribute": "BS", "note": "Ranged combat. Weapons have Ranges and Range MODs or use Templates." },
+    { "id": "cc", "name": "Close Combat (CC) Attack", "attribute": "CC", "note": "Melee combat. Weapons possess the CC Trait." },
+    { "id": "hacking", "name": "Quantronic Combat (Hacking)", "attribute": "WIP", "note": "Hacker attacks via Hacking Programs." }
+  ],
+  "weapon_types": [
+    { "id": "bs", "name": "BS Weapon", "note": "Has Ranges and Range MODs or uses a Template." },
+    { "id": "melee", "name": "Melee Weapon", "note": "Close-quarters only; possesses CC Trait." },
+    { "id": "mixed", "name": "Mixed Weapon", "note": "Has Ranges AND CC Trait; two Use Modes (BS and CC)." },
+    { "id": "deployable", "name": "Deployable Weapon", "note": "Placed on table as independent element; Deployable Weapon Trait." },
+    { "id": "bs-ph", "name": "BS Weapon (PH)", "note": "Uses PH Attribute instead of BS. BS Weapons (PH) Trait." },
+    { "id": "bs-wip", "name": "BS Weapon (WIP)", "note": "Uses WIP Attribute instead of BS. BS Weapons (WIP) Trait. Cannot combine with BS Attack (Shock)." }
+  ],
+  "burst": {
+    "active_turn": "Roll as many dice as the Weapon/Skill/Equipment's Burst (B) value, including all MODs. Optional-label MODs (e.g. Fireteam Burst Bonus) need not be applied.",
+    "declaration": "Player specifies: the Weapon/Skill/Equipment; how to divide Burst between targets (all from same point); which ammunition/option to use.",
+    "reactive_turn": "In ARO, B is always reduced to 1 (unless modified).",
+    "lost_dice": "Dice assigned to a target that don't meet Requirements are lost; the rest resolve normally."
+  },
+  "rolls": {
+    "normal_roll": "If the target's declared Skill does not affect the Attack outcome, attacker makes a Normal Roll. One roll per Burst point assigned.",
+    "face_to_face_roll": "If the target's Skill DOES affect the outcome (e.g. declares BS Attack), both players roll — one per Burst point. Criticals always win; if both roll Criticals, it's a tie and both fail.",
+    "critical": "A Critical is an automatic success. Unless specified, each Critical causes the target to make an additional Saving Roll. The additional roll retains the Attribute and Traits of the weapon."
+  },
+  "saving_roll": {
+    "ps": "Possibility of Survival (PS) — the weapon's lethality value on its profile.",
+    "mechanic": "Each uncancelled success in an Attack Roll forces the target to perform one Saving Roll. The attack's description specifies whether to use ARM, BTS, or another Attribute.",
+    "combined_saving_roll": "Some weapons require Saving Rolls against different Attributes (ARM+BTS). A Critical adds one extra Saving Roll against ARM."
+  },
+  "wounds": {
+    "normal": "Each failed Saving Roll inflicts 1 Wound (unless ammunition specifies otherwise).",
+    "unconsciousness": "When wounds exceed VITA (biological) or STR (mechanical), the Trooper enters Unconscious State.",
+    "death": "Dead State = removed from table. Troopers in Null State at end of game are Killed by the adversary."
+  },
+  "close_combat": {
+    "cc_attack": "Uses CC Attribute. Fireteam Leader performs CC Roll in Active Turn; in Reactive Turn, choose an engaged Fireteam member.",
+    "fireteam_multiple": "Close Combat with Multiple Troopers rule applies."
+  },
+  "hacking": {
+    "hacker": "Troopers with Hacker Special Skill. Uses WIP Attribute and Hacking Programs.",
+    "comms_attack": "In Reactive Turn, if a Fireteam has multiple Hackers, each reactive Hacker may use a different Hacking Program."
+  }
+}

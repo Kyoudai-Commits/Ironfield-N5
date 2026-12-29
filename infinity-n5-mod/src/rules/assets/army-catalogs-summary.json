@@ -1,0 +1,452 @@
+[
+  {
+    "id": 101,
+    "name": "PanOceania",
+    "role": "main",
+    "entries": 368,
+    "units": 104,
+    "file": "army-101.json"
+  },
+  {
+    "id": 102,
+    "name": "Shock Army of Acontecimento",
+    "role": "sectorial",
+    "entries": 247,
+    "units": 79,
+    "file": "army-102.json"
+  },
+  {
+    "id": 103,
+    "name": "Military Orders",
+    "role": "sectorial",
+    "entries": 260,
+    "units": 86,
+    "file": "army-103.json",
+    "source": "api"
+  },
+  {
+    "id": 104,
+    "name": "Neoterran Capitaline Army",
+    "role": "sectorial",
+    "entries": 280,
+    "units": 85,
+    "file": "army-104.json"
+  },
+  {
+    "id": 105,
+    "name": "Varuna Immediate Reaction Division",
+    "role": "sectorial",
+    "entries": 241,
+    "units": 78,
+    "file": "army-105.json"
+  },
+  {
+    "id": 106,
+    "name": "Svalarheima's Winter Force",
+    "role": "sectorial",
+    "entries": 260,
+    "units": 84,
+    "file": "army-106.json"
+  },
+  {
+    "id": 107,
+    "name": "Kestrel Colonial Force",
+    "role": "sectorial",
+    "entries": 284,
+    "units": 88,
+    "file": "army-107.json"
+  },
+  {
+    "id": 199,
+    "name": "Code: Capital",
+    "role": "reinforcement",
+    "entries": 39,
+    "units": 13,
+    "file": "army-199.json"
+  },
+  {
+    "id": 201,
+    "name": "Yu Jing",
+    "role": "main",
+    "entries": 324,
+    "units": 104,
+    "file": "army-yujing.json",
+    "source": "api"
+  },
+  {
+    "id": 202,
+    "name": "Imperial Service",
+    "role": "sectorial",
+    "entries": 295,
+    "units": 91,
+    "file": "army-202.json"
+  },
+  {
+    "id": 204,
+    "name": "Invincible Army",
+    "role": "sectorial",
+    "entries": 255,
+    "units": 85,
+    "file": "army-204.json"
+  },
+  {
+    "id": 205,
+    "name": "White Banner",
+    "role": "sectorial",
+    "entries": 291,
+    "units": 95,
+    "file": "army-205.json"
+  },
+  {
+    "id": 299,
+    "name": "Daebak Force",
+    "role": "reinforcement",
+    "entries": 37,
+    "units": 13,
+    "file": "army-299.json"
+  },
+  {
+    "id": 301,
+    "name": "Ariadna",
+    "role": "main",
+    "entries": 318,
+    "units": 102,
+    "file": "army-301.json"
+  },
+  {
+    "id": 302,
+    "name": "Caledonian Highlander Army",
+    "role": "sectorial",
+    "entries": 212,
+    "units": 72,
+    "file": "army-302.json"
+  },
+  {
+    "id": 303,
+    "name": "Force de R\u00e9ponse Rapide Merovingienne",
+    "role": "sectorial",
+    "entries": 218,
+    "units": 70,
+    "file": "army-303.json"
+  },
+  {
+    "id": 304,
+    "name": "USAriadna Ranger Force",
+    "role": "sectorial",
+    "entries": 219,
+    "units": 72,
+    "file": "army-304.json"
+  },
+  {
+    "id": 305,
+    "name": "Tartary Army Corps",
+    "role": "sectorial",
+    "entries": 242,
+    "units": 80,
+    "file": "army-305.json"
+  },
+  {
+    "id": 306,
+    "name": "Kosmoflot",
+    "role": "sectorial",
+    "entries": 248,
+    "units": 86,
+    "file": "army-306.json"
+  },
+  {
+    "id": 399,
+    "name": "L' \u00c9quipe Argent",
+    "role": "reinforcement",
+    "entries": 30,
+    "units": 12,
+    "file": "army-399.json"
+  },
+  {
+    "id": 401,
+    "name": "Haqqislam",
+    "role": "main",
+    "entries": 360,
+    "units": 105,
+    "file": "army-401.json"
+  },
+  {
+    "id": 402,
+    "name": "Hassassin Bahram",
+    "role": "sectorial",
+    "entries": 265,
+    "units": 82,
+    "file": "army-402.json"
+  },
+  {
+    "id": 403,
+    "name": "Qapu Khalqi",
+    "role": "sectorial",
+    "entries": 287,
+    "units": 84,
+    "file": "army-403.json"
+  },
+  {
+    "id": 404,
+    "name": "Ramah Taskforce",
+    "role": "sectorial",
+    "entries": 264,
+    "units": 84,
+    "file": "army-404.json"
+  },
+  {
+    "id": 499,
+    "name": "Melek Reaction Group",
+    "role": "reinforcement",
+    "entries": 41,
+    "units": 13,
+    "file": "army-499.json"
+  },
+  {
+    "id": 501,
+    "name": "Nomads",
+    "role": "main",
+    "entries": 364,
+    "units": 104,
+    "file": "army-501.json"
+  },
+  {
+    "id": 502,
+    "name": "Jurisdictional Command of Corregidor",
+    "role": "sectorial",
+    "entries": 298,
+    "units": 88,
+    "file": "army-502.json"
+  },
+  {
+    "id": 503,
+    "name": "Jurisdictional Command of Bakunin",
+    "role": "sectorial",
+    "entries": 291,
+    "units": 95,
+    "file": "army-503.json"
+  },
+  {
+    "id": 504,
+    "name": "Jurisdictional Command of Tunguska",
+    "role": "sectorial",
+    "entries": 288,
+    "units": 90,
+    "file": "army-504.json"
+  },
+  {
+    "id": 599,
+    "name": "Vipera Pursuit Force",
+    "role": "reinforcement",
+    "entries": 37,
+    "units": 12,
+    "file": "army-599.json"
+  },
+  {
+    "id": 601,
+    "name": "Combined Army",
+    "role": "main",
+    "entries": 322,
+    "units": 102,
+    "file": "army-601.json"
+  },
+  {
+    "id": 602,
+    "name": "Morat Aggression Forces",
+    "role": "sectorial",
+    "entries": 258,
+    "units": 86,
+    "file": "army-602.json"
+  },
+  {
+    "id": 603,
+    "name": "Shasvastii Expeditionary Force",
+    "role": "sectorial",
+    "entries": 241,
+    "units": 79,
+    "file": "army-603.json"
+  },
+  {
+    "id": 604,
+    "name": "Onyx Contact Force",
+    "role": "sectorial",
+    "entries": 267,
+    "units": 86,
+    "file": "army-604.json"
+  },
+  {
+    "id": 605,
+    "name": "Next Wave",
+    "role": "sectorial",
+    "entries": 280,
+    "units": 88,
+    "file": "army-605.json"
+  },
+  {
+    "id": 699,
+    "name": "The Exrah\u00a0Comissariat",
+    "role": "reinforcement",
+    "entries": 36,
+    "units": 12,
+    "file": "army-699.json"
+  },
+  {
+    "id": 701,
+    "name": "Aleph",
+    "role": "main",
+    "entries": 333,
+    "units": 101,
+    "file": "army-701.json"
+  },
+  {
+    "id": 702,
+    "name": "Steel Phalanx",
+    "role": "sectorial",
+    "entries": 257,
+    "units": 85,
+    "file": "army-702.json"
+  },
+  {
+    "id": 703,
+    "name": "Operations Subsection of the SSS",
+    "role": "sectorial",
+    "entries": 324,
+    "units": 96,
+    "file": "army-703.json"
+  },
+  {
+    "id": 799,
+    "name": "Ank Program",
+    "role": "reinforcement",
+    "entries": 44,
+    "units": 13,
+    "file": "army-799.json"
+  },
+  {
+    "id": 801,
+    "name": "Tohaa",
+    "role": "main",
+    "entries": 266,
+    "units": 89,
+    "file": "army-801.json"
+  },
+  {
+    "id": 899,
+    "name": "Deras kaar",
+    "role": "reinforcement",
+    "entries": 36,
+    "units": 12,
+    "file": "army-899.json"
+  },
+  {
+    "id": 902,
+    "name": "Druze Bayram Security",
+    "role": "non_aligned",
+    "entries": 236,
+    "units": 79,
+    "file": "army-902.json"
+  },
+  {
+    "id": 904,
+    "name": "Ikari Company",
+    "role": "non_aligned",
+    "entries": 258,
+    "units": 83,
+    "file": "army-904.json"
+  },
+  {
+    "id": 905,
+    "name": "Starco. Free Company of the Star",
+    "role": "non_aligned",
+    "entries": 234,
+    "units": 77,
+    "file": "army-905.json"
+  },
+  {
+    "id": 908,
+    "name": "Dahshat Company",
+    "role": "non_aligned",
+    "entries": 265,
+    "units": 84,
+    "file": "army-908.json"
+  },
+  {
+    "id": 909,
+    "name": "White Company",
+    "role": "non_aligned",
+    "entries": 275,
+    "units": 84,
+    "file": "army-909.json"
+  },
+  {
+    "id": 999,
+    "name": "Contracted Back-Up",
+    "role": "reinforcement",
+    "entries": 32,
+    "units": 10,
+    "file": "army-999.json"
+  },
+  {
+    "id": 1001,
+    "name": "O-12",
+    "role": "main",
+    "entries": 322,
+    "units": 101,
+    "file": "army-1001.json"
+  },
+  {
+    "id": 1002,
+    "name": "Starmada, Bureau Aegis Naval\nPolice Department",
+    "role": "sectorial",
+    "entries": 290,
+    "units": 92,
+    "file": "army-1002.json"
+  },
+  {
+    "id": 1003,
+    "name": "Torchlight Brigade",
+    "role": "sectorial",
+    "entries": 253,
+    "units": 87,
+    "file": "army-1003.json"
+  },
+  {
+    "id": 1099,
+    "name": "Teams Gladius",
+    "role": "reinforcement",
+    "entries": 38,
+    "units": 13,
+    "file": "army-1099.json"
+  },
+  {
+    "id": 1101,
+    "name": "JSA",
+    "role": "main",
+    "entries": 283,
+    "units": 93,
+    "file": "army-1101.json"
+  },
+  {
+    "id": 1102,
+    "name": "Shindenbutai",
+    "role": "sectorial",
+    "entries": 243,
+    "units": 83,
+    "file": "army-1102.json"
+  },
+  {
+    "id": 1103,
+    "name": "\u014cban",
+    "role": "sectorial",
+    "entries": 244,
+    "units": 81,
+    "file": "army-1103.json"
+  },
+  {
+    "id": 1199,
+    "name": "Hayabusa",
+    "role": "reinforcement",
+    "entries": 26,
+    "units": 12,
+    "file": "army-1199.json"
+  }
+]

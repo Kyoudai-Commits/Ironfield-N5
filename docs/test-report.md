@@ -108,3 +108,127 @@ Then, in the browser:
 > **Static-validated, untested in browser.** Treat this as a playtest-ready
 > reference package pending a human browser check. Not an official Corvus Belli
 > product. Not a full N5 rules engine.
+
+---
+
+## Update 2026-12-29 — merge audit + controller fix (session c0929345)
+
+Real commands/outputs from this sandbox (branch `arena/c0929345-ironfield-n5`).
+Full findings: `docs/prompt-audit.md`.
+
+- PR #3 (928a4ec) merged to `origin/main` (cf87fb0) after this branch split
+  at 4519a66; its 6 files were brought onto this branch. As merged on main,
+  `infinity-n5-mod` tests died at import:
+  `ERR_MODULE_NOT_FOUND: …/src/rules/engine.js` (rules tree in no commit).
+- PR #3 description claims (205 IGL maps, 1153/1153 tests, 7-part/142-file
+  build) do **not** match its 6-file diff. See prompt-audit.
+- After optional rules loading (`src/controller/rules-loader.js`):
+  ```
+  cd infinity-n5-mod && node --test
+  # tests 57 · pass 55 · fail 0 · skipped 2   (IGL-map tests skip: data/igl-maps.json absent)
+  ```
+  Rules-dependent actions verified to return explicit missing-module errors
+  (`moveUnit`, `loadMap`, `validate-move`, `list-maps`); no stubs fabricated.
+- Extension packaging (Table40 pattern, format only):
+  ```
+  cd infinity-n5-mod && python3 scripts/build.py
+  # payload 6 files -> 1 part assets/f010e797….bin (16422 bytes), deterministic across rebuilds
+  python3 scripts/validate.py
+  # ✅ structural PASS; WARNING approval PLACEHOLDER (not signed, not installable yet);
+  # WARNING no src/rules/**, no data/** in payload
+  ```
+- Root community package unchanged and still passes:
+  ```
+  python3 tools/build_game.py   # byte-identical regeneration
+  python3 tools/validate.py     # ✅ 43 pieces · 62 parts · 36859 bytes
+  ```
+
+NOT tested: Ironfield desktop import/install of either package; the
+controller's assumed `api.*` surface against a real client; IGL extraction;
+the claimed 68 rules modules / 1096 rules tests (not in git).
+
+---
+
+## Correction 2026-12-29 (later) — extension packaging format
+
+The packaging claims in the update above were wrong in format (checked
+against my own validator, not the client). Reading the alpha.42 client
+(`Ironfield.exe`) and Table40's guest script showed the real format:
+
+- Descriptor: parts **2..8** (mine shipped 1), approval must be 88-char
+  base64 (mine was a short placeholder string).
+- Payload: all parts except the last concatenated = UTF-8 guest script;
+  last part = data ArrayBuffer in `ironfield:init`. My zip payload would
+  never have run.
+- Runtime: sandboxed iframe + MessagePort ops (`store`, `records`, …),
+  not guessed `api.*` calls.
+
+Fixed in `scripts/build.py`/`validate.py` (mirroring client functions
+Vw/Zk/ha) + new `src/guest/entry.js`. Verified:
+`node --check` on assembled guest script OK; simulated host init renders
+menu, bridge constructs, `store` op round-trips; build deterministic;
+validator: descriptor+payload OK, approval WARNING (unsigned);
+node tests still 55 pass / 2 skip / 0 fail; root community validator PASS.
+Signature self-verification note: pure-Python Ed25519 (RFC 8032 vector
+passes) with the client's embedded public key did **not** verify
+Table40's shipped manifests under straightforward message reconstructions
+— signer canonicalisation is Ironfield's side; not claimed here.
+
+NOT tested: real desktop import/install (Windows client), signing.
+
+---
+
+## Update 2026-12-29 (later) — N5-Ironfield-Project-Agent.patch implemented
+
+`origin/main` gained `94bf415` adding `N5-Ironfield-Project-Agent.patch`
+(249 files, +371,549 lines). Per user instruction it was implemented on
+this branch with minimal testing, selectively: rules tree
+(`src/rules/`: 66 JS modules + `templates.json` + 58 asset JSONs), data
+(17 JSON files incl. 205-map `igl-maps.json`), tests (87 files; current
+branch's `controller.test.mjs` kept), `schema/community.schema.json`,
+reference/spec JSONs, `UPGRADED-PLAN.md`, two new docs, and the patch's
+extractors were copied in. Conflicting root `README.md`/`.gitignore`,
+patch `tools/validate.py`, patch extension `game.json`, and the patch's
+tar-style root build were **not** overwritten over this branch's corrected
+guest/packaging files.
+
+Minimal verification run:
+
+```text
+cd infinity-n5-mod && node --test tests/engine.test.mjs tests/igl-maps.test.mjs tests/controller.test.mjs
+# tests 97 · pass 97 · fail 0 · skipped 0
+
+python3 scripts/build.py     # 2 parts; data part gzip+base64-wrapped to fit ≤5 MiB
+python3 scripts/validate.py  # descriptor+payload PASS; WARNING approval unsigned placeholder
+```
+
+NOT tested this pass: full 1153-test suite on this branch, desktop
+import/install, signing, or provenance/rights review of patch data.
+
+---
+
+## Update 2026-12-29 (later) — playable guest surface + full suite
+
+`src/guest/entry.js` now renders a playable manual-adjudication table in
+the real extension runtime (map select from the 205 IGL maps with terrain,
+add/select/move troopers, orders/HP/state toggles, dice, round/score,
+scoped-storage persistence). Verified this pass:
+
+```text
+cd infinity-n5-mod && node --test
+# tests 1153 · pass 1153 · fail 0 · skipped 0
+
+python3 scripts/build.py && python3 scripts/validate.py
+# 2 parts (guest script 35098 B + gzip-b64 data 3333196 B);
+# descriptor+payload PASS, WARNING approval unsigned placeholder
+
+node --check <assembled guest script>        # OK
+simulated-host harness: init -> decode -> render -> dice3 -> store op  # OK
+real data-part decode: rulesStatus=present, maps=205, weapons=117     # OK
+python3 tools/validate.py game.json          # root community package PASS (43/62)
+```
+
+Still NOT tested: desktop import/install (Windows client unavailable in
+sandbox) and signing — the extension remains unsigned (`64 zero bytes`
+placeholder) until Ironfield release review. Rules adjudication from
+`src/rules/` is not yet wired into the guest UI.

@@ -1,0 +1,162 @@
+{
+  "_note": "Authoritative Infinity N5 army list building model. Rules sourced from the Infinity wiki Army List page (N5.3); the official army wire format reverse-engineered from the infi-sim army-code.js (MIT, validated); army list builder structure from infinityuniverse.com/army/infinity (Infinity Army v7.3.0). This grounds Phase E (Army and Model Management) — army list creation, validation, and the official save/share format.",
+  "sources": [
+    {
+      "id": "wiki-army-list",
+      "url": "https://infinitythewiki.com/Army_List",
+      "takeaway": "Army List rules: max 15 troopers, combat groups (max 10), AVA, SWC, Lieutenant requirement, sectorial armies."
+    },
+    {
+      "id": "army-builder",
+      "url": "https://infinityuniverse.com/army/infinity",
+      "takeaway": "Official Infinity Army v7.3.0 — the free army list builder. Faction selection, unit profiles, list building, legality checking, save/share codes."
+    },
+    {
+      "id": "infi-sim-army-code",
+      "url": "https://github.com/sz8265493-cecil/infi-sim",
+      "takeaway": "Reverse-engineered official army wire format (Base64 binary codec) — decode/encode army list codes from the official builder."
+    }
+  ],
+
+  "rules": {
+    "max_troopers": 15,
+    "standard_points": 300,
+    "standard_swc": 6,
+    "combat_group_max": 10,
+    "points_per_swc": 50,
+    "points_limit_min": 1,
+    "points_limit_max": 1000,
+    "combat_group_count_min": 1,
+    "combat_group_count_max": 2,
+    "lieutenant_required": true,
+    "lieutenant_max": 1,
+    "notes": [
+      "An Army List may include a maximum of 15 Troopers.",
+      "A standard Infinity game is organized with 300 Points and 6 SWC.",
+      "A Combat Group is a closed group of Troopers with a maximum of 10 members.",
+      "When the total number of Troopers is more than 10, the player must organize them into separate Combat Groups.",
+      "A Combat Group cannot normally be reorganized during the game. Transferring Troopers or their Orders between groups requires expending a Command Token (Executive Use).",
+      "Peripherals do not contribute or spend Orders, so they do not count towards the 10-member Combat Group limit.",
+      "All Troopers have an Availability (AVA) value. AVA determines the maximum number of Troopers from that Unit that can be included in the Army List.",
+      "An Availability of Total allows fielding as many Troopers from that Unit as desired (subject to points and trooper limits).",
+      "Each 50 Army Points provides 1 SWC point to spend on Troopers with Support Weapons.",
+      "Troopers whose SWC value has the + symbol provide that many extra SWC points to the player's total, and cost 0 SWC to field.",
+      "Army Lists must have exactly one Trooper with the Lieutenant Special Skill.",
+      "Sectorial Armies have their own distinct Army Lists with Trooper Availabilities different from the Generic Army. A Sectorial Army List player may only field Troopers listed in that Sectorial Army.",
+      "Markers (Deployable Weapons, Equipment) belong to the Combat Group of the Trooper that deployed them. The Combat Group a Marker belongs to is Open Information, even though the Marker's content is Private."
+    ]
+  },
+
+  "army_structure": {
+    "faction": {
+      "description": "The top-level faction (PanOceania, Yu Jing, Combined Army, etc.). Each faction may have one or more Sectorial Armies.",
+      "fields": ["id", "name", "colour", "sectorial_armies"]
+    },
+    "sectorial_army": {
+      "description": "A specific section of a faction (territorial army from a specific area, region, or planet). Has its own Army List with distinct Trooper Availabilities.",
+      "fields": ["id", "name", "faction_id", "units"]
+    },
+    "unit": {
+      "description": "A Trooper type with a Unit Profile. Each unit has multiple profile groups (loadouts) and options.",
+      "fields": ["unitId", "groupId", "optionId", "name", "profile"]
+    },
+    "combat_group": {
+      "description": "A closed group of Troopers, max 10 members. Assigned during army list creation; cannot normally be reorganized during the game.",
+      "fields": ["id", "members"]
+    },
+    "trooper": {
+      "description": "A single Trooper instance in a Combat Group, referencing a unit profile.",
+      "fields": ["unitId", "groupId", "optionId", "counter"]
+    }
+  },
+
+  "profile_fields": {
+    "_note": "Unit Profile attribute fields (from infi-sim profiles.js data model and the official Unit Profile structure). Each profile group (loadout) defines these.",
+    "attributes": {
+      "bs": "Ballistic Skill — used for BS attacks and rangeband mods",
+      "cc": "Close Combat — used for CC attacks",
+      "ph": "Physique — used for Dodge, Reset, and PH-based attacks",
+      "arm": "Armor — saving roll attribute for ARM-based ammunition",
+      "bts": "Brain Tank System — saving roll attribute for BTS-based ammunition",
+      "wip": "Willpower — used for hacking attacks and WIP-based skills",
+      "s": "Silhouette size index (0-7, maps to base size and height)"
+    },
+    "movement": {
+      "mov": "Movement allowance (inches) when standing",
+      "mov2": "Second movement allowance (inches, when starting with a short skill)"
+    },
+    "combat": {
+      "maxhp": "Maximum Wounds (VITA for most units, higher for STR/TAG units)",
+      "attribute": "Combat Attribute (VITA for most, STR for TAGs/REMs/Vehicles)",
+      "type": "Trooper type (LI Line Infantry, REM Remote, TAG, VH Vehicle, etc.)"
+    },
+    "cost": {
+      "points": "Army Points cost",
+      "swc": "Support Weapons Cost (may be +N for extra SWC)"
+    },
+    "availability": {
+      "ava": "Availability (number or 'Total')"
+    },
+    "official_abilities": {
+      "description": "List of official skills/abilities on the profile (e.g., 'Martial Arts L2', 'Courage', 'Dodge (PH=11)', 'Super-Jump', 'Repeater', 'Multispectral Visor L2')."
+    }
+  },
+
+  "official_army_wire_format": {
+    "_note": "The binary codec used by the official Infinity Army builder (infinityuniverse.com) to save and share army list codes. Reverse-engineered from infi-sim army-code.js. Codes are Base64-encoded. The format supports 1-2 combat groups (ordinary V0/V1 lists).",
+    "encoding": "Base64",
+    "max_code_length": 16000,
+    "codec": {
+      "header": {
+        "factionId": "varint — faction identifier",
+        "factionName": "string — length-prefixed (varint) UTF-8, max 512 chars",
+        "name": "string — army list name, length-prefixed (varint) UTF-8",
+        "pointsLimit": "varint — agreed Army Points limit (1-1000)",
+        "count": "varint — number of combat groups (1-2)"
+      },
+      "combat_group": {
+        "groupId": "varint — must equal index+1",
+        "version": "varint — 0 or 1 (if 1, a following zero byte)",
+        "size": "varint — number of members (1-10)",
+        "members": [
+          {
+            "counter": "varint — 0 or i+1 (sequential)",
+            "unitId": "varint — unit identifier (non-zero)",
+            "groupId": "varint — profile group / loadout identifier (non-zero)",
+            "optionId": "varint — option / equipment identifier (non-zero)",
+            "padding": "1-3 zero bytes (layout variant, tried in order)"
+          }
+        ]
+      },
+      "varint": "7-bit prefix: if byte < 128, value is the byte; else (byte & 127) * 256 + next byte",
+      "string": "varint length prefix + UTF-8 bytes"
+    },
+    "codec_functions": {
+      "normalizeCode": "Accepts Base64 string or official infinityuniverse.com URL; normalizes to standard Base64 with padding.",
+      "decodeArmyCode": "Decodes a Base64 army code into {factionId, factionName, name, pointsLimit, groups}. Validates group count, member count, and sequential counters. Throws on unsupported formats (Spec-Ops, reinforcement, corrupted codes).",
+      "encodeArmyCode": "Deterministically encodes an army list object back into a Base64 code. Used for fixtures and testing."
+    },
+    "limitations": [
+      "Only ordinary V0/V1 lists (1-2 combat groups, max 10 members each).",
+      "No Spec-Ops customization, no Reinforcement mode lists.",
+      "Unsupported or corrupted codes throw an error — re-export from the official Army builder."
+    ]
+  },
+
+  "army_list_builder_features": {
+    "_note": "Features of the official Infinity Army builder (infinityuniverse.com/army/infinity, v7.3.0) that the Ironfield mod should match for Phase E parity.",
+    "source": "https://infinityuniverse.com/army/infinity + Infinity Army App store listing",
+    "features": [
+      {"id": "faction-selection", "name": "Faction Selection", "description": "Browse and select from all playable factions and their sectorial armies."},
+      {"id": "unit-profiles", "name": "Unit Profiles", "description": "Full N5 unit profiles with stats, costs, equipment, and abilities."},
+      {"id": "list-building", "name": "List Building", "description": "Add troopers to combat groups, track points and SWC in real time."},
+      {"id": "legality-checking", "name": "Legality Checking", "description": "Assess the legality of each Army List for standard games and events (points, SWC, AVA, Lieutenant, fireteam rules)."},
+      {"id": "fireteam-building", "name": "Fireteam Building", "description": "Build fireteams (CORE, SPECIAL, FIRETEAM, etc.) inside lists."},
+      {"id": "save-share", "name": "Save and Share", "description": "Save lists and export/import via official army codes (Base64 wire format)."},
+      {"id": "charts", "name": "Reference Charts", "description": "Weapons Chart, Fireteams Chart, Hacking Programs, MetaChemistry, Booty, Martial Arts, NA2-Mercs — all accessible from the faction selection screen."},
+      {"id": "play-mode", "name": "Play Mode", "description": "Track order pools, wounds, and trooper states during play; supports moving units between groups and reinforcements."},
+      {"id": "unit-search", "name": "Unit Search", "description": "Search for any unit and navigate directly to it in the army."},
+      {"id": "settings", "name": "Settings", "description": "Switch languages and measurements without leaving the list building screen."}
+    ]
+  }
+}

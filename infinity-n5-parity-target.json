@@ -1,0 +1,534 @@
+{
+  "reference": "Infinity N5 Ironfield mod — automation and quality-of-life parity target",
+  "generated": {
+    "date": "2026-12-28",
+    "method": "Catalogs the automation and quality-of-life features of the two reference systems (Table40 on Ironfield, and the Infinity N5 Tabletop Simulator mod from the supplied TS_Save_12524.json), then defines the parity target for the Infinity N5 Ironfield mod with a feature-by-feature mapping to Ironfield delivery mechanisms",
+    "note": "Reference-system behaviours are taken from the analyzed sources. The Ironfield target column is the proposed implementation to reach parity; priorities are proposals for the build order."
+  },
+  "sources": {
+    "table40": "Table40 repository and README (see table40-agent-reference.json) — the Ironfield automation/QoL baseline",
+    "tts_infinity": "TS_Save_12524.json (Infinity the Game TTS mod, v20.0.8) — the rules-specific interaction baseline",
+    "ironfield_platform": "Ironfield platform mechanics (see ironfield-agent-reference.json)"
+  },
+  "target_definition": {
+    "goal": "Build the Infinity N5 Ironfield mod so its automation and quality-of-life interactions match the level of the Table40 mod (on Ironfield) and the Infinity N5 Tabletop Simulator mod.",
+    "reference_systems": [
+      {
+        "name": "Table40 (Ironfield)",
+        "role": "Proof of the platform's automation ceiling on Ironfield: full rules engine, model management, online play, tutorials, updates",
+        "scale_observed": "1,518 datasheets, 45 event layouts, 1,669 searchable entries, 20 Basic + 40 Advanced tutorial lessons, 76 MiB bundle"
+      },
+      {
+        "name": "Infinity N5 TTS mod",
+        "role": "Rules-specific QoL baseline: dice pads, rangebands, b2b movement, LoF camera, map tools, tag system, timers",
+        "scale_observed": "v20.0.8, 134 objects, 10 factions, 7 help tabs, 9 snap points"
+      }
+    ]
+  },
+  "table40_baseline": {
+    "distribution_and_updates": [
+      "Install from GitHub (Import game → From GitHub, paste repository URL, Preview game → Install game → Play)",
+      "Automatic update checks (Restart Ironfield online → Update · v1.3.10 on the game card; Check for updates in the card menu)",
+      "Offline install via Table40.ironfield (Import game → Open local file); Manage → Open updated file for existing local installs",
+      "Same-version requirement between players",
+      "Version-tagged releases (v1.3.10) with release notes"
+    ],
+    "game_engine_automation": [
+      "Mission & layout generation (host selects Generate Mission & Layout and picks a layout)",
+      "Five-round scoring with scorecard (primary mission tracking, round totals)",
+      "Dispositions, ready both sides, Load Table, Start game roll for first turn",
+      "Replays (revisit the match, step through actions)",
+      "Terrain event layouts with corrected joins/edge projections; setup preview, flat footprints and 3D terrain share the outline",
+      "Score badge opens the scorecard at low camera angles; Esc returns to play"
+    ],
+    "army_and_models": [
+      "Army builder importing TXT, ROS, ROSZ and exported Army Builder JSON",
+      "Specialist loadouts (different miniatures per unit role, e.g. vox-caster, meltagun, plasma gun)",
+      "Model matching with stand-in labels and expanded name recognition (incl. Chaos Cultists)",
+      "Review models: missing first in red, amber stand-ins, up to 100 suggestions per loadout, search by name or weapon, preview replacements, undo or keep",
+      "Local model collections (collection JSON + OBJ + textures supplied separately): link library, review linked file, choose a sculpt per loadout, open an included army as a draft, remove collections without losing files or saved armies",
+      "Model sync mid-game in private matches (both players agree before sharing new models)",
+      "Name a miniature (right-click Edit model; datasheet and stats unchanged)",
+      "Flip models (show bases only; vehicles without bases keep a selectable footprint)",
+      "Select by base (Frame models: touching any part counts)",
+      "Unit attachments (leaders with retinues/bodyguards; Attach/Detach)",
+      "Review model matches (find local miniatures, see missing files or unchecked weapons)",
+      "Model library setup: Scan for models, Choose folder, Play with counters, Remember this model library (alpha.37+), Game settings → Model library (scan/disconnect/forget/Show setup on next launch)"
+    ],
+    "table_interactions": [
+      "Terrain drops (release a lifted model over terrain to settle; broad platforms support, narrow rails tip; hold both mouse buttons to slide along the floor)",
+      "Right-click Unit options (rotate models)",
+      "Miniature dropdown to try another sculpt from the local library (applies to the piece, keeps base/weapons/stats)",
+      "Unit coherency toggle per unit and globally (hide 2-inch/9-inch warnings; restore saved choices)",
+      "Movement distance beside the picked-up model; yellow glow on excess with the largest group excess shown",
+      "Objective control: OC totals per side on the floor, sticky Blue/Red terrain markers, padlock to move/rotate scenery, Table Indicators toggle",
+      "Sidebar tools: Select, Table Indicators, Table Aids, Drawing, Advanced Aids (hover for descriptions)",
+      "Shift+Space focus the whole table; 1v1 map picker",
+      "Deep strike (J-key side cycling, exclusion zones, Clear to arrive)",
+      "Secondary scoring (Draw 2 on your side, click points on cards)",
+      "Transports (embark/unload with green outlines)",
+      "Auras (ability range rings that follow the model)",
+      "Dice tray (wound adjustment, Screen bottom or Snap to board, scrollable selection bar, results grouped by face, reroll grinder)"
+    ],
+    "tutorials_and_help": [
+      "Tutorial: 20 Basic + 40 Advanced lessons (Play → Tutorial), searchable checklist, progress saved on device, Minimal/Advanced settings",
+      "Feature checklist to practise actions with screenshots",
+      "Search rules updates on the setup screen",
+      "Update log next to Profile on the main menu (release notes for the current and previous two releases, offline)"
+    ],
+    "multiplayer": [
+      "Private rooms (host/join, share code, Join with a code)",
+      "Model sharing with Use army confirmation; stop/restart sharing in Match setup without rejoining",
+      "IP disclosure warning; relay-only play guidance",
+      "Same game version and data on both devices"
+    ]
+  },
+  "tts_infinity_baseline": {
+    "dice_automation": [
+      "Dice pads: place a die in the centre, +/- to set the dice count, Print toggle, click the number to roll, previous rolls auto-deleted",
+      "Die rollers: die on the gray icon, +/- count, roll, results printed to chat while Print On is set; no clearing needed to reroll",
+      "D20 dice objects",
+      "Auto-cleanup with delay (autoCleanDelay = 5 seconds; -1 off, 0 no delay)",
+      "Organize dice option; reset-to-count option"
+    ],
+    "measurement_and_movement": [
+      "Rangeband: hold TAB to measure distances in inches",
+      "b2b movement: hold N and slowly push a model for base-to-base movement",
+      "Semi-Lock physics recommended",
+      "MovementTray tag for movement trays"
+    ],
+    "line_of_fire": [
+      "Camera cycling with P: 3rd person, 1st person, Top Down for LoF checking",
+      "Space returns the camera to the base position"
+    ],
+    "colour_and_markers": [
+      "Colour copier: Key 1 copies the tint of the object under the mouse, Key 2 pastes it, Key 3 pastes to all selected objects",
+      "Faction colour codes tagged on objects (e.g. 064b2c, 17d980)",
+      "Faction decals (PanO, Yu Jing, Ariadna, Nomads, Combined Army, Tohaa, NA2, Haqqislam, Aleph, O-12)"
+    ],
+    "map_and_scene_tools": [
+      "Stage & premade maps: CLEAR TABLE button, SET bags dropped onto DROP BAGS HERE to generate a premade map, SAVE TABLE button saves the map and spawns a new SET bag",
+      "Introductory map bags in containers next to the stage",
+      "Snap points (9) for table setup",
+      "4x4 green grid (opacity ~0.53, snapping off)",
+      "Save Map button on tiles with NoSave tag handling"
+    ],
+    "scripting_and_triggers": [
+      "Script-o-Tron: blue template + blue pad, empty red bag + red pad, models into the red bag, Copy Script, scripted models appear in a green bag on the green pad; clear pads before scripting more",
+      "Trigger components: FogOfWarTrigger, HandTrigger, ScriptingTrigger",
+      "Custom_Token list adder (ADDED messages on collision)",
+      "Table entity tracking (collision with Surface tag; grid projection disabled)"
+    ],
+    "timers_and_state": [
+      "Hold timers on models (holding/holdTime, hold colour, hold player, start/seconds/bonus/delay data) — turn/order timing",
+      "Custom turn management (Turns: PassTurns enabled, custom order)",
+      "Hands enabled (deck/hand state)",
+      "BlockSquare: auto player promoter giving all players host powers"
+    ],
+    "decks_and_hidden_state": [
+      "DeckCustom card decks and HandTrigger hand management",
+      "Fog of war triggers for hidden maps/areas"
+    ],
+    "help_and_info": [
+      "Help tabs: Color Copier, Discord, Checking Line of Fire, Die Rollers, Tips, Script-o-Tron, Stage & Premade Maps",
+      "Notecards with usage information",
+      "Models supplied in a separate workshop with additive-load support"
+    ]
+  },
+  "parity_matrix": [
+    {
+      "feature": "Rules engine: rounds, Active Turn, ARO, combat",
+      "table40_reference": "Full custom rules engine (missions, 5-round scoring, 1,518 datasheets)",
+      "tts_infinity_reference": "Turn structure with custom turn management; rules resolved via mod scripts",
+      "ironfield_target": "ironfield.extension/1 custom controller: 3-round loop, Active Turn, order assignment, ARO state machine, datasheet-driven combat",
+      "delivery": "extension controller",
+      "priority": "P0"
+    },
+    {
+      "feature": "Scenario and mission generation",
+      "table40_reference": "Mission & layout generation; 45 event layouts",
+      "tts_infinity_reference": "Stage & premade maps; SET bags generate premade maps",
+      "ironfield_target": "Scenario generator: mission selection, layout generation and deployment setup",
+      "delivery": "extension",
+      "priority": "P0"
+    },
+    {
+      "feature": "Automated dice rolling (D20, adjustable count, print results)",
+      "table40_reference": "Dice tray with wound controls and reroll grinder",
+      "tts_infinity_reference": "Dice pads and die rollers with +/- count, Print toggle, chat printing, auto-cleanup",
+      "ironfield_target": "Dice widget/controller: D20 tray, adjustable count, print to chat/feedback, auto-cleanup, grouped results",
+      "delivery": "extension controller + dice module",
+      "priority": "P0"
+    },
+    {
+      "feature": "Measurement and rangebands",
+      "table40_reference": "Coherency warnings, measure between bases",
+      "tts_infinity_reference": "TAB-hold rangeband in inches",
+      "ironfield_target": "measurement module (inches) with a rangeband tool and auras for common ranges",
+      "delivery": "module + extension tool",
+      "priority": "P0"
+    },
+    {
+      "feature": "Base-to-base (b2b) movement",
+      "table40_reference": "Movement distance beside the model, yellow excess glow",
+      "tts_infinity_reference": "Hold N and push a model for b2b",
+      "ironfield_target": "movement module (Clamp/Warn, per-piece moveIn) with a b2b drag-assist and excess indicator",
+      "delivery": "module + extension aid",
+      "priority": "P0"
+    },
+    {
+      "feature": "Line of fire checking",
+      "table40_reference": "Sight/terrain modules for LoF",
+      "tts_infinity_reference": "P-key camera cycling (3rd/1st/top-down) for LoF checking",
+      "ironfield_target": "sight + terrain modules for centre-line checks, plus a camera-cycle hotkey and top-down LoF view",
+      "delivery": "modules + extension hotkey",
+      "priority": "P0"
+    },
+    {
+      "feature": "Wounds and elimination tracking",
+      "table40_reference": "Health tracking, wounds via dice tray",
+      "tts_infinity_reference": "Wound tracking via mod scripts",
+      "ironfield_target": "health module per piece with wound controls and elimination state",
+      "delivery": "module + extension",
+      "priority": "P0"
+    },
+    {
+      "feature": "Scenario objectives and scoring (Objective Points / Victory Points)",
+      "table40_reference": "Objective control totals, sticky markers, scorecard, primary mission tracking",
+      "tts_infinity_reference": "Scenario objectives and Triumph/Defeat resolution",
+      "ironfield_target": "objectives module (beacons, radius, points) + score module + custom Triumph/Defeat scoring and scorecard",
+      "delivery": "modules + extension",
+      "priority": "P0"
+    },
+    {
+      "feature": "Army import (list formats)",
+      "table40_reference": "Army builder importing TXT, ROS, ROSZ, exported Army Builder JSON",
+      "tts_infinity_reference": "Army lists via mod assets",
+      "ironfield_target": "Army import supporting TXT, ROS, ROSZ and Army Builder JSON with specialist loadouts",
+      "delivery": "extension",
+      "priority": "P0"
+    },
+    {
+      "feature": "Model matching and stand-ins",
+      "table40_reference": "Review models: red missing, amber stand-ins, up to 100 suggestions, search by name/weapon, preview, undo",
+      "tts_infinity_reference": "Model bags with faction tints",
+      "ironfield_target": "Review-models workflow with missing/stand-in markers, suggestion browsing, search, preview and undo",
+      "delivery": "extension + local-collections",
+      "priority": "P0"
+    },
+    {
+      "feature": "Local model collections",
+      "table40_reference": "Collection JSON + OBJ + textures supplied separately; link library, review, choose sculpt per loadout, remove",
+      "tts_infinity_reference": "Models in a separate workshop, additive load",
+      "ironfield_target": "local-collections capability: user-supplied OBJ/textures, collection JSON import, per-loadout sculpt choice",
+      "delivery": "extension + local-collections",
+      "priority": "P0"
+    },
+    {
+      "feature": "Model sync mid-game",
+      "table40_reference": "Armies → Sync models in private matches; both players agree",
+      "tts_infinity_reference": "Model bags shared via TTS containers",
+      "ironfield_target": "Sync-models action in private matches with agreement gating",
+      "delivery": "extension + room-network",
+      "priority": "P1"
+    },
+    {
+      "feature": "Miniature naming and editing",
+      "table40_reference": "Right-click Edit model (name or restore; stats unchanged)",
+      "tts_infinity_reference": "Per-object custom data",
+      "ironfield_target": "Edit-model action to name/restore miniatures without altering datasheet stats",
+      "delivery": "extension",
+      "priority": "P1"
+    },
+    {
+      "feature": "Flip models / base-only view",
+      "table40_reference": "Flip models to show bases; vehicles keep a selectable footprint",
+      "tts_infinity_reference": "HideWhenFaceDown-style object flags",
+      "ironfield_target": "Flip action to show bases/footprints for selection and measurement",
+      "delivery": "extension",
+      "priority": "P1"
+    },
+    {
+      "feature": "Select by base (Frame models)",
+      "table40_reference": "Dragging past a banner/weapon leaves the miniature unselected; Frame models count on any touch",
+      "tts_infinity_reference": "Drag-select behaviour",
+      "ironfield_target": "Base-centric selection with Frame-model touch rules",
+      "delivery": "extension",
+      "priority": "P1"
+    },
+    {
+      "feature": "Unit attachments (leaders, retinues, bodyguards)",
+      "table40_reference": "Unit attachments with Attach/Detach",
+      "tts_infinity_reference": "Fireteam/unit composition in rules",
+      "ironfield_target": "Attachment management reading unit labels, with Attach/Detach and shared coherency",
+      "delivery": "extension",
+      "priority": "P1"
+    },
+    {
+      "feature": "Unit coherency toggle",
+      "table40_reference": "Per-unit and global coherency toggles; saved choices restored",
+      "tts_infinity_reference": "MovementTray tag; coherency in rules",
+      "ironfield_target": "Coherency warnings (2-inch/9-inch equivalents) with per-unit and global toggles",
+      "delivery": "extension",
+      "priority": "P1"
+    },
+    {
+      "feature": "Movement trays",
+      "table40_reference": "Movement distance beside the model",
+      "tts_infinity_reference": "MovementTray tag",
+      "ironfield_target": "Movement tray pieces/tool showing allowances per unit",
+      "delivery": "extension + objects",
+      "priority": "P1"
+    },
+    {
+      "feature": "Colour copier",
+      "table40_reference": "Faction tints and identity accents",
+      "tts_infinity_reference": "Hot keys 1/2/3: copy tint, paste, paste to selection",
+      "ironfield_target": "Colour-copier hotkeys for faction/player tints on pieces",
+      "delivery": "extension",
+      "priority": "P1"
+    },
+    {
+      "feature": "Faction decals and colour coding",
+      "table40_reference": "Faction artwork and identity",
+      "tts_infinity_reference": "10 faction decals (PanO, Yu Jing, Ariadna, Nomads, Combined Army, Tohaa, NA2, Haqqislam, Aleph, O-12)",
+      "ironfield_target": "Faction decals/markers and colour palette for all 10 factions",
+      "delivery": "extension assets",
+      "priority": "P1"
+    },
+    {
+      "feature": "Tokens and markers",
+      "table40_reference": "Counters, objective markers and terrain markers as pieces",
+      "tts_infinity_reference": "Custom_Token markers, dice pads, triggers and faction-tinted markers",
+      "ironfield_target": "Tokens/markers as Ironfield pieces with faction tints; counters via object manager copies; physical tokens represented as 2D/3D markers in the model library",
+      "delivery": "extension + objects + model library",
+      "priority": "P1"
+    },
+    {
+      "feature": "Premade maps and map save/load",
+      "table40_reference": "45 event layouts; terrain layouts with setup preview",
+      "tts_infinity_reference": "Stage & premade maps: CLEAR TABLE, SET bags, SAVE TABLE",
+      "ironfield_target": "Scenario map bags, CLEAR/SAVE TABLE tools, premade map library with corrected joins",
+      "delivery": "extension",
+      "priority": "P1"
+    },
+    {
+      "feature": "Snap points and grid",
+      "table40_reference": "Deployment zones, deployment preview",
+      "tts_infinity_reference": "9 snap points, 4x4 green grid",
+      "ironfield_target": "Deployment snap points and configurable grid for table setup",
+      "delivery": "extension + environment module",
+      "priority": "P1"
+    },
+    {
+      "feature": "Turn/order timers",
+      "table40_reference": "Update log, match timing (implied by playtest loop)",
+      "tts_infinity_reference": "Hold timers with start/seconds/bonus/delay data",
+      "ironfield_target": "Order/turn timers with hold-and-release timing and per-player colour feedback",
+      "delivery": "extension",
+      "priority": "P1"
+    },
+    {
+      "feature": "Reinforcements / spawning units",
+      "table40_reference": "Spawn via model collection/draft",
+      "tts_infinity_reference": "Model bags as spawn containers; AutoReturn bags",
+      "ironfield_target": "Reinforcement spawn tool with AutoReturn bag behaviour (contents auto-return)",
+      "delivery": "extension + objects",
+      "priority": "P1"
+    },
+    {
+      "feature": "NoSave handling for map pieces",
+      "table40_reference": "Saves keep original terrain; export leaves tests on device",
+      "tts_infinity_reference": "NoSave tag excludes objects from map saves",
+      "ironfield_target": "NoSave-equivalent tag so helper pieces are excluded from saved maps",
+      "delivery": "extension",
+      "priority": "P2"
+    },
+    {
+      "feature": "Card decks and hidden hands",
+      "table40_reference": "Secondary card drawing (Draw 2)",
+      "tts_infinity_reference": "DeckCustom decks and HandTrigger hands",
+      "ironfield_target": "cards module (deck, cover, recycle) for order/reaction cards and hidden hands",
+      "delivery": "module + extension",
+      "priority": "P1"
+    },
+    {
+      "feature": "Fog of war",
+      "table40_reference": "Not a Table40 feature",
+      "tts_infinity_reference": "FogOfWarTrigger components",
+      "ironfield_target": "Extension-implemented fog-of-war areas (community roadmap lists fog of war as planned; the extension owns its UI)",
+      "delivery": "extension",
+      "priority": "P2"
+    },
+    {
+      "feature": "Transports / embark-unload",
+      "table40_reference": "Transports module with green outlines",
+      "tts_infinity_reference": "Model movement via scripts",
+      "ironfield_target": "transports module (boarding range, friendly-only) with embark/unload aids",
+      "delivery": "module",
+      "priority": "P1"
+    },
+    {
+      "feature": "Auras / ability ranges",
+      "table40_reference": "Auras module (Onslaught 6-inch ring)",
+      "tts_infinity_reference": "Rangeband measurements",
+      "ironfield_target": "auras module for ability/range rings that follow models",
+      "delivery": "module",
+      "priority": "P1"
+    },
+    {
+      "feature": "Deep strike / insertion",
+      "table40_reference": "Deep strike with exclusion zones and Clear to arrive",
+      "tts_infinity_reference": "Reinforcement/insertion rules",
+      "ironfield_target": "Insertion tool: exclusion zones, valid-landing feedback",
+      "delivery": "extension",
+      "priority": "P2"
+    },
+    {
+      "feature": "Private online rooms",
+      "table40_reference": "Private rooms with codes, host/join, model sharing, IP warnings, relay guidance",
+      "tts_infinity_reference": "TTS multiplayer rooms",
+      "ironfield_target": "room-network capability: private rooms, codes, host/join, model-sharing agreement, IP/relay warnings",
+      "delivery": "extension + room-network",
+      "priority": "P0"
+    },
+    {
+      "feature": "Tutorial system",
+      "table40_reference": "20 Basic + 40 Advanced lessons, searchable checklist, progress saved, Minimal/Advanced modes",
+      "tts_infinity_reference": "Help tabs and notecards",
+      "ironfield_target": "Tutorial system with guided lessons, checklist, saved progress and settings",
+      "delivery": "extension",
+      "priority": "P1"
+    },
+    {
+      "feature": "Rules search and update log",
+      "table40_reference": "Search rules updates; Update log next to Profile",
+      "tts_infinity_reference": "Help tabs and notecards",
+      "ironfield_target": "In-mod rules search (datasheets, weapons, abilities) and an offline update log",
+      "delivery": "extension",
+      "priority": "P1"
+    },
+    {
+      "feature": "Replays and post-game review",
+      "table40_reference": "Replays of matches",
+      "tts_infinity_reference": "Action logging via scripts",
+      "ironfield_target": "Replay module integration plus the extension's own action log for review",
+      "delivery": "module + extension",
+      "priority": "P1"
+    },
+    {
+      "feature": "Distribution and updates",
+      "table40_reference": "GitHub release install, automatic update checks, offline .ironfield, Manage → Open updated file",
+      "tts_infinity_reference": "Workshop subscription model",
+      "ironfield_target": "GitHub release distribution with the Ironfield update flow (same-version requirement)",
+      "delivery": "extension packaging",
+      "priority": "P0"
+    },
+    {
+      "feature": "AI opponent",
+      "table40_reference": "Not a Table40 feature",
+      "tts_infinity_reference": "Not a TTS feature",
+      "ironfield_target": "Optional AI controller for solo play (platform supports author-written AI)",
+      "delivery": "extension",
+      "priority": "P2"
+    }
+  ],
+  "automation_targets": {
+    "must_have": [
+      "Full rules state machine: rounds (3), Active Turn, order assignment, ARO resolution, combat resolution",
+      "Datasheet-driven checks: BS rolls, movement allowances, rangebands, LoF, wounds, elimination",
+      "Scenario generation: mission, layout and deployment selection",
+      "Automated scoring: Objective Points and Victory Points with Triumph/Defeat End-Game modes",
+      "Reinforcement/spawn automation",
+      "Dice automation: D20 rolls with adjustable counts, results printing, auto-cleanup"
+    ],
+    "should_have": [
+      "Card/deck automation for order and reaction cards",
+      "Replay recording and review",
+      "Model sync in private matches",
+      "Update checks and same-version enforcement"
+    ],
+    "nice_to_have": [
+      "AI opponent for solo play",
+      "Fog of war areas",
+      "Turn/order timers"
+    ]
+  },
+  "qol_targets": {
+    "must_have": [
+      "Rangeband measurement in inches",
+      "b2b movement assistance with excess feedback",
+      "LoF checking (sight + terrain + camera cycling)",
+      "Dice pads/rollers with chat printing",
+      "Colour copier for faction tints",
+      "Objective control totals and sticky markers",
+      "Premade maps with save/load",
+      "Army import and model matching with stand-ins",
+      "Local model collections",
+      "Private online rooms"
+    ],
+    "should_have": [
+      "Unit attachments, coherency toggles, movement trays",
+      "Miniature naming, flip models, select by base",
+      "Model sync, sculpt switching",
+      "Tutorials, rules search, update log",
+      "Snap points, grid, deployment zones"
+    ],
+    "nice_to_have": [
+      "Fog of war triggers",
+      "Deep strike insertion tool",
+      "Order timers"
+    ]
+  },
+  "implementation_tiers": [
+    {
+      "tier": "Tier 0 — Manual table",
+      "delivery": "ironfield.community/1 game file",
+      "covers": "Table, terrain, pieces, movement/measure/sight, D20 dice tray, health, objectives, score, turns (3 rounds), cards, deployment zones. Players call rulings. Useful for early playtesting of the table and scenarios only."
+    },
+    {
+      "tier": "Tier 1 — Module automation",
+      "delivery": "game file + widgets + flow rules",
+      "covers": "Automated turns, rolls, scoring, objectives, hidden hands. Still bounded by the 10-module flow profile and 32-instruction widgets."
+    },
+    {
+      "tier": "Tier 2 — Full parity",
+      "delivery": "ironfield.extension/1 approved extension (recommended)",
+      "covers": "Custom controller for ARO/combat/skills, datasheet engine, scenario generator, army builder, model collections, all QoL tools, room-network online play, tutorials, updates. This is the tier that matches Table40 and the TTS Infinity mod."
+    }
+  ],
+  "gaps_and_constraints": [
+    "The isolated view provides local saves, sound and library return; there is no unrestricted plugin loader or bridge to networks, accounts or desktop services. Room networking is a declared capability (room-network: 1), so private online play is supported.",
+    "The extension is approval-signed and byte-verified; unsigned archives cannot be installed and changed builds require re-review (version bump + fresh approval).",
+    "Extension archives allow 512 entries, up to 5 MiB per file and 500 MiB total (Table40's 76 MiB / 22-asset bundle is the working precedent).",
+    "Model meshes and textures are supplied separately as user collections (local-collections), not inside the bundle.",
+    "Fog of war is planned/unavailable in the community module roadmap; the extension implements its own UI, so it can provide fog of war.",
+    "Physics is Rapier-based (semi-lock, terrain drops, slides) — sufficient for Infinity's movement needs.",
+    "Both players must use the same game version and data revision for online play.",
+    "Plain game files cannot run external JavaScript; the extension controller is required for the ARO/combat automation."
+  ],
+  "acceptance_checklist": [
+    "A match can be set up: mission, layout, deployment, both sides ready, Start game rolls for first turn.",
+    "A full round plays with Active Turns, orders, AROs and combat resolved automatically, including D20 rolls and wounds.",
+    "All 10 factions are selectable with correct tints and decals.",
+    "Army lists import from TXT, ROS, ROSZ and Army Builder JSON with model matching and stand-ins.",
+    "Local model collections import and per-loadout sculpt choices work.",
+    "Rangeband, b2b movement, LoF checking and colour copier behave like the TTS mod equivalents.",
+    "Dice pads/rollers match the TTS behaviour (count, print, auto-cleanup).",
+    "Premade maps load, save and clear like the TTS Stage tools.",
+    "Objective control totals, sticky markers and scoring match the rules.",
+    "A private online room hosts a match with model sync and same-version enforcement.",
+    "Replays record and review the match.",
+    "The mod updates via the Ironfield GitHub-release flow.",
+    "The tutorial system, rules search and update log are available in-mod.",
+    "The package passes validation and the approval-signed archive installs cleanly."
+  ],
+  "notes_for_agents": [
+    "Parity is measured against two systems: Table40 (Ironfield automation ceiling) and the TTS Infinity N5 mod (rules-specific QoL baseline).",
+    "P0 items are the core play loop and must land before anything else; P1 items are the QoL surface that defines the 'feels like Table40/TTS' experience; P2 items are enhancements.",
+    "The extension tier is the only path that reaches full parity; modules alone cannot host the ARO state machine.",
+    "Port TTS tooling explicitly: dice pads, rangeband, b2b push, LoF camera, colour copier, Script-o-Tron-style scripting, Stage/premade maps, AutoReturn/NoSave/MovementTray tags, snap points, timers.",
+    "Reuse the Table40 patterns for distribution, updates, model collections, model sync, tutorials and private rooms — they are proven on the same platform.",
+    "Keep the rules data aligned with the current N5.3 edition and the latest data revision."
+  ]
+}

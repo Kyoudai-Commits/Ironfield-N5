@@ -1,0 +1,21 @@
+{
+  "_note": "Authoritative N5.3 Trooper Attributes. Source: Infinity N5 rulebook v5.3 (eng-n5-update-5-3_compressed.pdf), page 9.",
+  "source": "eng-n5-update-5-3_compressed.pdf, p.9",
+  "attributes": [
+    { "id": "MOV", "name": "Movement", "type": "numeric", "note": "Inches a Trooper can move with an Order. Usually two values: first move, second move. '-' means stationary/immobile." },
+    { "id": "CC", "name": "Close Combat", "type": "numeric", "note": "Prowess in hand-to-hand combat." },
+    { "id": "BS", "name": "Ballistic Skills", "type": "numeric", "note": "Prowess in ranged combat." },
+    { "id": "PH", "name": "Physique", "type": "numeric", "note": "Physical skills: strength, dexterity, throwing, dodging." },
+    { "id": "WIP", "name": "Willpower", "type": "numeric", "note": "Mental skills: Discover, Doctor, Hacking." },
+    { "id": "ARM", "name": "Armor", "type": "numeric", "note": "Overall armor; higher value reduces damage from attacks." },
+    { "id": "BTS", "name": "Bio-Technological Shield", "type": "numeric", "note": "NBC, Nanotechnological, Electromagnetic, Anti-Hacking protections." },
+    { "id": "VITA", "name": "Vitality", "type": "numeric", "note": "Physical endurance; how much punishment before unconscious/death. Used for biological troops." },
+    { "id": "STR", "name": "Structure", "type": "numeric", "note": "Alternative to Vitality for mechanical Troopers (TAGs, REMs) and scenery structures." },
+    { "id": "AVA", "name": "Availability", "type": "numeric", "note": "Number of Troopers from this Unit allowed in a single Army List." },
+    { "id": "S", "name": "Silhouette", "type": "template", "note": "3D volume of the Trooper; refers to a Silhouette Template (S1-S6)." },
+    { "id": "SWC", "name": "Support Weapons Cost", "type": "numeric", "note": "Cost in Support Weapon Points for adding a Support Weapon to a Trooper." },
+    { "id": "C", "name": "Cost", "type": "numeric", "note": "Army Point value of the Trooper with all Skills, Weapons, and Equipment." }
+  ],
+  "rule": "A '-' (dash) for an Attribute means the Trooper cannot declare or use any Skill requiring that Attribute.",
+  "army_list_limit": "Maximum of 15 Troopers per Army List."
+}

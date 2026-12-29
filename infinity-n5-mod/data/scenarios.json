@@ -1,0 +1,56 @@
+{
+  "_note": "Authoritative ITS scenario catalogue. Source: ITS Season 18: Overheat, v2026.09.11 (Corvus Belli), contents pp.4-5 and scenario sections pp.49-154. Scenario objective details are quoted from the rulebook; objective-point values are as stated.",
+  "source": "ITS-Competitive-Rules-Overheat.pdf, pp.4-5, 49-154",
+  "resilience_operations": [
+    { "id": "hardlock", "name": "Hardlock", "page": 49 },
+    { "id": "corporate-appropriation", "name": "Corporate Appropriation", "page": 54 },
+    { "id": "b-pong", "name": "B-Pong", "page": 61 },
+    { "id": "crossing-lines", "name": "Crossing Lines", "page": 66 },
+    { "id": "data-harvest", "name": "Data-Harvest", "page": 70 },
+    { "id": "double-bind", "name": "Double Bind", "page": 75 },
+    { "id": "the-dig", "name": "The Dig", "page": 81 },
+    { "id": "outbreak", "name": "Outbreak", "page": 86 },
+    { "id": "evacuation", "name": "Evacuation", "page": 91 },
+    { "id": "akial-interference", "name": "Akial Interference", "page": 96 },
+    { "id": "critical-intervention", "name": "Critical Intervention", "page": 102 },
+    { "id": "neutralization", "name": "Neutralization", "page": 111 },
+    { "id": "provisioning", "name": "Provisioning", "page": 116 },
+    { "id": "last-launch", "name": "Last Launch", "page": 122 },
+    { "id": "area-of-interest", "name": "Area of Interest", "page": 128 },
+    { "id": "battleground", "name": "Battleground", "page": 133 },
+    { "id": "cutthroat", "name": "Cutthroat", "page": 137 },
+    { "id": "superiority", "name": "Superiority", "page": 141 },
+    { "id": "uplink-center", "name": "Uplink Center", "page": 147 }
+  ],
+  "direct_action": [
+    {
+      "id": "annihilation",
+      "name": "Annihilation",
+      "page": 152,
+      "note": "Direct Action extra: no Classified Deck or HVT Models, no terrain special skills, no classified-objective flexibility."
+    }
+  ],
+  "battleground_objectives": {
+    "_note": "Quoted from p.133.",
+    "dominate_nearest_sector": 1,
+    "dominate_central_sector": 3,
+    "dominate_farthest_sector": 4,
+    "kill_enemy_key_ops": 2,
+    "threaten_enemy_key_ops": 1
+  },
+  "uplink_center_objectives": {
+    "_note": "Quoted from p.147.",
+    "activated_communication_antenna": 2,
+    "controlled_communication_antenna": 1,
+    "control_tech_coffin": 3,
+    "active_lieutenant": 1
+  },
+  "tactical_elements": {
+    "beacons": "Tactical Elements are equipment/weaponry/individuals/systems troopers interact with. In Resilience Operations, players deploy all Tactical Elements except F-13 Defensive Turrets (placed only if a Battle Condition card specifies it).",
+    "communication_antennas": "2 Communication Antennas on the central line, placed per army-point tier (4/8/12 in from table edges).",
+    "tech_coffin": "1 Tech-Coffin placed in the center of the table.",
+    "consoles": "4 Consoles, one at the center of each Quadrant (p.143)."
+  },
+  "specialist_troops": "Hackers, Doctors, Engineers, Forward Observers, Paramedics, and Troopers with Chain of Command or Specialist Operative Special Skill. Hackers/Doctors/Engineers cannot use Repeaters or Peripheral (Servant) Models for Specialist tasks.",
+  "key_ops": "Special tactics operator with Dodge (+3) and Tactical Awareness Special Skills (granted even if not on Unit Profile). Identified with a Player A/B Marker. Irregular, REM, and VH troops are not eligible."
+}

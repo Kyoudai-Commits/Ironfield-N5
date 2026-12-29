@@ -6,23 +6,20 @@
 // modules pure while providing the integration layer.
 
 import { GameStateBridge, toRulesCoords, toIronfieldPos } from './state-bridge.js';
-import * as engine from '../rules/engine.js';
-import * as combat from '../rules/combat.js';
-import * as movement from '../rules/movement.js';
-import * as states from '../rules/states.js';
-import * as fireteams from '../rules/fireteams.js';
-import * as mission from '../rules/mission.js';
-import * as missionMaps from '../rules/mission-maps.js';
-import * as itcTournament from '../rules/itc-tournament.js';
-import * as hiddenPlacement from '../rules/hidden-placement.js';
-import * as airborne from '../rules/airborne.js';
-import * as modelManagement from '../rules/model-management.js';
-import * as tableTools from '../rules/table-tools.js';
-import * as tableToolsExt from '../rules/table-tools-ext.js';
-import * as advancedTools from '../rules/advanced-tools.js';
-import * as skills from '../rules/skills.js';
-import * as saves from '../rules/saves.js';
-import * as hacking from '../rules/hacking.js';
+// Rules modules are loaded optionally (see ./rules-loader.js): PR #3
+// merged this file without the src/rules/ tree, so static imports crashed
+// at load time. Absent modules are null here and every handler that needs
+// one returns missingRulesError(<name>) instead of a fabricated result.
+import { loadOptionalRulesModules, missingRulesError } from './rules-loader.js';
+
+const RULES_NAMES = [
+  'engine', 'combat', 'movement', 'states', 'fireteams', 'mission-maps',
+  'itc-tournament', 'airborne', 'model-management', 'advanced-tools',
+  'skills',
+];
+const _rules = await loadOptionalRulesModules(RULES_NAMES);
+const [engine, combat, movement, states, fireteams, missionMaps,
+  itcTournament, airborne, modelManagement, advancedTools, skills] = _rules;
 
 // ============================================================================
 // Action Handler Registry
@@ -105,6 +102,7 @@ export function createActionRegistry(controller) {
       if (!unit) return { ok: false, error: 'Unknown unit' };
       const path = (params.path || []).map(p => toRulesCoords(p, bridge.tableWidth, bridge.tableHeight));
       const tableUnits = bridge.getUnits().filter(u => u.id !== params.unitId);
+      if (!movement?.validatePath) return { ok: false, error: missingRulesError('movement') };
       const result = movement.validatePath(unit, path, tableUnits, bridge.terrain);
       return { ok: !result.error, error: result.error, valid: result };
     },
@@ -121,6 +119,7 @@ export function createActionRegistry(controller) {
       if (!attacker || !target) return { ok: false, error: 'Unknown unit' };
       const weapon = attacker.weapons?.find(w => w.id === params.weaponId || w.name === params.weaponId);
       if (!weapon) return { ok: false, error: 'Unknown weapon' };
+      if (!combat?.attackSpec) return { ok: false, error: missingRulesError('combat') };
       const result = combat.attackSpec(attacker, target, weapon, bridge.terrain);
       return { ok: !result.reason, error: result.reason, spec: result };
     },
@@ -139,6 +138,9 @@ export function createActionRegistry(controller) {
     'get-aro-options': (params) => {
       const target = bridge.getUnit(params.targetId);
       if (!target) return { ok: false, error: 'Unknown unit' };
+      if (!states?.present || !combat?.attackSpec) {
+        return { ok: false, error: missingRulesError(!states?.present ? 'states' : 'combat') };
+      }
       const units = bridge.getUnits(params.team);
       const options = [];
       for (const u of units) {
@@ -160,6 +162,7 @@ export function createActionRegistry(controller) {
       const attacker = bridge.getUnit(params.attackerId);
       const target = bridge.getUnit(params.targetId);
       if (!attacker || !target) return { ok: false, error: 'Unknown unit' };
+      if (!engine?.visibility) return { ok: false, error: missingRulesError('engine') };
       const vis = engine.visibility(attacker, target, bridge.terrain);
       return { ok: true, visible: vis.visible, partial: vis.partial };
     },
@@ -167,6 +170,7 @@ export function createActionRegistry(controller) {
     'get-visible-targets': (params) => {
       const attacker = bridge.getUnit(params.unitId);
       if (!attacker) return { ok: false, error: 'Unknown unit' };
+      if (!engine?.visibility) return { ok: false, error: missingRulesError('engine') };
       const targets = [];
       for (const u of bridge.getUnits()) {
         if (u.id === attacker.id || u.team === attacker.team) continue;
@@ -183,6 +187,7 @@ export function createActionRegistry(controller) {
       const memberIds = params.memberIds || [];
       const leaderId = params.leaderId || memberIds[0];
       const type = params.type || 'CORE';
+      if (!fireteams?.validate) return { ok: false, error: missingRulesError('fireteams') };
       const error = fireteams.validate(bridge, memberIds, type, 0, { leaderId });
       if (error) return { ok: false, error };
       const ft = fireteams.create(bridge, memberIds, type, leaderId);
@@ -194,6 +199,7 @@ export function createActionRegistry(controller) {
       const leaderId = params.leaderId || memberIds[0];
       const leader = bridge.getUnit(leaderId);
       if (!leader) return { ok: false, error: 'Unknown leader' };
+      if (!fireteams?.coherent) return { ok: false, error: missingRulesError('fireteams') };
       const coherent = memberIds.map(id => {
         const u = bridge.getUnit(id);
         if (!u) return { id, coherent: false };
@@ -206,6 +212,7 @@ export function createActionRegistry(controller) {
     'reveal-hidden': (params) => {
       const unit = bridge.getUnit(params.unitId);
       if (!unit) return { ok: false, error: 'Unknown unit' };
+      if (!states?.has) return { ok: false, error: missingRulesError('states') };
       if (!states.has(unit, 'hiddenDeployment')) return { ok: false, error: 'Unit not in hidden deployment' };
       // Place the unit on the table
       unit.states = unit.states.filter(s => s !== 'hiddenDeployment');
@@ -218,6 +225,7 @@ export function createActionRegistry(controller) {
     'set-camouflaged': (params) => {
       const unit = bridge.getUnit(params.unitId);
       if (!unit) return { ok: false, error: 'Unknown unit' };
+      if (!skills?.camouflage) return { ok: false, error: missingRulesError('skills') };
       if (!skills.camouflage(unit)) return { ok: false, error: 'Unit lacks Camouflage skill' };
       unit.states = [...unit.states, 'camouflaged'];
       return { ok: true };
@@ -229,6 +237,7 @@ export function createActionRegistry(controller) {
       if (!unit) return { ok: false, error: 'Unknown unit' };
       const landing = { x: params.xIn, y: params.yIn, z: params.z || 0 };
       const action = params.action || 'combatJump';
+      if (!airborne?.resolve) return { ok: false, error: missingRulesError('airborne') };
       const result = airborne.resolve(unit, landing, action, {
         die: params.die,
         fallback: params.fallback,
@@ -257,6 +266,7 @@ export function createActionRegistry(controller) {
     },
 
     'list-maps': (params) => {
+      if (!missionMaps) return { ok: false, error: missingRulesError('mission-maps') };
       const filter = params.filter || {};
       if (params.source === 'igl') {
         return { ok: true, maps: missionMaps.listIGLLMaps(filter) };
@@ -265,6 +275,7 @@ export function createActionRegistry(controller) {
     },
 
     'generate-terrain': (params) => {
+      if (!missionMaps?.generateTerrain) return { ok: false, error: missingRulesError('mission-maps') };
       const terrain = missionMaps.generateTerrain(
         params.surface || 'grey',
         params.tableWidth || 48,
@@ -284,16 +295,19 @@ export function createActionRegistry(controller) {
 
     // ── Tournament ────────────────────────────────────────────────────────
     'tournament-setup': (params) => {
+      if (!itcTournament?.createTournament) return { ok: false, error: missingRulesError('itc-tournament') };
       const td = itcTournament.createTournament(params.scenarioId, params.armyPoints, params.extras);
       return { ok: true, tournament: td };
     },
 
     'draw-objectives': (params) => {
+      if (!itcTournament?.drawTacticalObjectives) return { ok: false, error: missingRulesError('itc-tournament') };
       const td = itcTournament.drawTacticalObjectives(params.tournamentId, params.round);
       return { ok: true, objectives: td };
     },
 
     'tournament-score': (params) => {
+      if (!itcTournament?.calculateScore) return { ok: false, error: missingRulesError('itc-tournament') };
       return itcTournament.calculateScore(params.tournamentId, params.results);
     },
 
@@ -301,6 +315,7 @@ export function createActionRegistry(controller) {
     'flip-model': (params) => {
       const unit = bridge.getUnit(params.unitId);
       if (!unit) return { ok: false, error: 'Unknown unit' };
+      if (!modelManagement?.flipModel) return { ok: false, error: missingRulesError('model-management') };
       const result = modelManagement.flipModel(unit, bridge.getUnits(), bridge.terrain);
       if (result.error) return { ok: false, error: result.error };
       bridge.updateUnit(unit.id, { x: result.unit.x, y: result.unit.y, facing: result.unit.facing });
@@ -313,6 +328,7 @@ export function createActionRegistry(controller) {
     'select-by-base': (params) => {
       const unit = bridge.getUnit(params.unitId);
       if (!unit) return { ok: false, error: 'Unknown unit' };
+      if (!modelManagement?.selectByBase) return { ok: false, error: missingRulesError('model-management') };
       const result = modelManagement.selectByBase(unit, bridge.getUnits());
       return { ok: !result.error, error: result.error, result };
     },
@@ -331,18 +347,21 @@ export function createActionRegistry(controller) {
 
     // ── Transports ───────────────────────────────────────────────────────
     'embark': (params) => {
+      if (!advancedTools?.createTransport) return { ok: false, error: missingRulesError('advanced-tools') };
       const transport = advancedTools.createTransport({ capacity: params.capacity || 4 });
       const result = advancedTools.embark(transport, params.modelId);
       return { ok: !result.embarkError, error: result.embarkError, transport: result };
     },
 
     'unload': (params) => {
+      if (!advancedTools?.unload) return { ok: false, error: missingRulesError('advanced-tools') };
       const transport = { boarded: [params.modelId] };
       return { ok: true, transport: advancedTools.unload(transport, params.modelId) };
     },
 
     // ── Replay / Action Log ───────────────────────────────────────────────
     'record-action': (params) => {
+      if (!advancedTools?.createReplayer) return { ok: false, error: missingRulesError('advanced-tools') };
       const replayer = advancedTools.createReplayer({ scenarioId: params.scenarioId });
       return { ok: true, replayer: advancedTools.recordAction(replayer, params.action) };
     },

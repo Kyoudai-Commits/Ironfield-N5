@@ -12,23 +12,27 @@
 //   Ironfield widget code → controller action → rules function → controller → Ironfield API
 
 import { GameStateBridge, pieceToUnit, unitToPiece, toRulesCoords, toIronfieldPos } from './state-bridge.js';
-import * as engine from '../rules/engine.js';
-import * as combat from '../rules/combat.js';
-import * as movement from '../rules/movement.js';
-import * as orders from '../rules/orders.js';
-import * as states from '../rules/states.js';
-import * as fireteams from '../rules/fireteams.js';
-import * as mission from '../rules/mission.js';
-import * as scenarioTools from '../rules/scenario-tools.js';
-import * as missionMaps from '../rules/mission-maps.js';
-import * as itcTournament from '../rules/itc-tournament.js';
-import * as armyCatalog from '../rules/army-catalog.js';
-import * as hiddenPlacement from '../rules/hidden-placement.js';
-import * as airborne from '../rules/airborne.js';
-import * as modelManagement from '../rules/model-management.js';
-import * as tableTools from '../rules/table-tools.js';
-import * as tableToolsExt from '../rules/table-tools-ext.js';
-import * as advancedTools from '../rules/advanced-tools.js';
+// Rules modules are loaded optionally: PR #3 merged this controller
+// without the src/rules/ tree, so static imports crashed at load time
+// (ERR_MODULE_NOT_FOUND). Each module is now null when absent, and every
+// rules-dependent method below returns an explicit missing-module error
+// instead of fabricating a result. See ./rules-loader.js.
+import { loadOptionalRulesModules, missingRulesError, rulesStatusOf } from './rules-loader.js';
+
+const RULES_NAMES = [
+  'engine', 'combat', 'movement', 'orders', 'states', 'fireteams', 'mission',
+  'scenario-tools', 'mission-maps', 'itc-tournament', 'army-catalog',
+  'hidden-placement', 'airborne', 'model-management', 'table-tools',
+  'table-tools-ext', 'advanced-tools',
+];
+const _rules = await loadOptionalRulesModules(RULES_NAMES);
+const [engine, combat, movement, _orders, states, _fireteams, mission,
+  _scenarioTools, missionMaps, _itcTournament, _armyCatalog, _hiddenPlacement,
+  _airborne, _modelManagement, _tableTools, _tableToolsExt,
+  _advancedTools] = _rules;
+
+/** Which rules modules are actually present in this repo. */
+export const RULES_STATUS = rulesStatusOf(RULES_NAMES, _rules);
 
 // ============================================================================
 // Extension Registration
@@ -111,6 +115,8 @@ export class InfinityN5Controller {
 
     const coords = toRulesCoords(position, this.bridge.tableWidth, this.bridge.tableHeight);
 
+    if (!engine?.validPosition) return { ok: false, error: missingRulesError('engine') };
+
     // Validate position with rules engine
     const tableUnits = this.bridge.getUnits().filter(u => u.id !== pieceId);
     const terrain = this.bridge.terrain;
@@ -161,6 +167,8 @@ export class InfinityN5Controller {
     const unit = this.bridge.getUnit(unitId);
     if (!unit) return { ok: false, error: 'Unknown unit' };
 
+    if (!states?.active) return { ok: false, error: missingRulesError('states') };
+
     // Check unit can act
     if (!states.active(unit)) return { ok: false, error: 'Unit not active' };
     if (unit.offTable) return { ok: false, error: 'Unit off table' };
@@ -210,6 +218,8 @@ export class InfinityN5Controller {
     // Convert path to rules coordinates
     const rulesPath = path.map(p => toRulesCoords(p, this.bridge.tableWidth, this.bridge.tableHeight));
 
+    if (!movement?.validatePath) return { ok: false, error: missingRulesError('movement') };
+
     // Validate with rules engine
     const tableUnits = this.bridge.getUnits().filter(u => u.id !== unitId);
     const result = movement.validatePath(unit, rulesPath, tableUnits, this.bridge.terrain);
@@ -257,6 +267,8 @@ export class InfinityN5Controller {
     // Find weapon profile
     const weapon = attacker.weapons?.find(w => w.id === weaponId || w.name === weaponId);
     if (!weapon) return { ok: false, error: 'Unknown weapon' };
+
+    if (!combat?.attackSpec) return { ok: false, error: missingRulesError('combat') };
 
     // Validate attack with rules engine
     const result = combat.attackSpec(attacker, target, weapon, this.bridge.terrain);
@@ -310,6 +322,8 @@ export class InfinityN5Controller {
     const coords = toRulesCoords(position, this.bridge.tableWidth, this.bridge.tableHeight);
     const tableUnits = this.bridge.getUnits().filter(u => u.id !== unitId && !u.deploymentPending);
 
+    if (!mission?.deploymentError) return { ok: false, error: missingRulesError('mission') };
+
     // Validate deployment
     const error = mission.deploymentError(unit, coords, tableUnits, this.bridge.terrain, this.bridge.objectives);
     if (error) return { ok: false, error };
@@ -342,7 +356,11 @@ export class InfinityN5Controller {
    * @returns {{ok: boolean, error?: string, terrainCount?: number}}
    */
   loadMap(mapId) {
-    const map = missionMaps.getIGLLMap(mapId) || missionMaps.getMap(mapId);
+    if (!missionMaps) return { ok: false, error: missingRulesError('mission-maps') };
+    // PR #3 code/tests use the triple-L spelling getIGLLMap; accept either.
+    const getMap = missionMaps.getIGLLMap || missionMaps.getIGLMap || missionMaps.getMap;
+    if (!getMap) return { ok: false, error: missingRulesError('mission-maps') };
+    const map = getMap.call(missionMaps, mapId);
     if (!map) return { ok: false, error: `Unknown map: ${mapId}` };
 
     // Place terrain via Ironfield terrain module

@@ -1,0 +1,29 @@
+{
+  "_note": "Authoritative N5.3 game states. Source: Infinity N5 rulebook v5.3, Game States Module (pp.9, 158-172) and referenced throughout. States are cumulative and indicated by State Tokens placed next to the affected Trooper.",
+  "source": "eng-n5-update-5-3_compressed.pdf, pp.9, 158-172",
+  "state_machine": {
+    "normal": { "id": "normal", "note": "Default state; trooper fully active." },
+    "unconscious": { "id": "unconscious", "note": "Trooper has suffered wounds beyond VITA/STR threshold. Place Unconscious Token. Counts for ZO domination unless Shasvastii. Null state." },
+    "dead": { "id": "dead", "note": "Removed from the game table. Trooper is Killed by the adversary." },
+    "retreat": { "id": "retreat", "note": "Retreat! situation. Troopers in Retreat! must retreat; affected by Loss of Lieutenant. Courage ignores Retreat!." },
+    "stunned": { "id": "stunned", "note": "Caused by Stun Ammunition. Place Stunned Token. Failed Guts Roll after surviving." },
+    "prone": { "id": "prone", "note": "Prone State; trooper is lying down. Affects movement and LoF." },
+    "impetuous": { "id": "impetuous", "note": "Impetuous troops must declare a Skill with Movement Label or Idle when activated. Impetuous Phase precedes Orders Phase." },
+    "unloaded": { "id": "unloaded", "note": "Disposable weapons/equipment expended. Cancelled by Reload (Baggage) or in States Phase." },
+    "camouflage": { "id": "camouflage", "note": "CAMO marker state. Hidden deployment; requires Discover roll to reveal. Null state for some purposes." },
+    "holoecho": { "id": "holoecho", "note": "Holoecho marker; fake target. Null state; does not count for ZO domination." },
+    "impersonation": { "id": "impersonation", "note": "IMP-1/IMP-2 marker. Disguised as another trooper. Impersonation-1 imposes WIP-3 MOD to discover." },
+    "decoy": { "id": "decoy", "note": "Decoy State; static replica to deceive the enemy. Deployment skill." },
+    "suppressive-fire": { "id": "suppressive-fire", "note": "Suppressive Fire State; cancelled automatically if trooper joins a Fireteam." },
+    "isolated": { "id": "isolated", "note": "Caused by E/M ammunition failures. Counts as a state." },
+    "immobilized": { "id": "immobilized-b", "note": "Immobilized-B State; caused by E/M ammunition on HI/TAG/REM/Vehicle." },
+    "doggy": { "id": "doggy", "note": "Dogged token replaces Unconscious token. Trooper acts normally for rest of Player Turn, then enters Dead in States Phase." },
+    "berserk": { "id": "berserk", "note": "Berserk State; trooper must declare Berserk skill or Idle in fireteam order." }
+  },
+  "state_rules": {
+    "cumulative": "States are cumulative — multiple can apply simultaneously.",
+    "token_placement": "States are indicated by placing State Tokens next to the affected Trooper.",
+    "null_state": "Null states (Unconscious, Camouflage, Holoecho, etc.) do not count for Zone of Operations domination and do not provide Orders to the Order Pool.",
+    "states_phase": "The States Phase at the end of each Player Turn resolves state cancellations and transitions (e.g., Dogged → Dead, Unloaded auto-cancel via Baggage)."
+  }
+}
