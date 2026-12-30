@@ -244,3 +244,27 @@ units render a profile card, and `data/weapons.json` bands were
 reconciled with the official catalog weapon table. The bundler strip
 was hardened after a regression where a JSDoc comment containing
 "import … from" swallowed two modules; a keys==files test now guards it.
+
+## Ironfield-docs audit (2026-12-29)
+
+Audited both packages against the official Ironfield developer docs
+(https://playironfield.com/docs.html), the Creator Kit 1.0.0-alpha.25
+README, `schema/1/capabilities.json` and `schema/1/manifest.schema.json`.
+Confirmed: root `game.json` is `ironfield.community/1` with `engine`
+minimumVersion 1.0.0-alpha.25 / apiVersion 1 (matches the kit), no
+`$schema` extra field, no overlapping bases and no out-of-table bases,
+`network.stun=false` (local discovery only — enable STUN in the editor
+before remote play), and no `model` keys (so no Model-library module is
+needed). The extension follows the reviewed-campaign descriptor the docs
+describe (`ironfield.session/1`, 2..8 parts, isolate-view `start({mount,
+storageKey, back})`, `saveVersion: 1`, unsigned until release review —
+"An unsigned archive cannot be installed"). Two validator alignments
+were made from the docs' diagnostics section: the root validator now
+mirrors the official checker's SIZE (<=10% spare), PLACEMENT (base
+outside table = error; overlapping bases = warning) and COPY_CAPACITY
+warnings, and the extension validator warns when a part exceeds the
+documented 4 MiB campaign-part limit (current parts: 744,082 B script /
+1,580,632 B data — well under). The public Creator Kit `check.mjs`
+could not be fetched into this sandbox (host unreachable directly; only
+the binary zip is offered), so full official-checker parity still needs
+a run on a machine with the extracted kit.

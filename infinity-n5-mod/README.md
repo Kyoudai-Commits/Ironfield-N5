@@ -44,6 +44,12 @@ python3 tools/build_game.py && python3 tools/validate.py   # 43 pieces, PASS
   database whose extraction already produced the 56 bundled faction
   catalogs in `src/rules/assets/` (see `scripts/extract-army-catalogs.py`).
   No new scraping; logos/art stripped in the shipped slim bundle.
+- **Official Ironfield developer docs** (playironfield.com/docs.html,
+  Creator Kit 1.0.0-alpha.25): audited 2026-12-29 — package format,
+  schema constraints and checker diagnostics (SIZE/PLACEMENT/
+  COPY_CAPACITY) mirrored in both validators; the extension remains a
+  reviewed campaign (unsigned until Ironfield release review signs the
+  exact parts).
 - **Infinity-Data** (github.com/twonirwana/Infinity-Data, MIT): reference
   for army-code → unit-card UX; the guest's selected-unit card follows
   the same fields (profile stats, weapon, abilities). No code copied.

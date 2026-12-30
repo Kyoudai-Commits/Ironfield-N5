@@ -32,6 +32,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_PART = 5_242_880
+# Docs campaign compiler: "bundles the entry and its dependencies into at most eight 4 MiB parts"
+# (https://playironfield.com/docs.html#campaigns). The client enforces 5 MiB; exceeding the
+# documented 4 MiB spec is flagged as a warning so a future SDK build splits parts correctly.
+MAX_PART_SPEC = 4_194_304
 problems = []
 warnings = []
 
@@ -87,6 +91,8 @@ def main():
             fail(f"parts[{i}].sha256: not lowercase sha256 hex")
         if not (isinstance(p.get("bytes"), int) and 1 <= p["bytes"] <= MAX_PART):
             fail(f"parts[{i}].bytes: {p.get('bytes')!r} outside 1..{MAX_PART}")
+        if isinstance(p.get("bytes"), int) and p["bytes"] > MAX_PART_SPEC:
+            warn(f"parts[{i}].bytes: {p['bytes']} exceeds the documented 4 MiB campaign-part limit ({MAX_PART_SPEC}); client max is 5 MiB, a spec-conformant build would split")
     approval = d.get("approval", "")
     if not re.fullmatch(r"[A-Za-z0-9+/]{86}==", approval or ""):
         fail("approval: fails client shape /^[A-Za-z0-9+/]{86}==$/")

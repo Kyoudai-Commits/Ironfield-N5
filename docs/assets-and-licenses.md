@@ -1,9 +1,10 @@
 # Assets & licenses
 
-All assets in this package are **original**, generated for this fan project with the
+All *art/visual* assets in this package are **original**, generated for this fan project with the
 Ironfield/community build (`ironfield.community/1` schema) and saved inside the
 `game.json` itself. No third-party assets are used, no official Corvus Belli assets are
-used, and no TTS Workshop assets are used.
+used, and no TTS Workshop assets are used. (The extension bundle under `infinity-n5-mod/`
+additionally embeds slimmed army-catalog *data* — see the exclusion note below.)
 
 ## Original assets in this package
 
@@ -22,7 +23,13 @@ used, and no TTS Workshop assets are used.
 ## Excluded from the package (intentionally)
 
 - Corvus Belli official artwork, rules text, rules PDFs, scenario text, mission text,
-  Army profiles, token art, and terrain designations.
+  token art, and terrain designations.
+- The extension bundle (`infinity-n5-mod/`) embeds a slimmed copy of the army-catalog data
+  (faction/unit names, profiles and weapon tables, from the official Army builder's data)
+  solely so pasted official Army codes decode and import offline in the guest. Logos,
+  artwork and localized strings are stripped by `scripts/build_catalogs.py` (56 catalogs,
+  2 shared weapon tables). The root `game.json` community package contains no Army data —
+  only the original stand-in pieces listed above.
 - All TTS Workshop assets (search results informed the design — table felt, lobby,
   asymmetric cover layout — but no model, map, screenshot, save file, texture, or
   rule is redistributed).
