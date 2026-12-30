@@ -324,6 +324,7 @@
     if (!state || !port) return;
     setSaveStatus('Saving…');
     clearTimeout(saveTimer);
+    scheduleNetBroadcast();
     saveTimer = setTimeout(function () {
       request('store', { key: STORAGE_KEY, value: JSON.stringify(state) })
         .then(function () { setSaveStatus('Saved to scoped storage.'); })
@@ -370,6 +371,15 @@
   var selectedMarkerId = null, selectedTerrId = null;
   var clockTimer = null;
   var fogView = 'ref'; // Fog of War viewpoint: 'ref' | '1' | '2'
+  // ---- 1v1 room network (host relay pub/sub, see patch notes) ----
+  var net = {
+    capable: false, role: 'local', peerId: '', localSide: 0,
+    identity: null, inviteId: null, inviteUrl: '', answerPayload: null,
+    relayOpen: false, relayError: '', peer: null, peerConflict: false,
+    subs: {}, lastRevByOrigin: {}, incoming: {}, applying: false,
+    hostSentInitial: false, gotSnapshot: false, pollTimer: null, helloTimer: null,
+  };
+  var netBcTimer = null;
   var refPanel = null; // null | 'booty' | 'meta' | 'speedball' | 'help'
   var refRoll = null;  // { die, label } for the open chart
 
@@ -962,6 +972,292 @@
     }
   }
 
+
+  // ---- 1v1 net protocol: seats, relay, snapshot sync ----
+  function netPeerId() {
+    try {
+      var existing = sessionStorage.getItem('n5-peer-id');
+      if (existing) return existing;
+      var fresh = 'p' + Math.random().toString(36).slice(2, 10);
+      sessionStorage.setItem('n5-peer-id', fresh);
+      return fresh;
+    } catch (e) {
+      return 'p' + Math.random().toString(36).slice(2, 10);
+    }
+  }
+  function getLocalSide() { return net.localSide; }
+  function trySetFogView(v) {
+    if (net.localSide) { fogView = String(net.localSide); return false; }
+    fogView = (v === '1' || v === '2') ? v : 'ref';
+    return true;
+  }
+  function setLocalSide(side, silent) {
+    var sd = (side === 1 || side === 2) ? side : 0;
+    net.localSide = sd;
+    fogView = sd ? String(sd) : 'ref';
+    try { sessionStorage.setItem('n5-local-side', String(sd)); } catch (e) { /* opaque origin */ }
+    if (port) request('store', { key: 'n5-local-side', value: String(sd) }).catch(function () {});
+    if (!silent && state) {
+      addLog(sd ? ('You are Player ' + sd + ' — viewpoint locked to your seat (fog of war).')
+                : 'Hotseat/referee mode: viewpoint unlocked.');
+    }
+  }
+  function chunkString(str, size) {
+    var out = [];
+    var step = Math.max(1024, Math.round(num(size, 30000)));
+    for (var i = 0; i < str.length; i += step) out.push(str.slice(i, i + step));
+    if (!out.length) out.push('');
+    return out;
+  }
+  function buildSnapPackets(stateObj, origin, rev) {
+    var copy = JSON.parse(JSON.stringify(stateObj || {}));
+    delete copy.clock;   // clocks are per-device aids
+    delete copy.saves;   // Map Saver slots are per-device
+    var json = JSON.stringify({ rev: rev, state: copy });
+    return chunkString(json, 30000).map(function (d, i, arr) {
+      return { v: 1, origin: origin, rev: rev, part: i, parts: arr.length, data: d };
+    });
+  }
+  function assembleSnapData(got, total) {
+    var parts = [];
+    for (var i = 0; i < total; i++) {
+      if (!got || typeof got[i] !== 'string') return null;
+      parts.push(got[i]);
+    }
+    return parts.join('');
+  }
+  function relayWrite(packet, viaRequest) {
+    if (!port) return viaRequest ? Promise.resolve(false) : false;
+    if (viaRequest) {
+      return request('relay', { packet: packet })
+        .then(function (v) { return v !== false; })
+        .catch(function () { return false; });
+    }
+    try { port.postMessage({ kind: 'send', op: 'relay', packet: packet }); return true; }
+    catch (e) { return false; }
+  }
+  function relaySend(topic, payload) { return relayWrite(['send', topic, payload], false); }
+  function sendHello(extra) {
+    var p = { v: 1, origin: net.peerId, side: net.localSide, ts: Date.now() };
+    if (extra) for (var k in extra) p[k] = extra[k];
+    relaySend('n5hello', p);
+  }
+  function broadcastSnapshot() {
+    if (!net.relayOpen || !state || net.applying || !net.peerId) return;
+    var rev = Date.now();
+    net.lastRevByOrigin[net.peerId] = rev;
+    buildSnapPackets(state, net.peerId, rev).forEach(function (p) { relaySend('n5state', p); });
+  }
+  function scheduleNetBroadcast() {
+    if (net.applying || !net.relayOpen) return;
+    clearTimeout(netBcTimer);
+    netBcTimer = setTimeout(function () { broadcastSnapshot(); }, 300);
+  }
+  function subscribeNet() {
+    ['n5state', 'n5hello'].forEach(function (t) {
+      net.subs[t] = true;
+      relayWrite(['sub', t], true);
+    });
+    sendHello();
+    if (net.role === 'guest' && !net.gotSnapshot && !net.helloTimer) {
+      net.helloTimer = setInterval(function () {
+        if (net.gotSnapshot) { clearInterval(net.helloTimer); net.helloTimer = null; return; }
+        sendHello({ need: true });
+      }, 4000);
+    }
+  }
+  function onHello(p) {
+    if (!p || p.origin === net.peerId) return;
+    var firstPeer = !net.peer;
+    net.peer = { origin: p.origin, side: p.side || 0, ts: p.ts || 0 };
+    net.peerConflict = !!(net.localSide && p.side === net.localSide);
+    if (net.role === 'host' && !net.hostSentInitial) {
+      net.hostSentInitial = true;
+      broadcastSnapshot();
+    }
+    if (net.role === 'guest' && !net.gotSnapshot) {
+      sendHello({ need: true });
+    }
+    if (firstPeer && state) addLog('Opponent connected (Player ' + (p.side || '?') + ').');
+    render();
+  }
+  function applyRemoteSnapshot(origin, rev, remoteState) {
+    if (net.applying || !state || !remoteState || typeof remoteState !== 'object') return false;
+    var last = net.lastRevByOrigin[origin];
+    if (last != null && rev <= last) return false;
+    net.lastRevByOrigin[origin] = rev;
+    var merged = JSON.parse(JSON.stringify(state));
+    for (var k in remoteState) merged[k] = JSON.parse(JSON.stringify(remoteState[k]));
+    merged.clock = state.clock;   // clocks stay per-device
+    merged.saves = state.saves;   // Map Saver slots stay per-device
+    net.applying = true;
+    try {
+      state = normalizeState(merged);
+      net.gotSnapshot = true;
+      if (net.helloTimer) { clearInterval(net.helloTimer); net.helloTimer = null; }
+      render();
+      persist(); // broadcast suppressed while applying
+    } finally {
+      net.applying = false;
+    }
+    return true;
+  }
+  function onSnapPacket(p) {
+    if (!p || p.origin === net.peerId || typeof p.data !== 'string') return;
+    var total = Math.round(num(p.parts, 0));
+    if (total < 1 || total > 200) return;
+    var key = String(p.origin) + ':' + p.rev;
+    var buf = net.incoming[key] || { total: total, got: {} };
+    buf.got[Math.round(num(p.part, -1))] = p.data;
+    net.incoming[key] = buf;
+    var joined = assembleSnapData(buf.got, buf.total);
+    if (joined == null) return;
+    delete net.incoming[key];
+    try {
+      var parsed = JSON.parse(joined);
+      applyRemoteSnapshot(p.origin, num(parsed.rev, p.rev), parsed.state);
+    } catch (e) { /* corrupted chunk set: drop */ }
+  }
+  function netReceivePacket(packet) {
+    if (!Array.isArray(packet) || packet[0] !== 'send') return;
+    var topic = packet[1], payload = packet[2];
+    if (net.relayOpen && !net.subs[topic]) return;
+    if (topic === 'n5hello') onHello(payload);
+    else if (topic === 'n5state') onSnapPacket(payload);
+  }
+  function handleRelayEvent(m) {
+    if (m.packet) { netReceivePacket(m.packet); return; }
+    if (m.state === 'open') {
+      net.relayOpen = true; net.relayError = '';
+      subscribeNet();
+      if (state) addLog('1v1 relay connected.');
+    } else if (m.state === 'closed') {
+      net.relayOpen = false;
+      if (state) addLog('1v1 relay closed.');
+    }
+    if (m.rejected) net.relayError = 'the relay rejected a packet (too large?)';
+    render();
+  }
+  function openNetRelay() {
+    if (!port) { net.relayError = 'host port unavailable'; return Promise.resolve(false); }
+    net.relayError = '';
+    return request('online').catch(function () { return null; })
+      .then(function (idn) { if (idn) net.identity = idn; return request('openRelay'); })
+      .then(function (ok) { return !!ok; })
+      .catch(function (e) {
+        net.relayError = e.message;
+        if (state) addLog('1v1 relay unavailable: ' + e.message + ' (in the real client this needs sign-in/room access; the dev harness simulates it).');
+        render();
+        return false;
+      });
+  }
+  function stopInvitePoll() {
+    if (net.pollTimer) { clearInterval(net.pollTimer); net.pollTimer = null; }
+  }
+  function startInvitePoll() {
+    stopInvitePoll();
+    net.pollTimer = setInterval(function () {
+      if (!net.inviteId) { stopInvitePoll(); return; }
+      request('pollInvite', { inviteId: net.inviteId }).then(function (ans) {
+        if (ans && typeof ans === 'object') {
+          net.answerPayload = ans;
+          stopInvitePoll();
+          if (state) addLog('Opponent joined as Player ' + (ans.side || 2) + '. Opening relay…');
+          openNetRelay();
+          render();
+        }
+      }).catch(function () { /* keep polling */ });
+    }, 2500);
+  }
+  function doHostInvite() {
+    if (!net.capable) { commit('Room network not offered by this host build.'); return; }
+    net.role = 'host';
+    setLocalSide(1, true);
+    commit('Creating 1v1 invitation as Player 1…');
+    request('invite', { info: { side: 2, by: net.peerId, v: 1 } }).then(function (res) {
+      net.inviteId = res && res.id;
+      net.inviteUrl = (res && res.url) || '';
+      addLog(net.inviteUrl ? 'Invitation ready — send the link to Player 2.' : 'Invitation created (no URL returned).');
+      startInvitePoll();
+      render();
+    }).catch(function (e) {
+      net.relayError = e.message;
+      addLog('Invite failed: ' + e.message + ' (the real client needs sign-in/room access).');
+      render();
+    });
+  }
+  function initNet(data) {
+    net.capable = !!(data && data.capabilities && (data.capabilities.rooms || data.capabilities.rtc));
+    net.identity = (data && data.identity) || null;
+    net.peerId = netPeerId();
+    var inv = data && data.invitation;
+    if (inv && inv.info) {
+      net.role = 'guest';
+      net.inviteId = inv.id;
+      var side = inv.info.side === 1 ? 1 : 2;
+      setLocalSide(side, true);
+      addLog('Joining 1v1 game as Player ' + side + ' (host invitation)…');
+      request('answerInvite', { inviteId: inv.id, code: { side: side, peer: net.peerId, v: 1 } })
+        .then(function () { return request('claimInvite', { inviteId: inv.id }); })
+        .then(function () { return openNetRelay(); })
+        .catch(function (e) {
+          net.relayError = e.message;
+          addLog('Join failed: ' + e.message);
+          render();
+        });
+      return;
+    }
+    var savedSide = 0;
+    try { savedSide = parseInt(sessionStorage.getItem('n5-local-side') || '0', 10) || 0; }
+    catch (e) { savedSide = 0; }
+    if (!savedSide && data && data.saved && data.saved['n5-local-side'] != null) {
+      savedSide = parseInt(data.saved['n5-local-side'], 10) || 0;
+    }
+    if (savedSide === 1 || savedSide === 2) setLocalSide(savedSide, true);
+  }
+  function netState() {
+    return {
+      capable: net.capable, role: net.role, localSide: net.localSide,
+      peerId: net.peerId, relayOpen: net.relayOpen, peer: net.peer,
+      inviteUrl: net.inviteUrl, peerConflict: net.peerConflict,
+      lastRevByOrigin: JSON.parse(JSON.stringify(net.lastRevByOrigin)),
+    };
+  }
+  function duelHtml() {
+    function sideBtn(n, label) {
+      return '<button type="button" data-action="side:' + n + '" style="border:1px solid #475569;border-radius:6px;padding:3px 10px;cursor:pointer;' +
+        (net.localSide === n ? 'background:#155e75;color:#fff;font-weight:700' : 'background:#1e293b;color:#cbd5e1') + '">' + label + '</button>';
+    }
+    function netBtn(action, label) {
+      return '<button type="button" data-action="' + action + '"' + (net.capable ? '' : ' disabled') +
+        ' style="border:1px solid #475569;border-radius:6px;padding:3px 10px;cursor:pointer;background:#1e293b;color:#cbd5e1">' + label + '</button>';
+    }
+    var status;
+    if (!net.capable) status = 'Room network not offered by this host build — local hotseat play with the Referee viewpoint.';
+    else if (net.relayOpen) status = 'Relay open.' + (net.peer ? ' Opponent connected as Player ' + (net.peer.side || '?') + '.' : ' Waiting for opponent…');
+    else if (net.inviteUrl) status = 'Invitation created — waiting for your opponent to join…';
+    else status = 'Not connected. Host a game (you get a join link), or join via an invite link.';
+    if (net.relayError) status += ' Last relay error: ' + net.relayError;
+    var out = '<div style="background:rgba(2,6,23,.85);border:1px solid #334155;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:13px;color:#cbd5e1">' +
+      '<strong style="color:#e2e8f0">1v1 room play</strong> ' +
+      sideBtn(1, 'Play as P1') + ' ' + sideBtn(2, 'Play as P2') + ' ' + sideBtn(0, 'Hotseat / Referee') + ' ' +
+      netBtn('net-host', 'Host game — P1 + invite link') + ' ' +
+      netBtn('net-open', 'Open relay') + ' ' +
+      netBtn('net-close', 'Close relay') +
+      '<div style="color:#94a3b8;font-size:12px;margin-top:4px">' + esc(status) +
+      (net.localSide ? ' Your viewpoint is locked to the P' + net.localSide + ' view (fog of war on).' : '') + '</div>';
+    if (net.inviteUrl) {
+      out += '<div style="margin-top:4px"><span style="color:#94a3b8;font-size:12px">Send this join link to your opponent (they open it in Ironfield):</span><br>' +
+        '<input readonly value="' + esc(net.inviteUrl) + '" style="width:88%;background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:6px;padding:4px 8px" onclick="this.select()"> ' +
+        '<button type="button" data-action="net-cancel" style="border:1px solid #475569;border-radius:6px;padding:3px 10px;cursor:pointer;background:#1e293b;color:#fca5a5">Cancel invite</button></div>';
+    }
+    if (net.peerConflict) {
+      out += '<div style="color:#fca5a5;font-size:12px;margin-top:4px">Both players claim seat P' + net.localSide + ' — one of you switch seats above.</div>';
+    }
+    out += '<div style="color:#64748b;font-size:11px;margin-top:4px">Full-state snapshots sync over the room relay on every change; the host sends the opening state. Clocks and Map Saver slots stay per-device. Both players need the same signed build.</div></div>';
+    return out;
+  }
+
   function tableRowFor(table, die) {
     for (var i = 0; i < table.length; i++) {
       if (die >= table[i][0] && die <= table[i][1]) return table[i];
@@ -1385,7 +1681,7 @@
       '<button type="button" data-action="view-2d"' + (view === '2d' ? ' style="background:#facc15"' : '') + '>2D table</button>' +
       '<button type="button" data-action="view-models">Models &amp; armies</button>' +
       (collectionIndex ? '<span style="color:#64748b;font-size:12px">library: ' + collectionIndex.models.length + ' models</span>' : '') + '</div>' +
-      hexMenuHtml() + toolsHtml() +
+      hexMenuHtml() + toolsHtml() + duelHtml() +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:6px 0">' +
       mapControlsHtml() + hudHtml() + '</div>' +
       '<div style="margin:6px 0;color:#cbd5e1;font-size:13px">' +
@@ -1582,8 +1878,40 @@
       return;
     }
     if (action.indexOf('fogview:') === 0) {
-      setFogView(action.slice(8));
+      if (!trySetFogView(action.slice(8))) {
+        commit('Viewpoint is locked to your seat (P' + net.localSide + ' view) in 1v1 play.');
+        return;
+      }
       render();
+      return;
+    }
+    if (action.indexOf('side:') === 0) {
+      var seat = Math.round(num(action.slice(5), 0));
+      setLocalSide(seat, false);
+      commit(seat ? ('You are Player ' + seat + ' — fog viewpoint locked to your seat.')
+                  : 'Hotseat/referee mode: viewpoint unlocked.');
+      return;
+    }
+    if (action === 'net-host') { doHostInvite(); return; }
+    if (action === 'net-cancel') {
+      stopInvitePoll();
+      var cancelId = net.inviteId;
+      net.inviteId = null; net.inviteUrl = '';
+      if (cancelId) request('cancelInvite', { inviteId: cancelId }).catch(function () {});
+      commit('Invitation cancelled.');
+      return;
+    }
+    if (action === 'net-open') {
+      openNetRelay();
+      commit('Opening 1v1 relay… (in the real client this needs sign-in/room access; the dev harness simulates it).');
+      return;
+    }
+    if (action === 'net-close') {
+      stopInvitePoll();
+      if (net.helloTimer) { clearInterval(net.helloTimer); net.helloTimer = null; }
+      request('closeRelay').catch(function () {});
+      net.relayOpen = false;
+      commit('1v1 relay closed.');
       return;
     }
     if (action.indexOf('token:') === 0 && sel) {
@@ -3269,6 +3597,8 @@
     port = p;
     port.onmessage = function (ev) {
       var m = ev.data || {};
+      if (m.kind === 'relay') { handleRelayEvent(m); return; }
+      if (m.kind === 'identity') { net.identity = m.identity; return; }
       if (m.id && pending[m.id]) {
         var slot = pending[m.id];
         delete pending[m.id];
@@ -3283,6 +3613,7 @@
       dataError = e.message;
     }
     state = loadState(data.saved);
+    initNet(data);
     if (dataError) addLog('Data part could not be decoded: ' + dataError);
     render();
   }
@@ -3348,5 +3679,14 @@
     revealGuestUnit: revealGuestUnit,
     hasInfiltration: hasInfiltration,
     hasImpersonation: hasImpersonation,
+    setLocalSide: setLocalSide,
+    getLocalSide: getLocalSide,
+    trySetFogView: trySetFogView,
+    chunkString: chunkString,
+    buildSnapPackets: buildSnapPackets,
+    assembleSnapData: assembleSnapData,
+    netReceivePacket: netReceivePacket,
+    applyRemoteSnapshot: applyRemoteSnapshot,
+    netState: netState,
   };
 })();

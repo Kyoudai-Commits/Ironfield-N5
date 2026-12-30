@@ -226,3 +226,148 @@ describe('adapter Discover passthrough (engine skills.discoverSpec)', () => {
     assert.equal(allowed.ok, true);
   });
 });
+
+describe('1v1 net protocol (guest init + relay sync)', () => {
+  const handlers = {};
+  const sb3 = {
+    console, structuredClone, atob, btoa, TextEncoder, TextDecoder, URL, fetch,
+    setTimeout, clearTimeout, setInterval, clearInterval, Promise, Math, JSON, Object, Array, String, Number, Map, Set,
+  };
+  sb3.window = sb3;
+  sb3.globalThis = sb3;
+  sb3.document = { getElementById: () => null, createElement: () => { throw new Error('no canvas'); }, addEventListener: () => {} };
+  sb3.addEventListener = (t, fn) => { handlers[t] = fn; };
+  sb3.removeEventListener = () => {};
+  sb3.requestAnimationFrame = () => 0;
+  sb3.cancelAnimationFrame = () => {};
+  vm.createContext(sb3);
+  vm.runInContext(readFileSync(join(ROOT, 'src/guest/entry.js'), 'utf8'), sb3);
+  const G3 = sb3.window.__ironfieldN5;
+  const sent = [];
+  const fakePort = {
+    postMessage(m) {
+      sent.push(m);
+      if (m && m.id && this.onmessage) {
+        const id = m.id;
+        setTimeout(() => this.onmessage({ data: { id, ok: true, value: true } }), 0);
+      }
+    },
+    onmessage: null,
+  };
+  const initData = {
+    format: 'ironfield-n5-data/1', files: {},
+  };
+  const initPromise = (async () => {
+    handlers['message']({
+      source: undefined,
+      data: {
+        kind: 'ironfield:init', version: 1,
+        data: new TextEncoder().encode(JSON.stringify(initData)).buffer,
+        capabilities: { rooms: true, rtc: true },
+        identity: { name: 'Tester', active: true },
+        saved: {},
+      },
+      ports: [fakePort],
+    });
+    await new Promise((r) => setTimeout(r, 80));
+  })();
+
+  test('init wires net capability and a peer id', async () => {
+    await initPromise;
+    const ns = G3.netState();
+    assert.equal(ns.capable, true);
+    assert.ok(ns.peerId.startsWith('p'));
+    assert.ok(G3.getState(), 'state loaded');
+  });
+
+  test('chunkString splits and rejoins losslessly', () => {
+    const big = 'abcdefghij'.repeat(500);
+    const parts = G3.chunkString(big, 1024);
+    assert.equal(parts.join(''), big);
+    assert.ok(parts.every((c) => c.length <= 1024));
+    assert.equal(G3.assembleSnapData({ 0: 'ab', 1: 'cd' }, 2), 'abcd');
+    assert.equal(G3.assembleSnapData({ 1: 'cd' }, 2), null);
+  });
+
+  test('buildSnapPackets strips per-device clock/saves and chunks large states', () => {
+    const big = G3.defaultState();
+    big.units[0].name = 'x'.repeat(90000);
+    big.clock.p1 = 5;
+    big.saves = { layout: { a: 1 } };
+    const packets = G3.buildSnapPackets(big, 'peerX', 12345);
+    assert.ok(packets.length > 2, 'chunked: ' + packets.length);
+    assert.ok(packets.every((p) => p.data.length <= 30000));
+    const joined = G3.assembleSnapData(Object.fromEntries(packets.map((p) => [p.part, p.data])), packets.length);
+    const parsed = JSON.parse(joined);
+    assert.equal(parsed.rev, 12345);
+    assert.equal(parsed.state.clock, undefined);
+    assert.equal(parsed.state.saves, undefined);
+    assert.equal(parsed.state.units[0].name.length, 90000);
+  });
+
+  test('seat locks the fog viewpoint', async () => {
+    await initPromise;
+    G3.setLocalSide(1, true);
+    assert.equal(G3.getLocalSide(), 1);
+    assert.equal(G3.getFogView(), '1');
+    assert.equal(G3.trySetFogView('ref'), false);
+    assert.equal(G3.getFogView(), '1');
+    assert.equal(G3.identityHiddenFor(G3.getFogView(), 2, true), true);
+    G3.setLocalSide(0, true);
+    assert.equal(G3.getFogView(), 'ref');
+    assert.equal(G3.trySetFogView('2'), true);
+    G3.setFogView('ref');
+  });
+
+  test('relay snapshot applies remotely, preserves local clock/saves, does not rebroadcast', async () => {
+    await initPromise;
+    const st = G3.getState();
+    st.clock.p1 = 777;
+    st.saves = { mine: { keep: true } };
+    // open relay -> guest subscribes + hellos (captured on the fake port)
+    fakePort.onmessage({ data: { kind: 'relay', state: 'open' } });
+    await new Promise((r) => setTimeout(r, 30));
+    assert.equal(G3.netState().relayOpen, true);
+    const sentBefore = sent.length;
+    const remote = JSON.parse(JSON.stringify(st));
+    remote.score = { '1': 7, '2': 3 };
+    remote.units[0].x = 41;
+    const packets = G3.buildSnapPackets(remote, 'peerX', Date.now() + 100000);
+    for (const p of packets) {
+      fakePort.onmessage({ data: { kind: 'relay', packet: ['send', 'n5state', p] } });
+    }
+    const after = G3.getState();
+    assert.equal(after.score['1'], 7);
+    assert.equal(after.score['2'], 3);
+    assert.equal(after.units[0].x, 41);
+    assert.equal(after.clock.p1, 777, 'local clock preserved');
+    assert.ok(after.saves && after.saves.mine, 'local saves preserved');
+    await new Promise((r) => setTimeout(r, 450)); // broadcast debounce window
+    const rebroadcast = sent.slice(sentBefore).filter((m) => m.packet && m.packet[0] === 'send' && m.packet[1] === 'n5state');
+    assert.equal(rebroadcast.length, 0, 'applying a remote snapshot must not echo it back');
+  });
+
+  test('stale snapshot rev is rejected', async () => {
+    await initPromise;
+    const st = G3.getState();
+    const remote = JSON.parse(JSON.stringify(st));
+    remote.score = { '1': 99, '2': 99 };
+    const stale = G3.buildSnapPackets(remote, 'peerX', 1);
+    for (const p of stale) {
+      fakePort.onmessage({ data: { kind: 'relay', packet: ['send', 'n5state', p] } });
+    }
+    assert.notEqual(G3.getState().score['1'], 99);
+  });
+
+  test('own-origin packets are ignored', async () => {
+    await initPromise;
+    const st = G3.getState();
+    const remote = JSON.parse(JSON.stringify(st));
+    remote.score = { '1': 55, '2': 55 };
+    const own = G3.buildSnapPackets(remote, G3.netState().peerId, Date.now() + 200000);
+    for (const p of own) {
+      fakePort.onmessage({ data: { kind: 'relay', packet: ['send', 'n5state', p] } });
+    }
+    assert.notEqual(G3.getState().score['1'], 55);
+  });
+});

@@ -119,7 +119,16 @@ markers as unidentified `?` pieces to the opponent; reveals happen
 via the rules-engine **Discover** (WIP roll, Sensor retry for
 Hidden Deployment, IMP-1→IMP-2 downgrade) or automatically when a
 marker declares a move/shot, and Infiltrators show their extended
-deployment strip when selected. Files
+deployment strip when selected. The guest also speaks the
+client's 1v1 room protocol (`room-network` was always declared):
+**Host game** issues an invite link, the opponent joins as P2 from
+the link, and full-state snapshots sync over the room relay
+(`ironfield/duel/17/qa-<hash>/` pub/sub topics, chunked under the
+48 KB frame cap) on every change. Your seat locks the fog
+viewpoint to your own view — no referee peek in 1v1. Clocks and
+Map Saver slots stay per-device. The dev harness simulates the
+whole flow between two tabs (BroadcastChannel relay), so the
+two-client game is testable locally today. Files
 never leave the device — the host asks permission and transfers buffers
 (`read`) only. The root community table's built-in Local collection
 (see repo-root README) remains the works-today path until Ironfield

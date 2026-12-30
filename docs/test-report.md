@@ -818,3 +818,54 @@ tests 51/51 (11 new: fog matrix/viewpoints, reveal, infiltration
 detection, and live adapter Discover integration incl. Sensor-only
 Hidden Deployment and IMP-1 layer mapping). Harness HTTP 200.
 Still unsigned.
+
+## 2026-12-29 — True 1v1: room seats, relay state sync, locked fog viewpoint
+
+User: spatial fog inappropriate, but the game is meant to be 1v1.
+Reverse-engineered the alpha.42 extension room bridge (Ok/uR/Hk in
+Zk): guest ops identity/online/invite/pollInvite/cancelInvite/
+answerInvite/claimInvite/openRelay/relay/closeRelay; relay is a
+ticket-authenticated WebSocket pub/sub on
+`ironfield/duel/17/qa-<descriptor-hash>/` with packets
+["sub"|"off"|"send", topic, payload], 48,000-char frame cap,
+delivered to the guest port as {kind:'relay', packet:[...]};
+identity + capabilities (rooms/rtc) arrive in ironfield:init;
+joiners receive {id, info} as init.invitation. Invite flow: host
+invite{info} -> {id, url playironfield.com/join.html#...}; joiner
+answerInvite+claimInvite; host pollInvite returns the answer
+payload; both openRelay (after online/presence).
+
+Guest implementation:
+- Seats: localSide (0 hotseat / 1 / 2) from invitation info, else
+  per-tab session storage, else persisted scoped-store seat, else
+  manual selector in the new 1v1 panel. Setting a seat locks
+  fogView to that seat; fogview switches are refused while seated.
+- Sync: every commit (via persist()) broadcasts a full-state
+  snapshot over topic n5state, chunked at 30K chars/packet under
+  the 48K frame cap, tagged {origin, rev:timestamp, part, parts};
+  receiver reassembles and applies only newer revs from that
+  origin, suppressing echo. Hello/need-state handshake on topic
+  n5hello: host sends the opening state when the joiner appears;
+  joiner retries hello until first snapshot. Clock seconds and
+  Map Saver slots are excluded (per-device).
+- UI: 1v1 panel (seat buttons, Host game + invite link display +
+  2.5s poll, Open/Close relay, connection/peer/conflict status).
+
+Harness: simulates the full bridge (all ops above) with the relay
+over BroadcastChannel — open the invite link in a second tab and
+it joins as P2 with live sync; init now carries rooms/rtc
+capabilities + identity + invitation.
+
+Verification: node --check OK; build guest 912,558 B, data
+unchanged; validator PASS (unsigned warning); tests 58/58
+(7 new: simulated ironfield:init, chunking, packet
+clock/saves exclusion, seat viewpoint lock, remote snapshot
+apply with local clock/saves preserved and no rebroadcast,
+stale-rev and own-origin rejection). Harness HTTP 200.
+
+Honest limits: sync is last-writer-wins full snapshots (fine for
+turn-based play; simultaneous edits overwrite); fog remains
+rendering-enforced (state contains truth — same trust model as
+TTS); relay needs the real client's sign-in/room (openRelay)
+which the unsigned build cannot exercise until Ironfield signs
+this exact build; clocks tick per-device.

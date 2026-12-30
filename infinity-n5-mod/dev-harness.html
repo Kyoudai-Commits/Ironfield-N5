@@ -32,6 +32,27 @@
   function persistSaved(obj) {
     try { localStorage.setItem(SAVED_KEY, JSON.stringify(obj)); } catch (e) { /* private mode */ }
   }
+
+  // --- Simulated 1v1 room service -------------------------------------
+  // Mirrors the real client's Ok/uR bridge ops (identity/online/invite/
+  // pollInvite/answerInvite/claimInvite/cancelInvite/openRelay/relay/
+  // closeRelay). Relay packets travel over a BroadcastChannel, so two
+  // harness tabs/windows act as the two clients of a 1v1 game: tab A
+  // hosts (guest "Host game" -> invite link), tab B opens the link
+  // (?join=<id>) and joins as P2. Invites live in localStorage.
+  function readInvite(id) {
+    try { var r = localStorage.getItem('n5harness-invite-' + id); return r ? JSON.parse(r) : null; }
+    catch (e) { return null; }
+  }
+  function writeInvite(id, rec) {
+    try { localStorage.setItem('n5harness-invite-' + id, JSON.stringify(rec)); } catch (e) { /* private mode */ }
+  }
+  function currentInvite() {
+    var q = new URLSearchParams(location.search).get('join');
+    if (!q) return null;
+    var rec = readInvite(q);
+    return rec ? { id: q, info: rec.info || {} } : null;
+  }
   function say(txt) { statusEl.textContent = txt; }
 
   // --- Simulated host local-collections service (pick/discover/read/...) ---
@@ -109,6 +130,10 @@
       // #mount at load), then speak the real client protocol.
       win.eval(scriptText);
       var ch = new MessageChannel();
+      var bc = ('BroadcastChannel' in window) ? new BroadcastChannel('ironfield-n5-duel-test') : null;
+      if (bc) bc.onmessage = function (ev) {
+        if (ev.data && ev.data.packet) ch.port2.postMessage({ kind: 'relay', packet: ev.data.packet });
+      };
       var started = new Date().toLocaleTimeString();
       ch.port2.onmessage = function (ev) {
         var m = ev.data || {};
@@ -137,6 +162,39 @@
           }).catch(function (e) {
             ch.port2.postMessage({ id: m.id, ok: false, error: e.message });
           });
+        } else if (m.op === 'identity' || m.op === 'online') {
+          ch.port2.postMessage({ id: m.id, ok: true, value: { name: 'Dev Player', active: true } });
+        } else if (m.op === 'openRelay') {
+          setTimeout(function () { ch.port2.postMessage({ kind: 'relay', state: 'open' }); }, 30);
+          ch.port2.postMessage({ id: m.id, ok: true, value: true });
+          say('Host: 1v1 relay opening (simulated).');
+        } else if (m.op === 'closeRelay') {
+          ch.port2.postMessage({ kind: 'relay', state: 'closed' });
+          ch.port2.postMessage({ id: m.id, ok: true, value: true });
+        } else if (m.op === 'relay') {
+          if (m.packet && m.packet[0] === 'send' && bc) bc.postMessage({ packet: m.packet });
+          ch.port2.postMessage({ id: m.id, ok: true, value: true });
+        } else if (m.kind === 'send' && m.op === 'relay') {
+          if (m.packet && m.packet[0] === 'send' && bc) bc.postMessage({ packet: m.packet });
+        } else if (m.op === 'invite') {
+          var invId = 'inv' + Date.now().toString(36);
+          writeInvite(invId, { info: m.info || {}, answer: null, claimed: false });
+          ch.port2.postMessage({ id: m.id, ok: true, value: { id: invId, url: location.origin + location.pathname + '?join=' + invId } });
+          say('Host: 1v1 invitation created. Open the link from the guest panel in a second tab/window to play P2.');
+        } else if (m.op === 'pollInvite') {
+          var rec1 = readInvite(m.inviteId);
+          ch.port2.postMessage({ id: m.id, ok: true, value: rec1 ? rec1.answer : null });
+        } else if (m.op === 'answerInvite') {
+          var rec2 = readInvite(m.inviteId);
+          if (rec2) { rec2.answer = m.code || null; writeInvite(m.inviteId, rec2); }
+          ch.port2.postMessage({ id: m.id, ok: true, value: true });
+        } else if (m.op === 'claimInvite') {
+          var rec3 = readInvite(m.inviteId);
+          if (rec3) { rec3.claimed = true; writeInvite(m.inviteId, rec3); }
+          ch.port2.postMessage({ id: m.id, ok: true, value: true });
+        } else if (m.op === 'cancelInvite') {
+          try { localStorage.removeItem('n5harness-invite-' + m.inviteId); } catch (e) {}
+          ch.port2.postMessage({ id: m.id, ok: true, value: true });
         } else if (m.op === 'store') {
           var saved = loadSaved();
           saved[m.key] = m.value;
@@ -152,13 +210,17 @@
       ch.port2.start();
       win.postMessage(
         { kind: 'ironfield:init', version: 1, data: dataBuf, saved: loadSaved(),
-          capabilities: { collectionMemory: true, linkedCollection: !!LIB }, game: { id: 'ironfield-n5', title: 'Infinity N5', version: '1.1.0' } },
+          capabilities: { collectionMemory: true, linkedCollection: !!LIB, rooms: true, rtc: true },
+          identity: { name: 'Dev Player', active: true },
+          invitation: currentInvite(),
+          game: { id: 'ironfield-n5', title: 'Infinity N5', version: '1.1.0' } },
         '*',
         [ch.port1]
       );
       guestReady = true;
       say('Guest started at ' + started + ' with the ironfield:init handshake. ' +
-          'This is the UNSIGNED build in a simulated host — not the real client.');
+          'This is the UNSIGNED build in a simulated host — not the real client. ' +
+          '1v1 test: in the guest use "Host game", then open the invite link in a second tab/window (it joins as P2 and syncs over a BroadcastChannel relay).');
     }).catch(function (e) {
       say('Dev harness failed: ' + e.message +
           '\nRebuild first: python3 scripts/build.py, and serve over http (not file://).');
