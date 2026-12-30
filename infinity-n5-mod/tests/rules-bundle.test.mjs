@@ -134,6 +134,43 @@ describe('rules adapter (guest model <-> rules model)', () => {
     assert.notEqual(A.moveError(attacker, 30, 10, [attacker, target], [], WEAPONS), '');
     assert.equal(A.moveError(attacker, 12, 10, [attacker, target], [], WEAPONS), '');
   });
+
+  test('imported traits/effects round-trip into engine units', () => {
+    const prof = A.fromRulesUnit({
+      name: 'T', en: 'T', bs: 12, cc: 12, ph: 12, wip: 12, arm: 1, bts: 3,
+      mov: 4, mov2: 4, s: 2, hp: 2, maxhp: 2, weapon: 'combi',
+      states: ['targeted'], msv: 3, visor360: true, attribute: 'STR',
+      nwi: true, immunities: ['Shock'], cube: true,
+    }, 1);
+    assert.equal(prof.traits.msv, 3);
+    assert.equal(prof.traits.attribute, 'STR');
+    assert.deepEqual([...prof.effects], ['targeted']);
+    const ru = A.toRulesUnit({
+      id: 'x', side: 1, name: 'T', x: 0, y: 0, hp: 2, maxHp: 2,
+      weapon: 'Combi Rifle', facing: 0, traits: prof.traits,
+      effects: ['stunned', 'targeted'],
+      states: { prone: false, camo: false, unconscious: false, dead: false },
+    }, WEAPONS);
+    assert.equal(ru.msv, 3);
+    assert.equal(ru.attribute, 'STR');
+    assert.ok(ru.states.includes('stunned'));
+    assert.ok(ru.states.includes('targeted'));
+    assert.equal(A.terrainFor([attacker], [], WEAPONS).units.length, 1);
+  });
+
+  test('attack diagnostics report resolution-time measurement facts', () => {
+    const open = A.attack(attacker, target, [attacker, target], [], WEAPONS, () => 0.5);
+    assert.equal(open.ok, true);
+    assert.ok(Math.abs(open.diagnostics.distance - (4 - 25 / 25.4)) < 1e-6);
+    assert.equal(open.diagnostics.visible, true);
+    assert.equal(open.diagnostics.front, true);
+    assert.equal(open.diagnostics.cover, false);
+    assert.equal(open.diagnostics.rangeMod, 3);
+    const wall = [{ id: 'w', kind: 'building', x: 12, y: 10, w: 1, h: 8, height: Infinity }];
+    const blocked = A.attack(attacker, target, [attacker, target], wall, WEAPONS, () => 0.5);
+    assert.equal(blocked.can, false);
+    assert.equal(blocked.diagnostics.visible, false);
+  });
 });
 
 describe('official army catalogs + army-code import', () => {

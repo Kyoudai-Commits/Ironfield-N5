@@ -114,6 +114,7 @@
       unsupported: [], points: null, swc: null, combatGroup: null,
       lieutenant: false, en: '', trooperType: '',
       states: { prone: false, camo: false, unconscious: false, dead: false },
+      effects: [], traits: {},
     };
   }
   function defaultState() {
@@ -132,6 +133,40 @@
       lastDice: [],
       log: ['Table ready. Click a token to select it, then click the board to move it.'],
     };
+  }
+  function hasSurvival(u) {
+    var t = (u && u.traits) || {};
+    var e = (u && u.effects) || [];
+    return !!(t.nwi || t.dogged || e.indexOf('nwi') >= 0 || e.indexOf('dogged') >= 0);
+  }
+  function syncHealthFromHp(u) {
+    if (!u) return u;
+    u.maxHp = Math.max(1, Math.round(num(u.maxHp, 1)));
+    u.hp = clamp(Math.round(num(u.hp, 1)), -1, u.maxHp);
+    if (u.hp <= -1) { u.hp = -1; u.states.dead = true; u.states.unconscious = false; }
+    else if (u.hp === 0) {
+      if (hasSurvival(u)) { u.states.unconscious = false; u.states.dead = false; }
+      else { u.states.unconscious = true; u.states.dead = false; }
+    } else { u.states.unconscious = false; u.states.dead = false; }
+    return u;
+  }
+  function traitSummary(u) {
+    var t = (u && u.traits) || {};
+    var bits = [];
+    if (t.msv) bits.push('MSV L' + t.msv);
+    if (t.visor360) bits.push('360° Visor');
+    if (t.sixthSense) bits.push('Sixth Sense');
+    if (t.marksmanship) bits.push('Marksmanship');
+    if (t.mim) bits.push('Mimetism ' + t.mim);
+    if (t.albedo) bits.push('Albedo ' + t.albedo);
+    if (t.cube) bits.push('Cube');
+    if (t.nwi) bits.push('NWI');
+    if (t.dogged) bits.push('Dogged');
+    if (t.attribute) bits.push(String(t.attribute));
+    if (t.immunities && t.immunities.length) bits.push('Immunity: ' + t.immunities.join('/'));
+    if (t.sensor) bits.push('Sensor');
+    if (t.biometricVisor) bits.push('Biometric Visor');
+    return bits.join(' · ');
   }
   function normalizeState(s) {
     var d = defaultState();
@@ -170,9 +205,12 @@
       var st = u.states || {};
       base.states = { prone: !!st.prone, camo: !!st.camo,
                       unconscious: !!st.unconscious, dead: !!st.dead };
-      // Rules health ladder: 0 hp = Unconscious, -1 hp = Dead.
-      if (base.hp <= -1) base.states.dead = true;
-      else if (base.hp <= 0) base.states.unconscious = true;
+      base.effects = Array.isArray(u.effects) ? u.effects.map(String).filter(Boolean).slice(0, 16) : [];
+      base.traits = (u.traits && typeof u.traits === 'object' && !Array.isArray(u.traits)) ? u.traits : {};
+      // Rules health ladder: 0 hp = Unconscious, -1 hp = Dead. Manual
+      // overrides saved at positive HP are preserved across reloads.
+      if (base.hp <= -1) { base.states.dead = true; base.states.unconscious = false; }
+      else if (base.hp <= 0 && !hasSurvival(base)) base.states.unconscious = true;
       return base;
     });
     if (!s.units.length) s.units = d.units;
@@ -268,10 +306,14 @@
       var outline = u.id === state.selectedId ? 'outline:3px solid #facc15;' : '';
       var dim = u.states.dead ? 'opacity:.35;' : '';
       var prone = u.states.prone ? 'transform:translate(-50%,-50%) rotate(90deg);' : 'transform:translate(-50%,-50%);';
-      return '<button type="button" data-unit="' + esc(u.id) + '" title="' + esc(u.name) + '" style="position:absolute;left:' +
+      var fxCount = (u.effects || []).length;
+      var titleText = u.name + (u.states.camo ? ' · Camo' : '') + (u.states.unconscious ? ' · Unconscious' : '') +
+        (fxCount ? ' · ' + (u.effects || []).join(', ') : '');
+      return '<button type="button" data-unit="' + esc(u.id) + '" title="' + esc(titleText) + '" style="position:absolute;left:' +
         left + '%;top:' + top + '%;width:6%;aspect-ratio:1;border-radius:50%;border:2px solid #fff;color:#fff;font-weight:700;font-size:11px;cursor:pointer;' +
         outline + dim + prone + 'background:' + bg + '">' + esc(initials(u.name)) +
         (u.orders ? '<span style="position:absolute;top:-4px;right:-4px;background:#facc15;color:#111;border-radius:8px;padding:0 4px;font-size:10px">' + u.orders + '</span>' : '') +
+        (fxCount ? '<span style="position:absolute;bottom:-4px;left:-4px;background:#f59e0b;color:#111;border-radius:9999px;padding:0 4px;font-size:10px;font-weight:700">' + fxCount + '</span>' : '') +
         '</button>';
     }).join('');
 
@@ -311,6 +353,7 @@
         return '';
       }
       var cardDetail = weaponDetail(sel);
+      var traitsText = traitSummary(sel);
       var cardHtml =
         '<div style="border:2px solid ' + (sel.side === 2 ? '#f87171' : '#60a5fa') +
         ';border-radius:8px;padding:8px;margin-top:8px;background:rgba(15,23,42,.55)">' +
@@ -332,7 +375,12 @@
             (sel.officialAbilities.length > 14 ? ' …' : '') + '</span><br>' : '') +
         (sel.unsupported && sel.unsupported.length
           ? '<span style="color:#f59e0b">' + sel.unsupported.length + ' unsupported feature(s) — see log</span><br>' : '') +
+        (traitsText ? '<span style="color:#93c5fd">' + esc(traitsText) + '</span><br>' : '') +
         '</div>';
+      var effectsHtml = (sel.effects && sel.effects.length)
+        ? '<br>Effects: ' + sel.effects.map(function (e) {
+            return '<button type="button" data-action="clear-effect:' + esc(e) + '" title="Clear manually when Reset/Dodge/States Phase applies" style="margin:2px;background:#7c2d12;color:#fff;border-radius:9999px;padding:1px 7px">' + esc(e) + ' ×</button>';
+          }).join(' ') : '';
       selHtml = cardHtml +
         '<div style="border:1px solid #475569;border-radius:8px;padding:8px;margin-top:8px">' +
         '<strong>Selected:</strong> <input id="n5-sel-name" value="' + esc(sel.name) + '" style="width:38%">' +
@@ -347,7 +395,7 @@
         'HP: <button type="button" data-action="hp-dec">−</button> <strong>' + sel.hp + '/' + sel.maxHp + '</strong> ' +
         '<button type="button" data-action="hp-inc">+</button><br>' +
         toggleBtn('prone', 'Prone') + toggleBtn('camo', 'Camo') +
-        toggleBtn('unconscious', 'Unconscious') + toggleBtn('dead', 'Dead') +
+        toggleBtn('unconscious', 'Unconscious') + toggleBtn('dead', 'Dead') + effectsHtml +
         ' <button type="button" data-action="remove-unit">Remove</button><br>' +
         'Shoot: <select id="n5-attack-target">' + targetOpts + '</select> ' +
         '<button type="button" data-action="attack" ' +
@@ -423,6 +471,24 @@
     return null;
   }
   function spendOrder(u) { if (u && u.orders > 0) u.orders -= 1; }
+  function fmtMod(n) { return n > 0 ? ('+' + n) : String(n); }
+  function attackBreakdown(out) {
+    var d = (out && out.diagnostics) || null;
+    var spec = (out && out.spec) || {};
+    var bits = [];
+    if (d && d.distance != null) bits.push(r1(d.distance) + '″ edge');
+    if (d && d.rangeMod != null) bits.push(fmtMod(d.rangeMod) + ' range');
+    if (d) {
+      if (d.visible === true) bits.push(d.partial ? 'partial LoF' : 'clear LoF');
+      else if (d.visible === false) bits.push('no LoF');
+      if (d.front === true) bits.push('front');
+      else if (d.front === false) bits.push('outside front');
+    }
+    if ((d && d.cover) || spec.cov) bits.push('cover');
+    if (spec.sv != null) bits.push('SV ' + spec.sv);
+    if (d && d.mods && d.mods.length) bits.push(d.mods.map(function (m) { return m[0] + ' ' + fmtMod(m[1]); }).join(', '));
+    return bits.join(', ');
+  }
   function doAttack() {
     var sel = selectedUnit();
     var tgtEl = document.getElementById('n5-attack-target');
@@ -438,24 +504,40 @@
       commit('Rules engine error: ' + e.message);
       return;
     }
-    if (!out.ok) { commit(sel.name + ' cannot shoot ' + target.name + ': ' + out.reason); return; }
+    if (!out.ok) { var failBd = attackBreakdown(out); commit(sel.name + ' cannot shoot ' + target.name + ': ' + out.reason + (failBd ? ' [' + failBd + ']' : '') + '.'); return; }
     var res = out.result || {};
     var losses = res.losses || {};
     var wounds = losses[target.id] || 0;
     var detail = (res.details || []).filter(function (d) { return d.id === target.id; })[0];
     if (detail && detail.ad) state.lastDice = detail.ad.slice();
-    if (wounds > 0) {
-      target.hp = Math.round((target.hp || 0) - wounds);
-      if (target.hp <= -1) { target.hp = -1; target.states.dead = true; target.states.unconscious = false; }
-      else if (target.hp <= 0) { target.states.unconscious = true; }
+    var attackEffects = (res.effects && Array.isArray(res.effects[target.id]))
+      ? res.effects[target.id].map(String) : [];
+    var persistentEffects = attackEffects.filter(function (k) {
+      return ['stunned', 'targeted', 'isolated', 'immA', 'immB', 'disconnected', 'nwi', 'dogged'].indexOf(k) >= 0;
+    });
+    if (wounds > 0) target.hp = Math.round((target.hp || 0) - wounds);
+    target.effects = Array.isArray(target.effects) ? target.effects : [];
+    persistentEffects.forEach(function (k) {
+      if (target.effects.indexOf(k) < 0) target.effects.push(k);
+    });
+    if (attackEffects.indexOf('dead') >= 0) target.hp = -1;
+    if (target.hp <= 0 && hasSurvival(target) &&
+        attackEffects.indexOf('dead') < 0 && attackEffects.indexOf('shock') < 0 &&
+        attackEffects.indexOf('shockViral') < 0) {
+      var surv = (target.traits && target.traits.dogged && !target.traits.nwi) ? 'dogged' : 'nwi';
+      if (target.effects.indexOf(surv) < 0) target.effects.push(surv);
     }
+    if (target.hp <= 0) syncHealthFromHp(target);
     spendOrder(sel);
     var hits = detail && detail.incoming ? detail.incoming.hits : null;
+    var bdText = attackBreakdown(out);
+    var fxText = attackEffects.length ? ' Effects: ' + attackEffects.join(', ') + '.' : '';
     commit(sel.name + ' shoots ' + target.name + ' (target SV ' + out.spec.sv + ')' +
+      (bdText ? ' [' + bdText + ']' : '') +
       (hits != null ? ', ' + hits + ' hit(s)' : '') +
       (wounds > 0 ? ' — ' + wounds + ' wound(s); ' + target.name + ' HP ' + target.hp + '/' + target.maxHp +
         (target.states.dead ? ' (Dead)' : target.states.unconscious ? ' (Unconscious)' : '')
-        : ' — no wounds.') +
+        : ' — no wounds.') + fxText +
       (sel.orders >= 0 ? ' Orders left: ' + sel.orders + '.' : ''));
   }
   function doImportArmy() {
@@ -495,6 +577,13 @@
   function handleAction(action) {
     if (!state) return;
     var sel = selectedUnit();
+    if (action.indexOf('clear-effect:') === 0 && sel) {
+      var ek = action.slice('clear-effect:'.length);
+      sel.effects = (sel.effects || []).filter(function (e) { return e !== ek; });
+      if (sel.hp <= 0) syncHealthFromHp(sel);
+      commit(sel.name + ' effect cleared manually: ' + ek + '.');
+      return;
+    }
     switch (action) {
       case 'back':
         if (port) port.postMessage({ kind: 'back' });
@@ -539,14 +628,19 @@
         return;
       case 'order-inc': if (sel) { sel.orders += 1; commit(sel.name + ' orders: ' + sel.orders + '.'); } return;
       case 'order-dec': if (sel) { sel.orders = Math.max(0, sel.orders - 1); commit(sel.name + ' orders: ' + sel.orders + '.'); } return;
-      case 'hp-inc': if (sel) { sel.hp = clamp(sel.hp + 1, -1, sel.maxHp); if (sel.hp > 0) { sel.states.unconscious = false; sel.states.dead = false; } commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
+      case 'hp-inc': if (sel) { sel.hp = clamp(sel.hp + 1, -1, sel.maxHp); syncHealthFromHp(sel); commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
       case 'attack': doAttack(); return;
       case 'import-army': doImportArmy(); return;
-      case 'hp-dec': if (sel) { sel.hp = clamp(sel.hp - 1, 0, sel.maxHp); commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
+      case 'hp-dec': if (sel) { sel.hp = clamp(sel.hp - 1, 0, sel.maxHp); syncHealthFromHp(sel); commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
       default:
         if (action.indexOf('toggle-') === 0 && sel) {
           var key = action.slice('toggle-'.length);
-          sel.states[key] = !sel.states[key];
+          var wasOn = !!sel.states[key];
+          sel.states[key] = !wasOn;
+          if (key === 'dead') {
+            if (!wasOn) { sel.hp = -1; sel.states.unconscious = false; }
+            else if (sel.hp < 0) { sel.hp = 0; syncHealthFromHp(sel); }
+          }
           commit(sel.name + ' ' + key + ': ' + (sel.states[key] ? 'on' : 'off') + '.');
         }
         return;
@@ -581,11 +675,13 @@
           commit(sel.name + ' cannot move there: ' + moveErr);
           return;
         }
+        var moveDist = Math.hypot(toX - sel.x, toY - sel.y);
+        var moveBudget = num(sel.mov, 4) / (sel.states.prone ? 2 : 1);
         if (A) sel.facing = A.facingForMove(sel.x, sel.y, toX, toY, sel.facing);
         spendOrder(sel);
         sel.x = toX;
         sel.y = toY;
-        commit(sel.name + ' moved to (' + sel.x + ', ' + sel.y + ').');
+        commit(sel.name + ' moved ' + r1(moveDist) + '″ (budget ' + r1(moveBudget) + '″) to (' + sel.x + ', ' + sel.y + ').');
       }
       return;
     }

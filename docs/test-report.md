@@ -236,7 +236,7 @@ bundles the ESM engine to a classic `window.N5Rules` script at build
 time, `src/guest/rules-adapter.js` maps the guest unit model onto the
 engine (movement validates via `movement.validate`; shooting resolves
 via `combat.attackSpec` + `combat.resolveOrder`), and
-`tests/rules-bundle.test.mjs` guards the seam (1167 tests pass). ARO
+`tests/rules-bundle.test.mjs` guards the seam (1169 tests pass). ARO
 declaration in the guest remains manual follow-up work. Official army
 codes can now be imported in the guest (slim catalog bundle from
 `scripts/build_catalogs.py` inside the data part; 56 armies), selected
@@ -268,3 +268,22 @@ documented 4 MiB campaign-part limit (current parts: 744,082 B script /
 could not be fetched into this sandbox (host unreachable directly; only
 the binary zip is offered), so full official-checker parity still needs
 a run on a machine with the extracted kit.
+## Rules-faithful UX pass (2026-12-29, later)
+
+Implemented only enhancements that do not add pre-declaration measuring:
+the guest now logs post-move distance vs MOV budget, logs a
+post-resolution shot breakdown (edge distance, range mod, LoF/partial,
+front arc, cover, SV mods), persists resolved attack effects
+(stunned/targeted/isolated/immA/immB/disconnected/NWI/Dogged) for manual
+clearing when Reset/Dodge/States Phase applies, preserves imported
+open-information engine traits (MSV/visor/survival/immunities/attribute,
+etc.) through `rules-adapter.js`, includes stationary models as engine
+LoF blockers at resolution, and synchronises HP with
+Unconscious/Dead/survival states. No hover move preview and no pre-shot
+LoF/range inspector were added: Infinity requires Order skills to be
+declared before measurements, with movement measurement only immediately
+after declaring a Movement-label skill (Distances and Measurements p.21;
+Moving and Measuring p.27; Order Expenditure Sequence p.14). Full suite:
+1169 pass / 0 fail. Extension rebuild: guest script 753,407 B + data
+1,580,632 B; validator passes with only the unsigned-approval warning.
+

@@ -55,6 +55,41 @@
     'pt-eraser': 'symbioEraser'
   };
 
+  // Open-information profile traits understood by the rules engine. The
+  // guest preserves these from army import so resolution uses the same
+  // visibility/survival/save fields as the engine, instead of reducing
+  // every imported ability to a display label.
+  var TRAIT_KEYS = [
+    'msv', 'visor360', 'sixthSense', 'marksmanship', 'mim', 'albedo',
+    'attribute', 'type', 'cube', 'nwi', 'dogged', 'remotePresence',
+    'immunities', 'shockImmune', 'stateImmunities', 'guided', 'sensor',
+    'biometricVisor', 'totalReaction', 'martialArts', 'bsAmmo', 'ccAmmo',
+    'bsAttackBonus', 'bsAttackNegative', 'bsSaveMod', 'ccAttackBonus',
+    'ccAttackNegative', 'ccBurstBonus', 'bsBurstBonus', 'dodgeBonus',
+    'dodgePH', 'surpriseAttack', 'limitedCover', 'skillNoCover', 'noCover',
+    'hacker', 'specialist', 'impetuous', 'frenzy', 'strategos', 'number2',
+    'nco', 'tacticalAwareness', 'climbingPlus', 'superJump', 'superJumpBonus',
+    'jumpBonus', 'climbBonus', 'terrainTypes', 'terrainChoice',
+    'forwardDeployment', 'infiltration', 'parachutist', 'combatJump',
+    'hiddenDeployment', 'holomask', 'holoprojector', 'impersonation',
+    'decoy', 'minelayer', 'bangbomb', 'protheion', 'protheionMod',
+    'neurocinetics', 'neuroBurstBonus', 'counterintelligence', 'ecmGuided',
+    'ecmHacking', 'firewall', 'technorganic', 'warhorse',
+    'naturalBornWarrior', 'xVisor', 'stealth', 'camouflage', 'religious',
+    'courage', 'baggage', 'repeater', 'doctor', 'engineer', 'paramedic',
+    'medikit', 'gizmokit', 'gizmokitBurstBonus', 'gizmokitPH', 'deactivator',
+    'deactivatorReroll', 'forwardObserver', 'hackingDevice', 'hackable',
+    'nonHackable', 'armedTurret', 'isDeployable', 'noARO', 'isDecoy',
+    'holomask', 'motorcycle', 'aerial'
+  ];
+  // Engine states that can persist on the guest unit after resolution.
+  // Transient resolution effects (shock/shockViral/dead) are handled via
+  // HP/log output instead of being stored as ongoing states.
+  var PERSISTENT_EFFECTS = [
+    'stunned', 'targeted', 'isolated', 'immA', 'immB', 'disconnected',
+    'nwi', 'dogged', 'unconscious2'
+  ];
+
   function rules() { return global.N5Rules || null; }
   function available() {
     var R = rules();
@@ -182,7 +217,7 @@
     if (gs.dead) states.push('dead');
     var key = armsKeyFor(guest, weapons);
     var maxHp = Math.max(1, Math.round(num(guest.maxHp, num(guest.maxhp, 1))));
-    return {
+    var out = {
       id: String(guest.id),
       name: guest.name || '',
       x: num(guest.x, 0), y: num(guest.y, 0), z: num(guest.z, 0),
@@ -201,6 +236,14 @@
       loadout: (guest.loadout && guest.loadout.length) ? guest.loadout.slice()
         : (key ? [key] : [])
     };
+    var traits = (guest && guest.traits && typeof guest.traits === 'object') ? guest.traits : {};
+    TRAIT_KEYS.forEach(function (k) { if (traits[k] !== undefined) out[k] = traits[k]; });
+    var persistedEffects = (guest && Array.isArray(guest.effects)) ? guest.effects : [];
+    persistedEffects.forEach(function (k) {
+      k = String(k);
+      if (PERSISTENT_EFFECTS.indexOf(k) >= 0 && out.states.indexOf(k) < 0) out.states.push(k);
+    });
+    return out;
   }
 
   // IGL terrain is stored TTS-style: x/y are the piece CENTER. The rules
@@ -227,6 +270,15 @@
     return (allGuest || []).map(function (g) { return toRulesUnit(g, weapons); });
   }
 
+  // Physical terrain plus the stationary models the engine uses as LoF
+  // blockers. Used only inside attack resolution/diagnostics, never as a
+  // pre-declaration measuring aid.
+  function terrainFor(allGuest, mapTerrain, weapons) {
+    var terrain = toRulesTerrain(mapTerrain);
+    try { terrain.units = allRulesUnits(allGuest || [], weapons || []); } catch (e) { /* terrain-only fallback */ }
+    return terrain;
+  }
+
   // Rules unit -> guest unit profile (id/position/orders are assigned by
   // the caller). Keeps the imported catalog weapon defs and ability
   // labels so the unit keeps adjudicating after a reload.
@@ -234,7 +286,7 @@
     var states = Array.isArray(ru.states) ? ru.states : [];
     var aw = (ru.armyWeapons && ru.weapon && ru.armyWeapons[ru.weapon]) || null;
     var maxHp = ru.maxhp != null ? ru.maxhp : (ru.maxHp != null ? ru.maxHp : 1);
-    return {
+    var profile = {
       name: ru.en || ru.name || 'Trooper',
       en: ru.en || ru.name || '',
       trooperType: ru.type || '',
@@ -260,6 +312,13 @@
         dead: states.indexOf('dead') >= 0
       }
     };
+    var traits = {};
+    TRAIT_KEYS.forEach(function (k) { if (ru[k] !== undefined) traits[k] = ru[k]; });
+    profile.traits = traits;
+    profile.effects = states.map(String).filter(function (k) {
+      return PERSISTENT_EFFECTS.indexOf(k) >= 0;
+    });
+    return profile;
   }
 
   // Import an official army code (or infinityuniverse.com army URL).
@@ -328,12 +387,27 @@
     }
     var ra = toRulesUnit(attacker, weapons);
     var rb = toRulesUnit(target, weapons);
-    var terrain = toRulesTerrain(mapTerrain);
+    var terrain = terrainFor(allGuest, mapTerrain, weapons);
     var mode = R.combat.weaponMode(key);
     if (!mode) return { ok: false, reason: 'weapon mode unavailable: ' + key };
     var spec = R.combat.attackSpec(ra, rb, mode, terrain);
+    var diagnostics = null;
+    try {
+      var eng = R.engine || {};
+      var vis = eng.visibility ? eng.visibility(ra, rb, terrain) : null;
+      diagnostics = {
+        distance: spec.d,
+        cover: !!spec.cov,
+        rangeMod: spec.rm,
+        visible: vis ? vis.visible : null,
+        partial: vis ? vis.partial : null,
+        front: eng.front ? eng.front(ra, rb) : null,
+        mods: spec.mods || [],
+        sv: spec.sv
+      };
+    } catch (e) { diagnostics = null; }
     if (!spec.can) {
-      return { ok: false, can: false, reason: spec.reason || 'cannot attack', spec: spec, armsKey: key };
+      return { ok: false, can: false, reason: spec.reason || 'cannot attack', spec: spec, armsKey: key, diagnostics: diagnostics };
     }
     var result = R.combat.resolveOrder({
       active: ra,
@@ -346,7 +420,7 @@
       units: allRulesUnits(allGuest, weapons),
       terrain: terrain
     }, rng || Math.random);
-    return { ok: true, can: true, spec: spec, result: result, armsKey: key };
+    return { ok: true, can: true, spec: spec, result: result, armsKey: key, diagnostics: diagnostics };
   }
 
   global.N5RulesAdapter = {
@@ -360,6 +434,7 @@
     fromRulesUnit: fromRulesUnit,
     importArmyCode: importArmyCode,
     moveError: moveError,
-    attack: attack
+    attack: attack,
+    terrainFor: terrainFor
   };
 })(typeof window !== 'undefined' ? window : globalThis);
