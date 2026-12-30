@@ -12,9 +12,9 @@ PHYS = {"mass": 1, "friction": 0.5, "bounce": 0.35, "drag": 3}
 def physics(body, hull):
     return {"body": body, "hull": hull, **PHYS}
 
-def building(pid, label, x, y, d, height, wall="#6d7681"):
-    # Parts-built block: plinth, window rows (some lit), door, roof slab with
-    # parapet, rooftop box + antenna. Axis-aligned primitive detail only.
+def building(pid, label, x, y, d, height, wall="#6d7681", accent="#2e86ab"):
+    # Parts-built block: plinth, window rows (some lit), shopfront with neon
+    # sign + awning, door, roof slab with parapet, rooftop box/tank/antenna.
     w = d * 0.82
     roof_c, dark_c, lit_c = "#333c47", "#16202b", "#ffd36d"
     parts = [
@@ -32,8 +32,28 @@ def building(pid, label, x, y, d, height, wall="#6d7681"):
          "height": 0.35, "depth": w + 0.24, "colour": roof_c},
         {"kind": "box", "x": -w / 2 - 0.06, "y": height + 0.56, "z": 0, "width": 0.12,
          "height": 0.35, "depth": w + 0.24, "colour": roof_c},
-        {"kind": "box", "x": 0, "y": 0.8, "z": w / 2 + 0.03, "width": 0.7, "height": 1.3,
-         "depth": 0.06, "colour": "#232a33"},
+        {"kind": "box", "x": 0, "y": 0.8, "z": w / 2 + 0.10, "width": 0.7, "height": 1.3,
+         "depth": 0.08, "colour": "#232a33"},
+        # shopfront: dark glass segments either side of the door, framed rails
+        {"kind": "box", "x": -w * 0.27, "y": 0.72, "z": w / 2 + 0.05, "width": w * 0.4,
+         "height": 1.05, "depth": 0.1, "colour": "#1d2733"},
+        {"kind": "box", "x": w * 0.27, "y": 0.72, "z": w / 2 + 0.05, "width": w * 0.4,
+         "height": 1.05, "depth": 0.1, "colour": "#27384a"},
+        {"kind": "box", "x": 0, "y": 1.32, "z": w / 2 + 0.06, "width": w * 0.92,
+         "height": 0.12, "depth": 0.12, "colour": "#39424e"},
+        # neon sign board + bright face, above the awning
+        {"kind": "box", "x": 0, "y": 1.78, "z": w / 2 + 0.09, "width": w * 0.66,
+         "height": 0.42, "depth": 0.1, "colour": accent},
+        # awning canopy + front trim + support poles
+        {"kind": "box", "x": 0, "y": 1.48, "z": w / 2 + 0.5, "width": w * 0.78,
+         "height": 0.07, "depth": 1.0, "colour": accent},
+        {"kind": "cylinder", "x": -w * 0.36, "y": 0.74, "z": w / 2 + 0.92, "width": 0.07,
+         "height": 1.48, "depth": 0.07, "colour": "#2b3a46"},
+        {"kind": "cylinder", "x": w * 0.36, "y": 0.74, "z": w / 2 + 0.92, "width": 0.07,
+         "height": 1.48, "depth": 0.07, "colour": "#2b3a46"},
+        # rooftop water tank + cap, second vent box, side drainpipe
+        {"kind": "cylinder", "x": -w * 0.28, "y": height + 1.05, "z": -w * 0.22,
+         "width": 0.85, "height": 0.9, "depth": 0.85, "colour": "#6b7683"},
         {"kind": "box", "x": w * 0.22, "y": height + 0.69, "z": -w * 0.2, "width": 0.9,
          "height": 0.6, "depth": 0.9, "colour": "#454e59"},
         {"kind": "cylinder", "x": -w * 0.25, "y": height + 1.05, "z": w * 0.15, "width": 0.08,
@@ -43,16 +63,17 @@ def building(pid, label, x, y, d, height, wall="#6d7681"):
         for ci, cx in enumerate((-w / 4, 0, w / 4)):
             parts.append({"kind": "box", "x": cx, "y": wy + 0.15, "z": w / 2 + 0.03,
                           "width": 0.55, "height": 0.8, "depth": 0.06,
-                          "colour": lit_c if (row + ci) % 3 == 0 else dark_c})
-        for cx in (-w / 4, w / 4):
-            parts.append({"kind": "box", "x": cx, "y": wy + 0.15, "z": -w / 2 - 0.03,
-                          "width": 0.55, "height": 0.8, "depth": 0.06,
-                          "colour": dark_c})
-        for sx in (w / 2 + 0.03, -w / 2 - 0.03):
-            for cz in (-w / 4, w / 4):
-                parts.append({"kind": "box", "x": sx, "y": wy + 0.15, "z": cz,
-                              "width": 0.06, "height": 0.8, "depth": 0.55,
+                          "colour": lit_c if (row + ci) % 2 == 0 else dark_c})
+        if row == 0:
+            for cx in (-w / 4, w / 4):
+                parts.append({"kind": "box", "x": cx, "y": wy + 0.15, "z": -w / 2 - 0.03,
+                              "width": 0.55, "height": 0.8, "depth": 0.06,
                               "colour": dark_c})
+            for sx in (w / 2 + 0.03, -w / 2 - 0.03):
+                for cz in (-w / 4, w / 4):
+                    parts.append({"kind": "box", "x": sx, "y": wy + 0.15, "z": cz,
+                                  "width": 0.06, "height": 0.8, "depth": 0.55,
+                                  "colour": dark_c})
     return {
         "id": pid, "label": label, "team": "neutral", "shape": "tower",
         "diameterIn": d, "xIn": x, "yIn": y,
@@ -221,12 +242,49 @@ def crate_stack(pid, label, x, y):
     ]
     return _scenic(pid, label, x, y, 2.0, parts)
 
+def hovercar(pid, label, x, y, colour, axis="z"):
+    # Parked hover car: hull, nose, cockpit, side pods, glow thrusters,
+    # tail lights, rear fin. Length along z (or x with axis="x").
+    parts = [
+        {"kind": "box", "x": 0, "y": 0.18, "z": 0, "width": 1.5, "height": 0.12, "depth": 3.4, "colour": "#14181e"},
+        {"kind": "box", "x": 0, "y": 0.52, "z": 0, "width": 1.7, "height": 0.5, "depth": 3.6, "colour": colour},
+        {"kind": "box", "x": 0, "y": 0.45, "z": 1.9, "width": 1.3, "height": 0.34, "depth": 0.7, "colour": colour},
+        {"kind": "box", "x": 0, "y": 0.85, "z": 0.5, "width": 1.1, "height": 0.35, "depth": 1.3, "colour": "#16202b"},
+        {"kind": "box", "x": 0, "y": 0.82, "z": 1.16, "width": 1.15, "height": 0.3, "depth": 0.08, "colour": "#bfe9ff"},
+        {"kind": "box", "x": -1.0, "y": 0.5, "z": 0, "width": 0.35, "height": 0.35, "depth": 2.2, "colour": "#39424e"},
+        {"kind": "box", "x": 1.0, "y": 0.5, "z": 0, "width": 0.35, "height": 0.35, "depth": 2.2, "colour": "#39424e"},
+        {"kind": "box", "x": 0, "y": 0.85, "z": -1.5, "width": 0.08, "height": 0.4, "depth": 0.8, "colour": "#39424e"},
+        {"kind": "gem", "x": -0.5, "y": 0.55, "z": -1.82, "width": 0.25, "height": 0.14, "depth": 0.06, "colour": "#ff5a5a"},
+        {"kind": "gem", "x": 0.5, "y": 0.55, "z": -1.82, "width": 0.25, "height": 0.14, "depth": 0.06, "colour": "#ff5a5a"},
+        {"kind": "gem", "x": -0.7, "y": 0.1, "z": 1.4, "width": 0.3, "height": 0.12, "depth": 0.3, "colour": "#67e8f9"},
+        {"kind": "gem", "x": 0.7, "y": 0.1, "z": 1.4, "width": 0.3, "height": 0.12, "depth": 0.3, "colour": "#67e8f9"},
+        {"kind": "gem", "x": -0.7, "y": 0.1, "z": -1.4, "width": 0.3, "height": 0.12, "depth": 0.3, "colour": "#67e8f9"},
+        {"kind": "gem", "x": 0.7, "y": 0.1, "z": -1.4, "width": 0.3, "height": 0.12, "depth": 0.3, "colour": "#67e8f9"},
+    ]
+    if axis == "x":
+        for pt in parts:
+            pt["x"], pt["z"] = pt["z"], pt["x"]
+            pt["width"], pt["depth"] = pt["depth"], pt["width"]
+    return _scenic(pid, label, x, y, 4.4, parts)
+
+def dumpster(pid, label, x, y):
+    parts = [
+        {"kind": "box", "x": 0, "y": 0.65, "z": 0, "width": 1.9, "height": 1.3, "depth": 1.1, "colour": "#3f5a43"},
+        {"kind": "box", "x": 0, "y": 1.38, "z": 0, "width": 1.95, "height": 0.12, "depth": 1.15, "colour": "#33473a"},
+        {"kind": "box", "x": -0.6, "y": 0.7, "z": 0.57, "width": 0.08, "height": 1.1, "depth": 0.04, "colour": "#2b3a2f"},
+        {"kind": "box", "x": 0, "y": 0.7, "z": 0.57, "width": 0.08, "height": 1.1, "depth": 0.04, "colour": "#2b3a2f"},
+        {"kind": "box", "x": 0.6, "y": 0.7, "z": 0.57, "width": 0.08, "height": 1.1, "depth": 0.04, "colour": "#2b3a2f"},
+        {"kind": "box", "x": -0.7, "y": 0.08, "z": 0.3, "width": 0.22, "height": 0.16, "depth": 0.22, "colour": "#14181e"},
+        {"kind": "box", "x": 0.7, "y": 0.08, "z": 0.3, "width": 0.22, "height": 0.16, "depth": 0.22, "colour": "#14181e"},
+    ]
+    return _scenic(pid, label, x, y, 2.2, parts)
+
 pieces = []
 
 # --- Big centre buildings (broken line across the middle; gaps between them) ---
-pieces.append(building("tower-north", "Tower North", 24, 13, 5.5, 4.4, wall="#707684"))
-pieces.append(building("tower-mid", "Tower Mid", 24, 24, 6, 5.1, wall="#5f7082"))
-pieces.append(building("tower-south", "Tower South", 24, 35, 5.5, 3.8, wall="#7d6f5c"))
+pieces.append(building("tower-north", "Tower North", 24, 13, 5.5, 4.4, wall="#707684", accent="#2e86ab"))
+pieces.append(building("tower-mid", "Tower Mid", 24, 24, 6, 5.1, wall="#5f7082", accent="#d9a441"))
+pieces.append(building("tower-south", "Tower South", 24, 35, 5.5, 3.8, wall="#7d6f5c", accent="#c24d8f"))
 
 # --- Low cover, centre band (fire lanes between the buildings) ---
 pieces.append(cover("cover-1", "Cover 1", 16, 18, 3))
@@ -266,6 +324,9 @@ pieces.append(holosign("sign-nw", "Holo Sign NW", 18.5, 8, "#2e86ab"))
 pieces.append(holosign("sign-se", "Holo Sign SE", 29.5, 40, "#d9a441"))
 pieces.append(bunker("bunker-sw", "Bunker SW", 15, 42))
 pieces.append(crate_stack("crates-sw", "Crates SW", 20, 31.5))
+pieces.append(hovercar("hover-w", "Hover Car W", 10.5, 22.5, "#9aa7b4", axis="z"))
+pieces.append(hovercar("hover-e", "Hover Car E", 39.5, 23, "#a8543c", axis="x"))
+pieces.append(dumpster("dumpster-sw", "Dumpster SW", 18.6, 42.5))
 
 # --- Pawns (model stand-ins) ---
 BLUE_GEM = "#93dbff"
@@ -311,7 +372,7 @@ game = {
     "format": "ironfield.community/1",
     "id": "ironfield-n5-neutral",
     "title": "Ironfield N5 — Neutral Skirmish",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "author": "Fan project — unaffiliated with Ironfield",
     "licence": "MIT",
     "objective": (

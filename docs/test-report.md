@@ -606,3 +606,22 @@ texture picks, cache identity) — suite 27/27 pass. Build: guest
 834,320 B, validator PASS (unsigned warning only). Note the build's
 own syntax checker caught and we fixed a dropped quote in the 2D
 background patch before committing.
+
+## 2026-12-29 — Root table v1.3.0: street dressing (hover cars, shopfronts)
+
+User: "i don't see an updated json" — correct: the previous three
+commits were guest-only, so the importable root `game.json` was still
+v1.2.0. Shipped v1.3.0 for the community table:
+
+- Buildings: ground-floor shopfront glass, neon sign boards (cyan /
+  amber / magenta accents), awning canopies on poles over the door,
+  rooftop water tank, more lit windows. (Validator caught the client
+  32-parts-per-piece cap at 42; trimmed to 30 by dropping secondary
+  window rows on back/side faces and minor dressing.)
+- New pieces: 2 hover cars (W at 10.5,22.5 axis z; E at 39.5,23 axis
+  x — repositioned to clear the S7 trooper bases), 1 dumpster.
+- Counts: 66 pieces / 402 parts / 14 rigid / 118,836 bytes.
+  Validator PASS with zero placement warnings. `localKey` pawn
+  matching (`modules.models`) unchanged — note any rebuild still
+  requires re-picking local models in the client (links keyed by
+  game.id + file hash).
