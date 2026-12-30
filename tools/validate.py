@@ -219,6 +219,11 @@ if "army" in mod:
     required(mod["army"], ["budget","enforce"], "modules.army", "manifest schema")
     range_ok(mod["army"]["budget"], 1, 100000, "modules.army.budget", "manifest schema")
     enum_ok(str(mod["army"]["enforce"]).lower(), {"true","false"}, "modules.army.enforce", "manifest schema")
+if "models" in mod:
+    required(mod["models"], ["match","scale"], "modules.models", "manifest schema")
+    no_extra(mod["models"], {"match","scale"}, "modules.models", "manifest schema")
+    enum_ok(str(mod["models"]["match"]).lower(), {"true","false"}, "modules.models.match", "manifest schema")
+    range_ok(mod["models"]["scale"], 0.1, 12, "modules.models.scale", "manifest schema")
 
 # ---------- design ----------
 if "design" in d:
@@ -284,6 +289,8 @@ if "hub" in d:
     if not isinstance(hub["menu"], list) or not (1 <= len(hub["menu"]) <= 30): fail("hub.menu: expected 1-30 items")
     else:
         for j, m in enumerate(hub["menu"]): pattern_ok(m, r"^[a-z0-9][a-z0-9-]*$", f"hub.menu[{j}]", "manifest schema")
+    if isinstance(hub.get("menu"), list) and "collection" in hub["menu"] and "models" not in (d.get("modules") or {}):
+        fail("hub.menu: 'collection' needs modules.models (Model library) — client EI rejects it otherwise")
     if not isinstance(hub["sidebar"], list) or not (0 <= len(hub["sidebar"]) <= 48): fail("hub.sidebar: expected 0-48 items")
     else:
         for j, s in enumerate(hub["sidebar"]): pattern_ok(s, r"^[a-z0-9][a-z0-9-]*$", f"hub.sidebar[{j}]", "manifest schema")

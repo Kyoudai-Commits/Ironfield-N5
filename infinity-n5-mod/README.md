@@ -71,4 +71,10 @@ each), with `.gitattributes` marking `/game.json -text` and
 `/assets/*.bin binary` because "Ironfield verifies the exact bytes".
 Models/armies are supplied separately (local collections), and its licence
 line keeps external material with its owners. This directory follows that
-packaging pattern only — no Table40 code or assets are included.
+packaging pattern only — no Table40 code or assets are included. Note: this
+extension declares `local-collections` and the client host exposes
+`pick`/`discover`/`read`/`rememberCollection` ops to guests, but our guest UI
+does not surface them yet (the board is a flat canvas, not a 3D scene). The
+working today-path is the root community table's built-in Local collection
+(see repo-root README); wiring guest-side collection import is future work
+for the signed extension.

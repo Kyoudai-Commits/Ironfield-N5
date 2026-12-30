@@ -42,6 +42,7 @@ def pawn(pid, label, team, x, y, diameter, gem_c):
     base_c = "#2b3a46" if team == "blue" else "#3a2e2a"
     return {
         "id": pid, "label": label, "team": team, "shape": "pawn",
+        "localKey": label.split(" · ")[0],
         "diameterIn": diameter, "xIn": x, "yIn": y,
         "physics": physics("dynamic", "circle"),
         "parts": [
@@ -174,7 +175,7 @@ game = {
     "format": "ironfield.community/1",
     "id": "ironfield-n5-neutral",
     "title": "Ironfield N5 — Neutral Skirmish",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "Fan project — unaffiliated with Ironfield",
     "licence": "MIT",
     "objective": (
@@ -199,13 +200,14 @@ game = {
         "sight": {"pieces": False},
         "terrain": {"solid": True, "blocks": True, "tint": "#5e6b7a"},
         "objects": {"copies": 10},
-        "army": {"budget": 300, "enforce": False}
+        "army": {"budget": 300, "enforce": False},
+        "models": {"match": True, "scale": 1.6}
     },
     "design": {"players": 2, "privateHands": False},
     "simulation": {"mode": "tabletop", "floor": "felt", "quality": "high"},
     "hub": {
         "heading": "Skirmish hub",
-        "menu": ["play", "page-table-check", "rules"],
+        "menu": ["play", "collection", "page-table-check", "rules"],
         "sidebar": ["measure", "score", "page-table-check", "rules", "home"],
         "pages": [
             {
@@ -216,6 +218,7 @@ game = {
                     {"kind": "toggle", "label": "Armies loaded"},
                     {"kind": "toggle", "label": "Mission chosen"},
                     {"kind": "toggle", "label": "Sides picked"},
+                    {"kind": "toggle", "label": "Local models matched"},
                     {"kind": "choice", "label": "Mission size", "options": ["Beginner", "Standard", "Large"]},
                     {"kind": "counter", "label": "Rounds", "start": 1, "max": 3}
                 ]

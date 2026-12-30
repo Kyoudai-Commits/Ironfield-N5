@@ -2,7 +2,7 @@
   "format": "ironfield.community/1",
   "id": "ironfield-n5-neutral",
   "title": "Ironfield N5 \u2014 Neutral Skirmish",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Fan project \u2014 unaffiliated with Ironfield",
   "licence": "MIT",
   "objective": "Faction- and mission-neutral Infinity N5 table. Players bring their own armies and the official mission they choose. Ghost markers pass through pieces \u2014 they are generic state markers for the table (objective A/B, reserves, orders, wound, prone, impetuous, power-up, camo, stun, retreat) \u2014 not official token art. Buildings and low cover are fixed; the blue deploy zone has more cover than the red (per official N5 layout advice). Automated: camera, lobby, turns, score, tokens, measurement, sight, deployment, object copies. Manual: initiative, orders, states, dice and all combat.",
@@ -599,6 +599,7 @@
       "label": "Blue 1 \u00b7 S1",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 1",
       "diameterIn": 1.0,
       "xIn": 5.5,
       "yIn": 14,
@@ -688,6 +689,7 @@
       "label": "Blue 2 \u00b7 S2",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 2",
       "diameterIn": 1.0,
       "xIn": 5.5,
       "yIn": 22,
@@ -777,6 +779,7 @@
       "label": "Blue 3 \u00b7 S3",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 3",
       "diameterIn": 1.57,
       "xIn": 7.5,
       "yIn": 21,
@@ -866,6 +869,7 @@
       "label": "Blue 4 \u00b7 S4",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 4",
       "diameterIn": 2.17,
       "xIn": 6,
       "yIn": 40,
@@ -955,6 +959,7 @@
       "label": "Blue 5 \u00b7 S7",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 5",
       "diameterIn": 2.17,
       "xIn": 10,
       "yIn": 26,
@@ -1044,6 +1049,7 @@
       "label": "Red 1 \u00b7 S1",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 1",
       "diameterIn": 1.0,
       "xIn": 42.5,
       "yIn": 14,
@@ -1133,6 +1139,7 @@
       "label": "Red 2 \u00b7 S2",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 2",
       "diameterIn": 1.0,
       "xIn": 42.5,
       "yIn": 22,
@@ -1222,6 +1229,7 @@
       "label": "Red 3 \u00b7 S3",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 3",
       "diameterIn": 1.57,
       "xIn": 39,
       "yIn": 19,
@@ -1311,6 +1319,7 @@
       "label": "Red 4 \u00b7 S4",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 4",
       "diameterIn": 2.17,
       "xIn": 43,
       "yIn": 40,
@@ -1400,6 +1409,7 @@
       "label": "Red 5 \u00b7 S7",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 5",
       "diameterIn": 2.17,
       "xIn": 38,
       "yIn": 26,
@@ -1489,6 +1499,7 @@
       "label": "Blue 6 \u00b7 S5",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 6",
       "diameterIn": 1.57,
       "xIn": 4.5,
       "yIn": 26,
@@ -1578,6 +1589,7 @@
       "label": "Blue 7 \u00b7 S6",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 7",
       "diameterIn": 1.57,
       "xIn": 7.5,
       "yIn": 32,
@@ -1667,6 +1679,7 @@
       "label": "Blue 8 \u00b7 S8",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 8",
       "diameterIn": 2.76,
       "xIn": 3.5,
       "yIn": 15,
@@ -1756,6 +1769,7 @@
       "label": "Red 6 \u00b7 S5",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 6",
       "diameterIn": 1.57,
       "xIn": 43.5,
       "yIn": 26,
@@ -1845,6 +1859,7 @@
       "label": "Red 7 \u00b7 S6",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 7",
       "diameterIn": 1.57,
       "xIn": 40.5,
       "yIn": 32,
@@ -1934,6 +1949,7 @@
       "label": "Red 8 \u00b7 S8",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 8",
       "diameterIn": 2.76,
       "xIn": 44.5,
       "yIn": 15,
@@ -2643,6 +2659,10 @@
     "army": {
       "budget": 300,
       "enforce": false
+    },
+    "models": {
+      "match": true,
+      "scale": 1.6
     }
   },
   "design": {
@@ -2658,6 +2678,7 @@
     "heading": "Skirmish hub",
     "menu": [
       "play",
+      "collection",
       "page-table-check",
       "rules"
     ],
@@ -2685,6 +2706,10 @@
           {
             "kind": "toggle",
             "label": "Sides picked"
+          },
+          {
+            "kind": "toggle",
+            "label": "Local models matched"
           },
           {
             "kind": "choice",

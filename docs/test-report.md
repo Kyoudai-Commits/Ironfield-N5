@@ -435,3 +435,26 @@ that a created draft's next step is editor playtest (the modal
 only opens the project), and that no design path can produce a
 reviewed JS extension (no code path applies a patch to an
 extension descriptor; `tt`/`ha`/`Zk` remain signature-gated).
+
+## 2026-12-29 — Local model import on the root table (v1.1.0)
+
+- User request: import own-PC models "like Table40 does".
+- Client audit (alpha.42 binary): community tables with `modules.models`
+  get a built-in **Local collection** matcher (`qD` modal; file scan `cv`,
+  OBJ parser `Qa`, appearance links `uu`/`_N` in IndexedDB
+  `ironfield-appearances`, applied by the renderer by `localKey || label`).
+  Accepted: `.obj`/`.obj.txt`/`.object.json` models (plain OBJ, ≤2 MB,
+  ≤3,000 triangles, ≤12,000 vertices, positions/faces only, auto-fitted),
+  `.txt`/`.md`/`.json` sheets and TTS-style saves (ObjectStates/CustomMesh
+  aliases); ≤12 MB selected models total; matches stay on-device per game hash.
+- Extension host audit: guests with `local-collections` can use host ops
+  `pick`/`discover`/`read`/`rememberCollection`/`resumeCollection`/
+  `forgetCollection` + `collectionMemory`/`linkedCollection` init flags
+  (folder shape `Workshop/*.json`, `Models/*.obj`, `Images/*`). Our guest
+  does not implement that UI yet — recorded as future work, not claimed.
+- Change (generator + regenerated `game.json`, v1.1.0): added
+  `modules.models {match:true, scale:1.6}`, pawn `localKey` "Blue 1"–"Blue 8"
+  / "Red 1"–"Red 8", hub menu `collection` (+ "Local models matched" toggle).
+- `tools/validate.py`: models-module schema check + hub `collection`
+  requires `modules.models` (negative test: removing the module fails with
+  that message, exit 1; restored file passes, exit 0; 61,883 bytes).
