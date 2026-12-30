@@ -236,5 +236,11 @@ bundles the ESM engine to a classic `window.N5Rules` script at build
 time, `src/guest/rules-adapter.js` maps the guest unit model onto the
 engine (movement validates via `movement.validate`; shooting resolves
 via `combat.attackSpec` + `combat.resolveOrder`), and
-`tests/rules-bundle.test.mjs` guards the seam (1162 tests pass). ARO
-declaration in the guest remains manual follow-up work.
+`tests/rules-bundle.test.mjs` guards the seam (1167 tests pass). ARO
+declaration in the guest remains manual follow-up work. Official army
+codes can now be imported in the guest (slim catalog bundle from
+`scripts/build_catalogs.py` inside the data part; 56 armies), selected
+units render a profile card, and `data/weapons.json` bands were
+reconciled with the official catalog weapon table. The bundler strip
+was hardened after a regression where a JSDoc comment containing
+"import … from" swallowed two modules; a keys==files test now guards it.

@@ -17,7 +17,10 @@
 // shooting adjudication run through the recovered rules engine
 // (src/rules/, bundled as window.N5Rules by scripts/bundle_rules.mjs)
 // via src/guest/rules-adapter.js; without the bundle the table falls
-// back to manual play. ARO declaration is not part of this aid yet.
+// back to manual play. Players can also paste an official army code
+// (infinityuniverse.com Army builder) to spawn catalog-accurate
+// troopers, and each selected unit shows a compact profile card.
+// ARO declaration is not part of this aid yet.
 (function () {
   var mount = document.getElementById('mount');
   var STORAGE_KEY = 'n5-table-state-v1';
@@ -106,6 +109,10 @@
       // Rules profile (read by rules-adapter.js; defaults = line trooper).
       bs: 12, cc: 12, ph: 12, wip: 12, arm: 1, bts: 3, mov: 4, mov2: 4,
       s: 2, facing: side === 2 ? 270 : 90,
+      // Imported-army extras (official army-code import; empty = manual).
+      weaponKey: '', loadout: [], armyWeapons: {}, officialAbilities: [],
+      unsupported: [], points: null, swc: null, combatGroup: null,
+      lieutenant: false, en: '', trooperType: '',
       states: { prone: false, camo: false, unconscious: false, dead: false },
     };
   }
@@ -149,6 +156,17 @@
       base.mov2 = clamp(num(u.mov2, 4), 0, 16);
       base.s = clamp(Math.round(num(u.s, 2)), 0, 7);
       base.facing = isFinite(Number(u.facing)) ? Number(u.facing) : base.facing;
+      base.weaponKey = String(u.weaponKey || '');
+      base.loadout = Array.isArray(u.loadout) ? u.loadout.map(String) : [];
+      base.armyWeapons = (u.armyWeapons && typeof u.armyWeapons === 'object') ? u.armyWeapons : {};
+      base.officialAbilities = Array.isArray(u.officialAbilities) ? u.officialAbilities.map(String) : [];
+      base.unsupported = Array.isArray(u.unsupported) ? u.unsupported.map(String) : [];
+      base.points = u.points != null && isFinite(Number(u.points)) ? Number(u.points) : null;
+      base.swc = u.swc != null ? String(u.swc) : null;
+      base.combatGroup = u.combatGroup != null && isFinite(Number(u.combatGroup)) ? Number(u.combatGroup) : null;
+      base.lieutenant = !!u.lieutenant;
+      base.en = String(u.en || '');
+      base.trooperType = String(u.trooperType || '');
       var st = u.states || {};
       base.states = { prone: !!st.prone, camo: !!st.camo,
                       unconscious: !!st.unconscious, dead: !!st.dead };
@@ -273,7 +291,49 @@
         return label + ' <input id="' + id + '" type="number" min="0" max="20" value="' +
           esc(v) + '" style="width:44px">';
       }
-      selHtml =
+      function weaponDetail(u) {
+        var w = null, i;
+        for (i = 0; i < weapons.length; i++) {
+          if (weapons[i].name === u.weapon || weapons[i].id === u.weapon) { w = weapons[i]; break; }
+        }
+        if (w) {
+          var bands = (w.bands || []).map(function (b) {
+            return b[0] + ':' + (b[1] > 0 ? '+' : '') + b[1];
+          }).join(' ');
+          return (w.bands && w.bands.length ? bands + ' · ' : '') +
+            'B' + w.burst + ' PS' + w.ps + ' ' + w.ammo + ' ' + w.saves;
+        }
+        var aw = u.armyWeapons && u.weaponKey ? u.armyWeapons[u.weaponKey] : null;
+        if (aw && aw.modes && aw.modes[0]) {
+          var m = aw.modes[0];
+          return 'B' + m.b + ' PS' + m.ps + ' ' + (m.ammo || '') + ' ' + (m.saveAttribute || 'ARM');
+        }
+        return '';
+      }
+      var cardDetail = weaponDetail(sel);
+      var cardHtml =
+        '<div style="border:2px solid ' + (sel.side === 2 ? '#f87171' : '#60a5fa') +
+        ';border-radius:8px;padding:8px;margin-top:8px;background:rgba(15,23,42,.55)">' +
+        '<strong style="font-size:15px">' + esc(sel.name) + '</strong>' +
+        (sel.trooperType ? ' <span style="color:#94a3b8">' + esc(sel.trooperType) + '</span>' : '') +
+        ' · Player ' + sel.side +
+        (sel.points != null ? ' · ' + sel.points + ' pts' : '') +
+        (sel.swc != null ? ' · SWC ' + esc(sel.swc) : '') +
+        (sel.combatGroup != null ? ' · Group ' + sel.combatGroup : '') +
+        (sel.lieutenant ? ' · <span style="color:#facc15">Lieutenant</span>' : '') + '<br>' +
+        '<span style="font-variant-numeric:tabular-nums">BS ' + sel.bs + ' · CC ' + sel.cc +
+        ' · PH ' + sel.ph + ' · WIP ' + sel.wip + ' · ARM ' + sel.arm + ' · BTS ' + sel.bts +
+        ' · MOV ' + sel.mov + '/' + sel.mov2 + ' · S' + sel.s + ' · HP ' + sel.hp + '/' + sel.maxHp + '</span><br>' +
+        (sel.weapon ? 'Weapon: <strong>' + esc(sel.weapon) + '</strong>' +
+          (cardDetail ? ' — ' + esc(cardDetail) : '') + '<br>' : '') +
+        (sel.officialAbilities && sel.officialAbilities.length
+          ? '<span style="color:#cbd5e1" title="' + esc(sel.officialAbilities.join(' · ')) + '">' +
+            esc(sel.officialAbilities.slice(0, 14).join(' · ')) +
+            (sel.officialAbilities.length > 14 ? ' …' : '') + '</span><br>' : '') +
+        (sel.unsupported && sel.unsupported.length
+          ? '<span style="color:#f59e0b">' + sel.unsupported.length + ' unsupported feature(s) — see log</span><br>' : '') +
+        '</div>';
+      selHtml = cardHtml +
         '<div style="border:1px solid #475569;border-radius:8px;padding:8px;margin-top:8px">' +
         '<strong>Selected:</strong> <input id="n5-sel-name" value="' + esc(sel.name) + '" style="width:38%">' +
         ' side ' + sel.side + ' · at (' + sel.x + ', ' + sel.y + ')<br>' +
@@ -330,6 +390,11 @@
       '<button type="button" data-action="dice2">2D6</button> ' +
       '<button type="button" data-action="dice3">3D6</button> ' + esc(diceHtml) + '</div>' +
       selHtml +
+      '<div style="margin-top:8px;font-size:13px;color:#cbd5e1">' +
+      'Import official army: <input id="n5-army-code" placeholder="Army code or infinityuniverse.com link" style="width:42%"> ' +
+      '<select id="n5-army-side"><option value="1">Player 1</option><option value="2">Player 2</option></select> ' +
+      '<button type="button" data-action="import-army">Import</button>' +
+      ' <span style="color:#64748b">(build the list in the official Army builder and paste its code)</span></div>' +
       '<div style="margin-top:8px;font-size:12px;color:#94a3b8">' +
       '<button type="button" data-action="save-now">Save now</button> ' +
       '<button type="button" data-action="reset">Reset table</button> ' +
@@ -393,6 +458,40 @@
         : ' — no wounds.') +
       (sel.orders >= 0 ? ' Orders left: ' + sel.orders + '.' : ''));
   }
+  function doImportArmy() {
+    var codeEl = document.getElementById('n5-army-code');
+    var sideEl = document.getElementById('n5-army-side');
+    var code = codeEl ? String(codeEl.value || '').trim() : '';
+    var side = sideEl && String(sideEl.value) === '2' ? 2 : 1;
+    var A = rulesAdapter();
+    if (!code) { commit('Paste an official army code (or Army link) first.'); return; }
+    if (!A) { commit('Rules engine unavailable: cannot import an army code.'); return; }
+    var catalogs = payloadFiles()['data/army-catalogs.json'];
+    if (!catalogs) { commit('Army catalogs are not in this package data part; rebuild with scripts/build.py.'); return; }
+    A.importArmyCode(code, catalogs, side).then(function (res) {
+      if (!res.units.length) {
+        commit('Import produced no units. Errors: ' + (res.errors.join(' ') || 'none'));
+        return;
+      }
+      var firstId = null;
+      res.units.forEach(function (prof, i) {
+        var slot = i % 14, row = Math.floor(i / 14);
+        var x = r1(clamp(3 + slot * 3.4, 1, 47));
+        var y = side === 2 ? r1(clamp(45 - row * 3, 1, 47)) : r1(clamp(3 + row * 3, 1, 47));
+        var u = makeUnit(side, prof.name, x, y);
+        for (var k in prof) u[k] = prof[k];
+        state.units.push(u);
+        if (!firstId) firstId = u.id;
+      });
+      state.selectedId = firstId;
+      commit('Imported ' + res.units.length + ' trooper(s) for Player ' + side +
+        ' — ' + res.faction + ', ' + res.points + ' pts, ' + res.swc + ' SWC' +
+        (res.errors.length ? '. Errors: ' + res.errors.slice(0, 3).join('; ') : '. Legal.') +
+        (res.warnings.length ? ' Warnings: ' + res.warnings.length + ' (first: ' + res.warnings[0] + ')' : ''));
+    }).catch(function (e) {
+      commit('Army import failed: ' + e.message);
+    });
+  }
   function handleAction(action) {
     if (!state) return;
     var sel = selectedUnit();
@@ -442,6 +541,7 @@
       case 'order-dec': if (sel) { sel.orders = Math.max(0, sel.orders - 1); commit(sel.name + ' orders: ' + sel.orders + '.'); } return;
       case 'hp-inc': if (sel) { sel.hp = clamp(sel.hp + 1, -1, sel.maxHp); if (sel.hp > 0) { sel.states.unconscious = false; sel.states.dead = false; } commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
       case 'attack': doAttack(); return;
+      case 'import-army': doImportArmy(); return;
       case 'hp-dec': if (sel) { sel.hp = clamp(sel.hp - 1, 0, sel.maxHp); commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
       default:
         if (action.indexOf('toggle-') === 0 && sel) {

@@ -3690,7 +3690,155 @@ function exportArmy(list) {
 }
 
 /**
- * Get a summary of an 
+ * Get a summary of an import result for the UI review panel.
+ * Matches Table40's "Review models" behavior: errors first, then warnings,
+ * then a per-combat-group breakdown.
+ *
+ * @param {ImportResult} result - from importArmy()
+ * @returns {object} review summary
+ */
+function reviewSummary(result) {
+  const groups = {};
+  for (const u of result.units) {
+    const cid = u.combatGroup;
+    if (!groups[cid]) groups[cid] = [];
+    groups[cid].push({
+      id: u.id,
+      name: u.name,
+      en: u.en,
+      type: u.type,
+      points: u.points,
+      swc: u.swc,
+      lieutenant: u.lieutenant,
+      weapons: Object.keys(u.armyWeapons || {}),
+      loadout: u.loadout,
+      unsupported: u.unsupported || [],
+    });
+  }
+
+  return {
+    legal: result.errors.length === 0,
+    faction: result.decoded?.factionName,
+    armyName: result.decoded?.name,
+    pointsLimit: result.decoded?.pointsLimit,
+    pointsUsed: result.points,
+    swcLimit: Math.floor(result.decoded?.pointsLimit / 50),
+    swcUsed: result.swc,
+    trooperCount: result.units.length,
+    errors: result.errors,
+    warnings: result.warnings,
+    combatGroups: groups,
+  };
+}
+
+/**
+ * Validate a constructed army list (without importing from a code).
+ * Checks: 15-trooper cap, points limit, SWC limit, exactly 1 Lieutenant,
+ * AVA limits, combat group sizes (max 10).
+ *
+ * @param {object} list - {factionId, pointsLimit, groups:[{id, members:[{unitId,groupId,optionId}]}]}
+ * @param {object} catalog - the loaded faction catalog
+ * @returns {{valid: boolean, errors: string[], warnings: string[]}}
+ */
+function validateArmyList(list, catalog) {
+  const errors = [];
+  const warnings = [];
+  const allMembers = list.groups.flatMap(g => g.members);
+
+  // 15-trooper cap
+  if (allMembers.length > 15) errors.push(`Army has ${allMembers.length} troopers; max is 15`);
+
+  // Combat group size (max 10)
+  for (const g of list.groups) {
+    if (g.members.length > 10) {
+      errors.push(`Combat group ${g.id} has ${g.members.length} members; max is 10`);
+    }
+  }
+
+  // Points
+  let points = 0;
+  let swc = 0;
+  let swcBonus = 0;
+  let lieutenantCount = 0;
+  const avaCounts = new Map();
+
+  for (const g of list.groups) {
+    for (const [i, m] of g.members.entries()) {
+      const e = findEntry(catalog, m.unitId, m.groupId, m.optionId);
+      if (!e) {
+        errors.push(`Group ${g.id} #${i + 1}: unit ${m.unitId}/${m.groupId}/${m.optionId} not found in catalog`);
+        continue;
+      }
+      points += e.points;
+      const swcStr = String(e.swc);
+      if (swcStr.startsWith('+')) swcBonus += +swcStr;
+      else swc += +swcStr;
+
+      const lieutenantOrders = (e.orders || []).filter(o => o.type === 'LIEUTENANT');
+      if (lieutenantOrders.length > 0) lieutenantCount += 1;
+
+      const avaKey = e.avaKey;
+      const count = (avaCounts.get(avaKey) || 0) + 1;
+      avaCounts.set(avaKey, count);
+      if (e.stats?.ava > 0 && count > e.stats.ava) {
+        errors.push(`${e.name}: exceeds AVA ${e.stats.ava} (${count} fielded)`);
+      }
+    }
+  }
+
+  // Points limit
+  if (points > list.pointsLimit) {
+    errors.push(`Points ${points} exceeds limit ${list.pointsLimit}`);
+  }
+
+  // SWC limit (points/50 + swcBonus)
+  const swcLimit = Math.floor(list.pointsLimit / 50) + swcBonus;
+  if (swc > swcLimit) {
+    errors.push(`SWC ${swc} exceeds limit ${swcLimit} (${Math.floor(list.pointsLimit / 50)} base + ${swcBonus} bonus)`);
+  }
+
+  // Lieutenant
+  if (lieutenantCount === 0) errors.push('Army must have exactly one Lieutenant');
+  if (lieutenantCount > 1) errors.push(`Army has ${lieutenantCount} Lieutenants; max is 1`);
+
+  return { valid: errors.length === 0, errors, warnings };
+}
+
+/**
+ * Build an army list object from imported units (for saving/exporting).
+ * Inverse of importArmy — reconstructs the {factionId, groups} structure.
+ *
+ * @param {ImportResult} result - from importArmy()
+ * @returns {object} army list object suitable for exportArmy()
+ */
+function unitsToArmyList(result) {
+  const groups = [];
+  for (const u of result.units) {
+    let g = groups.find(g => g.id === u.combatGroup);
+    if (!g) {
+      g = { id: u.combatGroup, members: [] };
+      groups.push(g);
+    }
+    g.members.push({
+      unitId: u.armyRef.unitId,
+      groupId: u.armyRef.groupId,
+      optionId: u.armyRef.optionId,
+    });
+  }
+  return {
+    factionId: result.decoded.factionId,
+    factionName: result.decoded.factionName,
+    name: result.decoded.name,
+    pointsLimit: result.decoded.pointsLimit,
+    groups,
+  };
+}
+
+// Re-export catalog helpers for convenience
+
+
+// Re-export local collection helpers for convenience (Phase E2)
+
 
     NS['loadCatalog'] = loadCatalog;
     NS['getCatalog'] = getCatalog;
@@ -13767,6 +13915,13 @@ class GameStateBridge {
 //   * direct/hack weapons without an ARMS counterpart (chain rifles,
 //     hacking programs in the guest picker) are reported unsupported by
 //     this table aid instead of silently mis-resolving.
+//
+// Official army-code import (from the Infinity Army builder): the data
+// part carries a slim catalog bundle (scripts/build_catalogs.py). The
+// needed faction catalog is registered with army-catalog.loadCatalog(),
+// the list is built by army-importer.importArmy(), its weapons are
+// registered into the live ARMS table, and each rules unit is converted
+// back to the guest model by fromRulesUnit().
 (function (global) {
   'use strict';
 
@@ -13853,9 +14008,32 @@ class GameStateBridge {
     'Panzerfaust': 'panzerfaust', 'Grenades': 'grenades'
   };
 
+  // Imported units carry their catalog weapon definitions; (re)register
+  // them into the live ARMS table so they survive reloads/sessions.
+  function registerGuestWeapons(guest) {
+    var R = rules();
+    if (!R || !guest || !guest.armyWeapons) return;
+    try {
+      if (R['army-import'] && R['army-import'].registerWeapons) {
+        R['army-import'].registerWeapons([{ armyWeapons: guest.armyWeapons }]);
+        return;
+      }
+    } catch (e) { /* fall through to manual registration */ }
+    if (R.combat && R.combat.ARMS) {
+      Object.keys(guest.armyWeapons).forEach(function (k) {
+        if (!R.combat.ARMS[k]) R.combat.ARMS[k] = guest.armyWeapons[k];
+      });
+    }
+  }
+
   function armsKeyFor(guest, weapons) {
     var R = rules();
-    if (!R || !R.combat || !R.combat.ARMS || !guest || !guest.weapon) return '';
+    if (!R || !R.combat || !R.combat.ARMS || !guest) return '';
+    if (guest.weaponKey) {
+      registerGuestWeapons(guest);
+      if (R.combat.ARMS[guest.weaponKey]) return String(guest.weaponKey);
+    }
+    if (!guest.weapon) return '';
     var entry = weaponEntryFor(guest, weapons);
     if (!entry) {
       // Guest may already carry a canonical ARMS key (tests/tools),
@@ -13911,8 +14089,9 @@ class GameStateBridge {
       facing: facingOf(guest),
       prone: !!gs.prone,
       states: states,
-      weapon: key || undefined,
-      loadout: key ? [key] : []
+      weapon: key || guest.weaponKey || undefined,
+      loadout: (guest.loadout && guest.loadout.length) ? guest.loadout.slice()
+        : (key ? [key] : [])
     };
   }
 
@@ -13938,6 +14117,77 @@ class GameStateBridge {
 
   function allRulesUnits(allGuest, weapons) {
     return (allGuest || []).map(function (g) { return toRulesUnit(g, weapons); });
+  }
+
+  // Rules unit -> guest unit profile (id/position/orders are assigned by
+  // the caller). Keeps the imported catalog weapon defs and ability
+  // labels so the unit keeps adjudicating after a reload.
+  function fromRulesUnit(ru, side) {
+    var states = Array.isArray(ru.states) ? ru.states : [];
+    var aw = (ru.armyWeapons && ru.weapon && ru.armyWeapons[ru.weapon]) || null;
+    var maxHp = ru.maxhp != null ? ru.maxhp : (ru.maxHp != null ? ru.maxHp : 1);
+    return {
+      name: ru.en || ru.name || 'Trooper',
+      en: ru.en || ru.name || '',
+      trooperType: ru.type || '',
+      bs: num(ru.bs, 12), cc: num(ru.cc, 12), ph: num(ru.ph, 12), wip: num(ru.wip, 12),
+      arm: num(ru.arm, 1), bts: num(ru.bts, 3),
+      mov: num(ru.mov, 4), mov2: num(ru.mov2, 4), s: Math.round(num(ru.s, 2)),
+      hp: Math.round(num(ru.hp, 1)), maxHp: Math.max(1, Math.round(num(maxHp, 1))),
+      orders: Math.max(0, Math.round(num(ru.regularOrderCount, 0) + num(ru.lieutenantOrderCount, 0))),
+      weapon: aw ? (aw.en || aw.name || ru.weapon) : String(ru.weapon || ''),
+      weaponKey: String(ru.weapon || ''),
+      loadout: Array.isArray(ru.loadout) ? ru.loadout.slice() : [],
+      armyWeapons: ru.armyWeapons || {},
+      officialAbilities: Array.isArray(ru.officialAbilities) ? ru.officialAbilities.slice() : [],
+      unsupported: Array.isArray(ru.unsupported) ? ru.unsupported.slice() : [],
+      points: ru.points != null ? ru.points : null,
+      swc: ru.swc != null ? String(ru.swc) : null,
+      combatGroup: ru.combatGroup != null ? ru.combatGroup : null,
+      lieutenant: !!ru.lieutenant,
+      states: {
+        prone: !!ru.prone,
+        camo: states.indexOf('camouflaged') >= 0,
+        unconscious: states.indexOf('unconscious') >= 0 || states.indexOf('unconscious2') >= 0,
+        dead: states.indexOf('dead') >= 0
+      }
+    };
+  }
+
+  // Import an official army code (or infinityuniverse.com army URL).
+  // catalogsBundle = data/army-catalogs.json from the data part.
+  // Resolves to {units:[guest profiles], errors, warnings, points, swc,
+  // decoded, faction}; rejects with the engine's error on bad codes.
+  async function importArmyCode(code, catalogsBundle, side) {
+    var R = rules();
+    if (!available()) throw new Error('rules engine not loaded');
+    if (!catalogsBundle || !catalogsBundle.catalogs) {
+      throw new Error('army catalogs missing from the data part (rebuild the package)');
+    }
+    var importer = R['army-importer'];
+    var catalogMod = R['army-catalog'];
+    var codeMod = R['army-code'];
+    if (!importer || !catalogMod || !codeMod) throw new Error('army import modules unavailable in rules bundle');
+    var decoded = codeMod.decodeArmyCode(code);
+    var slim = catalogsBundle.catalogs[String(decoded.factionId)];
+    if (!slim) throw new Error('no bundled catalog for faction ' + decoded.factionId + ' (' + decoded.factionName + ')');
+    var catalog = Object.assign({}, slim, {
+      weapons: (catalogsBundle.weaponTables || [])[slim.weaponsTable] || []
+    });
+    await catalogMod.loadCatalog(catalog);
+    var result = await importer.importArmy(code, { autoLoad: false });
+    if (R['army-import'] && R['army-import'].registerWeapons) {
+      R['army-import'].registerWeapons(result.units || []);
+    }
+    return {
+      units: (result.units || []).map(function (u) { return fromRulesUnit(u, side); }),
+      errors: result.errors || [],
+      warnings: result.warnings || [],
+      points: result.points || 0,
+      swc: result.swc || 0,
+      decoded: result.decoded || decoded,
+      faction: catalog.faction || decoded.factionName || ''
+    };
   }
 
   // '' when the move is legal (or rules are unavailable); otherwise the
@@ -13999,6 +14249,8 @@ class GameStateBridge {
     facingForMove: facingForMove,
     toRulesUnit: toRulesUnit,
     toRulesTerrain: toRulesTerrain,
+    fromRulesUnit: fromRulesUnit,
+    importArmyCode: importArmyCode,
     moveError: moveError,
     attack: attack
   };
@@ -14024,7 +14276,10 @@ class GameStateBridge {
 // shooting adjudication run through the recovered rules engine
 // (src/rules/, bundled as window.N5Rules by scripts/bundle_rules.mjs)
 // via src/guest/rules-adapter.js; without the bundle the table falls
-// back to manual play. ARO declaration is not part of this aid yet.
+// back to manual play. Players can also paste an official army code
+// (infinityuniverse.com Army builder) to spawn catalog-accurate
+// troopers, and each selected unit shows a compact profile card.
+// ARO declaration is not part of this aid yet.
 (function () {
   var mount = document.getElementById('mount');
   var STORAGE_KEY = 'n5-table-state-v1';
@@ -14113,6 +14368,10 @@ class GameStateBridge {
       // Rules profile (read by rules-adapter.js; defaults = line trooper).
       bs: 12, cc: 12, ph: 12, wip: 12, arm: 1, bts: 3, mov: 4, mov2: 4,
       s: 2, facing: side === 2 ? 270 : 90,
+      // Imported-army extras (official army-code import; empty = manual).
+      weaponKey: '', loadout: [], armyWeapons: {}, officialAbilities: [],
+      unsupported: [], points: null, swc: null, combatGroup: null,
+      lieutenant: false, en: '', trooperType: '',
       states: { prone: false, camo: false, unconscious: false, dead: false },
     };
   }
@@ -14156,6 +14415,17 @@ class GameStateBridge {
       base.mov2 = clamp(num(u.mov2, 4), 0, 16);
       base.s = clamp(Math.round(num(u.s, 2)), 0, 7);
       base.facing = isFinite(Number(u.facing)) ? Number(u.facing) : base.facing;
+      base.weaponKey = String(u.weaponKey || '');
+      base.loadout = Array.isArray(u.loadout) ? u.loadout.map(String) : [];
+      base.armyWeapons = (u.armyWeapons && typeof u.armyWeapons === 'object') ? u.armyWeapons : {};
+      base.officialAbilities = Array.isArray(u.officialAbilities) ? u.officialAbilities.map(String) : [];
+      base.unsupported = Array.isArray(u.unsupported) ? u.unsupported.map(String) : [];
+      base.points = u.points != null && isFinite(Number(u.points)) ? Number(u.points) : null;
+      base.swc = u.swc != null ? String(u.swc) : null;
+      base.combatGroup = u.combatGroup != null && isFinite(Number(u.combatGroup)) ? Number(u.combatGroup) : null;
+      base.lieutenant = !!u.lieutenant;
+      base.en = String(u.en || '');
+      base.trooperType = String(u.trooperType || '');
       var st = u.states || {};
       base.states = { prone: !!st.prone, camo: !!st.camo,
                       unconscious: !!st.unconscious, dead: !!st.dead };
@@ -14280,7 +14550,49 @@ class GameStateBridge {
         return label + ' <input id="' + id + '" type="number" min="0" max="20" value="' +
           esc(v) + '" style="width:44px">';
       }
-      selHtml =
+      function weaponDetail(u) {
+        var w = null, i;
+        for (i = 0; i < weapons.length; i++) {
+          if (weapons[i].name === u.weapon || weapons[i].id === u.weapon) { w = weapons[i]; break; }
+        }
+        if (w) {
+          var bands = (w.bands || []).map(function (b) {
+            return b[0] + ':' + (b[1] > 0 ? '+' : '') + b[1];
+          }).join(' ');
+          return (w.bands && w.bands.length ? bands + ' · ' : '') +
+            'B' + w.burst + ' PS' + w.ps + ' ' + w.ammo + ' ' + w.saves;
+        }
+        var aw = u.armyWeapons && u.weaponKey ? u.armyWeapons[u.weaponKey] : null;
+        if (aw && aw.modes && aw.modes[0]) {
+          var m = aw.modes[0];
+          return 'B' + m.b + ' PS' + m.ps + ' ' + (m.ammo || '') + ' ' + (m.saveAttribute || 'ARM');
+        }
+        return '';
+      }
+      var cardDetail = weaponDetail(sel);
+      var cardHtml =
+        '<div style="border:2px solid ' + (sel.side === 2 ? '#f87171' : '#60a5fa') +
+        ';border-radius:8px;padding:8px;margin-top:8px;background:rgba(15,23,42,.55)">' +
+        '<strong style="font-size:15px">' + esc(sel.name) + '</strong>' +
+        (sel.trooperType ? ' <span style="color:#94a3b8">' + esc(sel.trooperType) + '</span>' : '') +
+        ' · Player ' + sel.side +
+        (sel.points != null ? ' · ' + sel.points + ' pts' : '') +
+        (sel.swc != null ? ' · SWC ' + esc(sel.swc) : '') +
+        (sel.combatGroup != null ? ' · Group ' + sel.combatGroup : '') +
+        (sel.lieutenant ? ' · <span style="color:#facc15">Lieutenant</span>' : '') + '<br>' +
+        '<span style="font-variant-numeric:tabular-nums">BS ' + sel.bs + ' · CC ' + sel.cc +
+        ' · PH ' + sel.ph + ' · WIP ' + sel.wip + ' · ARM ' + sel.arm + ' · BTS ' + sel.bts +
+        ' · MOV ' + sel.mov + '/' + sel.mov2 + ' · S' + sel.s + ' · HP ' + sel.hp + '/' + sel.maxHp + '</span><br>' +
+        (sel.weapon ? 'Weapon: <strong>' + esc(sel.weapon) + '</strong>' +
+          (cardDetail ? ' — ' + esc(cardDetail) : '') + '<br>' : '') +
+        (sel.officialAbilities && sel.officialAbilities.length
+          ? '<span style="color:#cbd5e1" title="' + esc(sel.officialAbilities.join(' · ')) + '">' +
+            esc(sel.officialAbilities.slice(0, 14).join(' · ')) +
+            (sel.officialAbilities.length > 14 ? ' …' : '') + '</span><br>' : '') +
+        (sel.unsupported && sel.unsupported.length
+          ? '<span style="color:#f59e0b">' + sel.unsupported.length + ' unsupported feature(s) — see log</span><br>' : '') +
+        '</div>';
+      selHtml = cardHtml +
         '<div style="border:1px solid #475569;border-radius:8px;padding:8px;margin-top:8px">' +
         '<strong>Selected:</strong> <input id="n5-sel-name" value="' + esc(sel.name) + '" style="width:38%">' +
         ' side ' + sel.side + ' · at (' + sel.x + ', ' + sel.y + ')<br>' +
@@ -14337,6 +14649,11 @@ class GameStateBridge {
       '<button type="button" data-action="dice2">2D6</button> ' +
       '<button type="button" data-action="dice3">3D6</button> ' + esc(diceHtml) + '</div>' +
       selHtml +
+      '<div style="margin-top:8px;font-size:13px;color:#cbd5e1">' +
+      'Import official army: <input id="n5-army-code" placeholder="Army code or infinityuniverse.com link" style="width:42%"> ' +
+      '<select id="n5-army-side"><option value="1">Player 1</option><option value="2">Player 2</option></select> ' +
+      '<button type="button" data-action="import-army">Import</button>' +
+      ' <span style="color:#64748b">(build the list in the official Army builder and paste its code)</span></div>' +
       '<div style="margin-top:8px;font-size:12px;color:#94a3b8">' +
       '<button type="button" data-action="save-now">Save now</button> ' +
       '<button type="button" data-action="reset">Reset table</button> ' +
@@ -14400,6 +14717,40 @@ class GameStateBridge {
         : ' — no wounds.') +
       (sel.orders >= 0 ? ' Orders left: ' + sel.orders + '.' : ''));
   }
+  function doImportArmy() {
+    var codeEl = document.getElementById('n5-army-code');
+    var sideEl = document.getElementById('n5-army-side');
+    var code = codeEl ? String(codeEl.value || '').trim() : '';
+    var side = sideEl && String(sideEl.value) === '2' ? 2 : 1;
+    var A = rulesAdapter();
+    if (!code) { commit('Paste an official army code (or Army link) first.'); return; }
+    if (!A) { commit('Rules engine unavailable: cannot import an army code.'); return; }
+    var catalogs = payloadFiles()['data/army-catalogs.json'];
+    if (!catalogs) { commit('Army catalogs are not in this package data part; rebuild with scripts/build.py.'); return; }
+    A.importArmyCode(code, catalogs, side).then(function (res) {
+      if (!res.units.length) {
+        commit('Import produced no units. Errors: ' + (res.errors.join(' ') || 'none'));
+        return;
+      }
+      var firstId = null;
+      res.units.forEach(function (prof, i) {
+        var slot = i % 14, row = Math.floor(i / 14);
+        var x = r1(clamp(3 + slot * 3.4, 1, 47));
+        var y = side === 2 ? r1(clamp(45 - row * 3, 1, 47)) : r1(clamp(3 + row * 3, 1, 47));
+        var u = makeUnit(side, prof.name, x, y);
+        for (var k in prof) u[k] = prof[k];
+        state.units.push(u);
+        if (!firstId) firstId = u.id;
+      });
+      state.selectedId = firstId;
+      commit('Imported ' + res.units.length + ' trooper(s) for Player ' + side +
+        ' — ' + res.faction + ', ' + res.points + ' pts, ' + res.swc + ' SWC' +
+        (res.errors.length ? '. Errors: ' + res.errors.slice(0, 3).join('; ') : '. Legal.') +
+        (res.warnings.length ? ' Warnings: ' + res.warnings.length + ' (first: ' + res.warnings[0] + ')' : ''));
+    }).catch(function (e) {
+      commit('Army import failed: ' + e.message);
+    });
+  }
   function handleAction(action) {
     if (!state) return;
     var sel = selectedUnit();
@@ -14449,6 +14800,7 @@ class GameStateBridge {
       case 'order-dec': if (sel) { sel.orders = Math.max(0, sel.orders - 1); commit(sel.name + ' orders: ' + sel.orders + '.'); } return;
       case 'hp-inc': if (sel) { sel.hp = clamp(sel.hp + 1, -1, sel.maxHp); if (sel.hp > 0) { sel.states.unconscious = false; sel.states.dead = false; } commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
       case 'attack': doAttack(); return;
+      case 'import-army': doImportArmy(); return;
       case 'hp-dec': if (sel) { sel.hp = clamp(sel.hp - 1, 0, sel.maxHp); commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
       default:
         if (action.indexOf('toggle-') === 0 && sel) {

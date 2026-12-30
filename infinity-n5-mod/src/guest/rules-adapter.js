@@ -23,6 +23,13 @@
 //   * direct/hack weapons without an ARMS counterpart (chain rifles,
 //     hacking programs in the guest picker) are reported unsupported by
 //     this table aid instead of silently mis-resolving.
+//
+// Official army-code import (from the Infinity Army builder): the data
+// part carries a slim catalog bundle (scripts/build_catalogs.py). The
+// needed faction catalog is registered with army-catalog.loadCatalog(),
+// the list is built by army-importer.importArmy(), its weapons are
+// registered into the live ARMS table, and each rules unit is converted
+// back to the guest model by fromRulesUnit().
 (function (global) {
   'use strict';
 
@@ -109,9 +116,32 @@
     'Panzerfaust': 'panzerfaust', 'Grenades': 'grenades'
   };
 
+  // Imported units carry their catalog weapon definitions; (re)register
+  // them into the live ARMS table so they survive reloads/sessions.
+  function registerGuestWeapons(guest) {
+    var R = rules();
+    if (!R || !guest || !guest.armyWeapons) return;
+    try {
+      if (R['army-import'] && R['army-import'].registerWeapons) {
+        R['army-import'].registerWeapons([{ armyWeapons: guest.armyWeapons }]);
+        return;
+      }
+    } catch (e) { /* fall through to manual registration */ }
+    if (R.combat && R.combat.ARMS) {
+      Object.keys(guest.armyWeapons).forEach(function (k) {
+        if (!R.combat.ARMS[k]) R.combat.ARMS[k] = guest.armyWeapons[k];
+      });
+    }
+  }
+
   function armsKeyFor(guest, weapons) {
     var R = rules();
-    if (!R || !R.combat || !R.combat.ARMS || !guest || !guest.weapon) return '';
+    if (!R || !R.combat || !R.combat.ARMS || !guest) return '';
+    if (guest.weaponKey) {
+      registerGuestWeapons(guest);
+      if (R.combat.ARMS[guest.weaponKey]) return String(guest.weaponKey);
+    }
+    if (!guest.weapon) return '';
     var entry = weaponEntryFor(guest, weapons);
     if (!entry) {
       // Guest may already carry a canonical ARMS key (tests/tools),
@@ -167,8 +197,9 @@
       facing: facingOf(guest),
       prone: !!gs.prone,
       states: states,
-      weapon: key || undefined,
-      loadout: key ? [key] : []
+      weapon: key || guest.weaponKey || undefined,
+      loadout: (guest.loadout && guest.loadout.length) ? guest.loadout.slice()
+        : (key ? [key] : [])
     };
   }
 
@@ -194,6 +225,77 @@
 
   function allRulesUnits(allGuest, weapons) {
     return (allGuest || []).map(function (g) { return toRulesUnit(g, weapons); });
+  }
+
+  // Rules unit -> guest unit profile (id/position/orders are assigned by
+  // the caller). Keeps the imported catalog weapon defs and ability
+  // labels so the unit keeps adjudicating after a reload.
+  function fromRulesUnit(ru, side) {
+    var states = Array.isArray(ru.states) ? ru.states : [];
+    var aw = (ru.armyWeapons && ru.weapon && ru.armyWeapons[ru.weapon]) || null;
+    var maxHp = ru.maxhp != null ? ru.maxhp : (ru.maxHp != null ? ru.maxHp : 1);
+    return {
+      name: ru.en || ru.name || 'Trooper',
+      en: ru.en || ru.name || '',
+      trooperType: ru.type || '',
+      bs: num(ru.bs, 12), cc: num(ru.cc, 12), ph: num(ru.ph, 12), wip: num(ru.wip, 12),
+      arm: num(ru.arm, 1), bts: num(ru.bts, 3),
+      mov: num(ru.mov, 4), mov2: num(ru.mov2, 4), s: Math.round(num(ru.s, 2)),
+      hp: Math.round(num(ru.hp, 1)), maxHp: Math.max(1, Math.round(num(maxHp, 1))),
+      orders: Math.max(0, Math.round(num(ru.regularOrderCount, 0) + num(ru.lieutenantOrderCount, 0))),
+      weapon: aw ? (aw.en || aw.name || ru.weapon) : String(ru.weapon || ''),
+      weaponKey: String(ru.weapon || ''),
+      loadout: Array.isArray(ru.loadout) ? ru.loadout.slice() : [],
+      armyWeapons: ru.armyWeapons || {},
+      officialAbilities: Array.isArray(ru.officialAbilities) ? ru.officialAbilities.slice() : [],
+      unsupported: Array.isArray(ru.unsupported) ? ru.unsupported.slice() : [],
+      points: ru.points != null ? ru.points : null,
+      swc: ru.swc != null ? String(ru.swc) : null,
+      combatGroup: ru.combatGroup != null ? ru.combatGroup : null,
+      lieutenant: !!ru.lieutenant,
+      states: {
+        prone: !!ru.prone,
+        camo: states.indexOf('camouflaged') >= 0,
+        unconscious: states.indexOf('unconscious') >= 0 || states.indexOf('unconscious2') >= 0,
+        dead: states.indexOf('dead') >= 0
+      }
+    };
+  }
+
+  // Import an official army code (or infinityuniverse.com army URL).
+  // catalogsBundle = data/army-catalogs.json from the data part.
+  // Resolves to {units:[guest profiles], errors, warnings, points, swc,
+  // decoded, faction}; rejects with the engine's error on bad codes.
+  async function importArmyCode(code, catalogsBundle, side) {
+    var R = rules();
+    if (!available()) throw new Error('rules engine not loaded');
+    if (!catalogsBundle || !catalogsBundle.catalogs) {
+      throw new Error('army catalogs missing from the data part (rebuild the package)');
+    }
+    var importer = R['army-importer'];
+    var catalogMod = R['army-catalog'];
+    var codeMod = R['army-code'];
+    if (!importer || !catalogMod || !codeMod) throw new Error('army import modules unavailable in rules bundle');
+    var decoded = codeMod.decodeArmyCode(code);
+    var slim = catalogsBundle.catalogs[String(decoded.factionId)];
+    if (!slim) throw new Error('no bundled catalog for faction ' + decoded.factionId + ' (' + decoded.factionName + ')');
+    var catalog = Object.assign({}, slim, {
+      weapons: (catalogsBundle.weaponTables || [])[slim.weaponsTable] || []
+    });
+    await catalogMod.loadCatalog(catalog);
+    var result = await importer.importArmy(code, { autoLoad: false });
+    if (R['army-import'] && R['army-import'].registerWeapons) {
+      R['army-import'].registerWeapons(result.units || []);
+    }
+    return {
+      units: (result.units || []).map(function (u) { return fromRulesUnit(u, side); }),
+      errors: result.errors || [],
+      warnings: result.warnings || [],
+      points: result.points || 0,
+      swc: result.swc || 0,
+      decoded: result.decoded || decoded,
+      faction: catalog.faction || decoded.factionName || ''
+    };
   }
 
   // '' when the move is legal (or rules are unavailable); otherwise the
@@ -255,6 +357,8 @@
     facingForMove: facingForMove,
     toRulesUnit: toRulesUnit,
     toRulesTerrain: toRulesTerrain,
+    fromRulesUnit: fromRulesUnit,
+    importArmyCode: importArmyCode,
     moveError: moveError,
     attack: attack
   };

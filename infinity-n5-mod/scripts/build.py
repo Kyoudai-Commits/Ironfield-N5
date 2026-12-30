@@ -30,7 +30,9 @@ src/guest/rules-adapter.js (guest<->rules seam) + src/guest/entry.js.
 Rules-dependent controller methods (index.js/action-handlers.js, ESM)
 stay host-side only; the guest uses the port protocol (store/…)
 directly, and adjudicates move/attack through window.N5Rules when the
-bundle loaded. Aggregated data JSON goes in the data part.
+bundle loaded. Aggregated data JSON goes in the data part, including a
+slim army-catalog bundle (scripts/build_catalogs.py) so official army
+codes from the Infinity Army builder can be imported in the guest.
 
 Also writes Ironfield-N5.ironfield (IFP1 single-file container:
 b"IFP1" + uint32le index len + JSON [[path,size,sha256],...] +
@@ -47,6 +49,7 @@ import re
 import shutil
 import struct
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,12 +106,26 @@ def build_script_text():
     return script.encode("utf-8")
 
 
+def build_army_catalogs():
+    """Slim official-Army catalog bundle (build/army-catalogs.json)."""
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "build_catalogs.py")],
+        capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise SystemExit(f"army catalog builder failed:\n{proc.stdout}{proc.stderr}")
+    print(f"army catalogs: {proc.stdout.strip()}")
+    return json.loads((ROOT / "build" / "army-catalogs.json").read_text(encoding="utf-8"))
+
+
 def build_data_part():
     data_dir = ROOT / "data"
     files = {}
     if data_dir.is_dir():
         for path in sorted(data_dir.rglob("*.json")):
             files[path.relative_to(ROOT).as_posix()] = json.loads(path.read_text(encoding="utf-8"))
+    # Official army catalogs, slimmed (no logos); guest registers the
+    # needed faction on army-code import instead of fetching files.
+    files["data/army-catalogs.json"] = build_army_catalogs()
     rules_present = (ROOT / "src/rules").is_dir()
     payload = {
         "format": "ironfield-n5-data/1",

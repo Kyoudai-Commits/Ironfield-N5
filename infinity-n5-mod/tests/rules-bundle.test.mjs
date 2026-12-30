@@ -7,15 +7,18 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 execFileSync(process.execPath, [join(ROOT, 'scripts/bundle_rules.mjs')], { stdio: 'pipe' });
+execFileSync('python3', [join(ROOT, 'scripts/build_catalogs.py')], { stdio: 'pipe' });
 
-const sandbox = { console, structuredClone };
+const sandbox = {
+  console, structuredClone, atob, btoa, TextEncoder, TextDecoder, URL, fetch,
+};
 sandbox.window = sandbox;
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
@@ -46,6 +49,15 @@ describe('rules bundle (ESM -> classic script)', () => {
     assert.equal(typeof R.engine.visibility, 'function');
     assert.equal(typeof R.states.has, 'function');
     assert.ok(R.combat.ARMS.combi.modes.length >= 1);
+  });
+
+  test('every src/rules module registers (bundler strip regression)', () => {
+    // Guards the stripModuleSyntax incident where a JSDoc containing
+    // "an import result … from …" let the import-removal regex eat
+    // army-importer.js + awareness.js into an unterminated comment.
+    const files = readdirSync(join(ROOT, 'src/rules'))
+      .filter((f) => f.endsWith('.js')).map((f) => f.replace(/\.js$/, '')).sort();
+    assert.deepEqual(Object.keys(R).sort(), files);
   });
 
   test('bundle LoF: open ground visible, infinite wall blocks', () => {
@@ -121,5 +133,61 @@ describe('rules adapter (guest model <-> rules model)', () => {
   test('movement budget enforced by movement.validate', () => {
     assert.notEqual(A.moveError(attacker, 30, 10, [attacker, target], [], WEAPONS), '');
     assert.equal(A.moveError(attacker, 12, 10, [attacker, target], [], WEAPONS), '');
+  });
+});
+
+describe('official army catalogs + army-code import', () => {
+  const catalogs = JSON.parse(readFileSync(join(ROOT, 'build/army-catalogs.json'), 'utf8'));
+
+  test('slim bundle: 56 armies, shared weapon tables, no official logos', () => {
+    assert.equal(Object.keys(catalogs.catalogs).length, 56);
+    assert.ok(catalogs.weaponTables.length >= 1);
+    assert.ok(catalogs.weaponTables[0].length > 100);
+    for (const cat of Object.values(catalogs.catalogs)) {
+      assert.ok(cat.weaponsTable >= 0 && cat.weaponsTable < catalogs.weaponTables.length);
+      assert.ok(!('logo' in cat.entries[0]), 'entry logo paths must be stripped');
+      assert.ok(!('weapons' in cat), 'per-catalog weapon tables must be deduped');
+    }
+  });
+
+  test('official army code imports catalog-accurate, adjudicatable units', async () => {
+    const slim201 = catalogs.catalogs['201'];
+    const cat201 = { ...slim201, weapons: catalogs.weaponTables[slim201.weaponsTable] };
+    const code = R['army-import'].exampleCode(cat201);
+    const res = await A.importArmyCode(code, catalogs, 1);
+    assert.deepEqual([...res.errors], []);
+    assert.equal(res.units.length, 4);
+    assert.equal(res.faction, 'Yu Jing');
+    const lt = res.units[0];
+    assert.match(lt.name, /ZHANSHI/i);
+    assert.equal(lt.lieutenant, true);
+    assert.equal(lt.bs, 11);
+    assert.equal(lt.mov, 4);
+    assert.ok(lt.weaponKey.startsWith('army_'));
+    assert.ok(R.combat.ARMS[lt.weaponKey], 'catalog weapon registered into ARMS');
+    // Imported guest units adjudicate with their catalog weapons.
+    const shooter = { ...res.units[1], id: 'imp-a', x: 10, y: 10, facing: 0 };
+    const victim = { ...res.units[0], id: 'imp-b', side: 2, x: 14, y: 10, facing: 180 };
+    const out = A.attack(shooter, victim, [shooter, victim], [], [], () => 0.05);
+    assert.equal(out.ok, true);
+    assert.equal(out.armsKey, shooter.weaponKey);
+    assert.notEqual(A.moveError(shooter, 30, 10, [shooter, victim], [], []), '');
+  });
+});
+
+describe('weapons.json reconciliation with the official catalog table', () => {
+  const weapons = JSON.parse(readFileSync(join(ROOT, 'data/weapons.json'), 'utf8')).weapons;
+  const byId = Object.fromEntries(weapons.map((w) => [w.id, w]));
+
+  test('range bands match the official Army weapon table', () => {
+    assert.deepEqual(byId['rifle'].bands, [[8, 0], [16, 3], [32, -3], [48, -6]]);
+    assert.deepEqual(byId['sniper-rifle'].bands, [[8, -3], [16, 0], [48, 3], [96, -3]]);
+    assert.deepEqual(byId['light-shotgun'].bands, [[8, 6], [16, 0], [24, -3]]);
+    assert.deepEqual(byId['combi-rifle'].bands, [[16, 3], [32, -3], [48, -6]]);
+  });
+
+  test('direct-template burst values match the catalog', () => {
+    assert.equal(byId['e/marat'].burst, 1);
+    assert.equal(byId['zapper'].burst, 1);
   });
 });

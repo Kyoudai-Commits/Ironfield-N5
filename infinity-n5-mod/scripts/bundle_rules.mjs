@@ -128,19 +128,28 @@ function parseExports(code) {
 
 function stripModuleSyntax(code) {
   let out = code.replace(/import\.meta/g, "({url:'n5rules-bundle'})");
-  // Remove import statements entirely (single- or multi-line).
-  out = out.replace(/import\s+[\s\S]*?from\s+['"]\.?\/[\w.-]+\.js['"];?/g, '');
+  // Remove import statements entirely (single- or multi-line). Anchored
+  // to line starts and bounded by ';' so prose in comments (e.g.
+  // army-importer.js JSDoc "summary of an import result … from …")
+  // can never be eaten across statements.
+  out = out.replace(/^[ \t]*import[ \t]+[^;]*?from\s+['"]\.?\/[\w.-]+\.js['"];?/gm, '');
   // Remove `export { ... };`, `export { ... } from './x.js';`, and
   // `export * as X from './x.js';` / `export * from './x.js';` blocks.
-  out = out.replace(/export\s*\{[^}]*\}\s*(?:from\s*['"]\.?\/[\w.-]+\.js['"])?\s*;?/g, '');
-  out = out.replace(/export\s*\*\s*(?:as\s+[A-Za-z_$][\w$]*)?\s*from\s*['"]\.?\/[\w.-]+\.js['"];?/g, '');
+  out = out.replace(/^[ \t]*export\s*\{[^}]*\}\s*(?:from\s*['"]\.?\/[\w.-]+\.js['"])?\s*;?/gm, '');
+  out = out.replace(/^[ \t]*export\s*\*\s*(?:as\s+[A-Za-z_$][\w$]*)?\s*from\s*['"]\.?\/[\w.-]+\.js['"];?/gm, '');
   // `export default` -> a default-binding assignment.
-  out = out.replace(/export\s+default\s+/g, 'var __default = ');
+  out = out.replace(/^([ \t]*)export[ \t]+default[ \t]+/gm, '$1var __default = ');
   // Strip the `export` keyword from declarations, keeping the keyword.
   out = out.replace(
-    /export\s+(async\s+)?(function|class|const|let|var)\b/g,
-    (m, asyncPart, keyword) => (asyncPart ? asyncPart : '') + keyword
+    /^([ \t]*)export\s+(async\s+)?(function|class|const|let|var)\b/gm,
+    (m, indent, asyncPart, keyword) => indent + (asyncPart ? asyncPart : '') + keyword
   );
+  // Safety net: a leftover module statement means the transform missed
+  // a shape — fail loudly instead of emitting a silently broken bundle.
+  if (/^[ \t]*(import|export)\s/m.test(out)) {
+    const bad = out.split('\n').find((l) => /^[ \t]*(import|export)\s/.test(l));
+    throw new Error('bundle_rules: leftover module statement after strip: ' + bad.trim().slice(0, 120));
+  }
   return out;
 }
 
