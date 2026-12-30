@@ -15660,6 +15660,11 @@ class GameStateBridge {
     var jsonFiles = collectionIndex.files.filter(function (n) {
       return /\.json$/i.test(n);
     }).sort(function (a, b) {
+      // Model/save JSONs (TTS exports) first, then smallest: the enrichment
+      // only reads a few files whole, so prioritise likely name sources.
+      var pa = /model|save|infinity/i.test(a) ? 0 : 1;
+      var pb = /model|save|infinity/i.test(b) ? 0 : 1;
+      if (pa !== pb) return pa - pb;
       var sa = (collectionIndex.byName[a.toLowerCase()] || {}).size || 0;
       var sb = (collectionIndex.byName[b.toLowerCase()] || {}).size || 0;
       return sa - sb;

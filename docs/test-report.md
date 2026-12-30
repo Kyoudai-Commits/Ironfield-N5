@@ -702,3 +702,36 @@ REF/TERRAIN — tap raycasts to the same actions as the DOM hex row).
 The wooden frame and skyline backdrop from the previous commit
 remain. Tests 30/30 (hex-tile geometry + texture set). Build:
 guest 844,545 B, validator PASS (unsigned warning only).
+
+## 2026-12-29 — User's uploaded zip on main analysed (minified JSON.zip)
+
+Found on main (commit 95d2b3b, uploaded via GitHub web):
+`minified JSON.zip` (25.9 MB, 13 saves, 350 MB uncompressed) — the
+user's full TTS Infinity library: main N5 game save, IGL Maps,
+Coupe de la poissonnerie, WIP 12 Podcast collection, TheMachine
+maps, Terrain Kit, Ktulhuist terrain, Lobo maps, and four model
+libraries (N5 Models, French Community, 3D Miniatures Project,
+N4 Models). The earlier attachment never reached the sandbox;
+content was read from origin/main without committing it to the
+branch (extracted under /tmp only).
+
+Findings:
+- `Infinity-The-Game-N5.json` frame is byte-identical in structure
+  to TS_Save_12524 already measured: Terrain Table (0,-43.4,-58.8)
+  scale 80x40, menu hexes z=-49..-59, HandTriggers x=+-52 / z=+59,
+  Sky_Forest, custom wood Table, grid 4 units (1 unit = 1 inch).
+  Guest environment from the previous commit already matches.
+- Layout extraction attempts (bag-local transforms, no mesh bounds;
+  Coupe/WIP saves store maps as spawnable kits, not deployed world
+  transforms) confirm the shipped guest maps are the right source:
+  all 205 IGL layouts in `data/igl-maps.json` were extracted from
+  the same IGL Maps save included in this zip.
+- Model-library saves are handled by the guest as-is: Workshop JSON
+  enrichment parses TTS saves (CustomMesh.MeshURL -> nickname). One
+  robustness fix shipped: enrichment now prioritises
+  model/save/infinity-named JSONs before smallest-first when
+  choosing which few files to read whole.
+
+PR #5 remains OPEN (main game.json still v1.0.0); merging it brings
+v1.4.0 + all guest work to main. The zip is already on main and
+does not conflict with the PR.
