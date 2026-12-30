@@ -471,3 +471,28 @@ extension descriptor; `tt`/`ha`/`Zk` remain signature-gated).
 - First desktop real-client rendering evidence for the current root table
   (previously unverified locally). Local-collection matching itself remains
   user-side (files stay on the user's PC).
+
+## 2026-12-29 — Battlefield visual rebuild towards Table40 look (v1.2.0)
+
+- User shared Table40 repo/screenshot as the target look. Breakdown: painted
+  miniatures are players' own local-collection models (textures, supplied
+  separately); the dense desert terrain is themed scenery pieces. Neither
+  ships inside either game download.
+- Client audit (`wE` renderer): `parts` values are unit fractions of
+  `diameterIn` (official example pieces confirm); the renderer multiplies
+  part offsets/sizes by `diameterIn`. Our pre-v1.2 parts were authored in
+  inches, so large-silhouette pawns/tokens rendered oversized. Fixed all
+  parts-based pieces to unit fractions.
+- Schema caps found by validator: part offset [-4,4], dimension [0.01,5] —
+  tall buildings are now authored in inches and converted to fractions.
+- New detail: buildings rebuilt as parts (plinth, lit/dark window rows, door,
+  roof slab + parapet, rooftop box/antenna; 28 parts each); humanoid trooper
+  stand-ins (legs/torso/helmet/visor/rifle/backpack/antenna); +12 scenery
+  pieces: 2 containers, 2 ruined walls, 2 barriers, 2 planters, 2 holo signs,
+  1 bunker, 1 crate stack. 63 pieces / 361 parts / 14 rigid / 108,465 bytes;
+  no base overlaps; validator PASS. v1.1.0 appearance links reset on update
+  (hash changed) — re-match once.
+- Honest remaining gap vs Table40 screenshot: community-imported OBJ models
+  render single-colour (no textures/materials in `Qa`); painted/textured
+  miniatures require coloured-part `.object.json` models or the signed
+  extension's textured collection path (not implemented in our guest).

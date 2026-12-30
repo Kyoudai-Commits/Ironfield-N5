@@ -2,7 +2,7 @@
   "format": "ironfield.community/1",
   "id": "ironfield-n5-neutral",
   "title": "Ironfield N5 \u2014 Neutral Skirmish",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "Fan project \u2014 unaffiliated with Ironfield",
   "licence": "MIT",
   "objective": "Faction- and mission-neutral Infinity N5 table. Players bring their own armies and the official mission they choose. Ghost markers pass through pieces \u2014 they are generic state markers for the table (objective A/B, reserves, orders, wound, prone, impetuous, power-up, camo, stun, retreat) \u2014 not official token art. Buildings and low cover are fixed; the blue deploy zone has more cover than the red (per official N5 layout advice). Automated: camera, lobby, turns, score, tokens, measurement, sight, deployment, object copies. Manual: initiative, orders, states, dice and all combat.",
@@ -29,14 +29,288 @@
         "bounce": 0.35,
         "drag": 3
       },
-      "rigid": {
-        "shape": "box",
-        "width": 4.51,
-        "height": 4.4,
-        "depth": 4.51,
-        "material": "steel"
-      },
-      "colour": "#3d4d61"
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.0273,
+          "z": 0.0,
+          "width": 0.8745,
+          "height": 0.0545,
+          "depth": 0.8745,
+          "colour": "#3a4149"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.4273,
+          "z": 0.0,
+          "width": 0.82,
+          "height": 0.8,
+          "depth": 0.82,
+          "colour": "#707684"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.8491,
+          "z": 0.0,
+          "width": 0.8636,
+          "height": 0.0436,
+          "depth": 0.8636,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.9018,
+          "z": 0.4209,
+          "width": 0.8636,
+          "height": 0.0636,
+          "depth": 0.0218,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.9018,
+          "z": -0.4209,
+          "width": 0.8636,
+          "height": 0.0636,
+          "depth": 0.0218,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": 0.4209,
+          "y": 0.9018,
+          "z": 0.0,
+          "width": 0.0218,
+          "height": 0.0636,
+          "depth": 0.8636,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": -0.4209,
+          "y": 0.9018,
+          "z": 0.0,
+          "width": 0.0218,
+          "height": 0.0636,
+          "depth": 0.8636,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1455,
+          "z": 0.4155,
+          "width": 0.1273,
+          "height": 0.2364,
+          "depth": 0.0109,
+          "colour": "#232a33"
+        },
+        {
+          "kind": "box",
+          "x": 0.1804,
+          "y": 0.9255,
+          "z": -0.164,
+          "width": 0.1636,
+          "height": 0.1091,
+          "depth": 0.1636,
+          "colour": "#454e59"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.205,
+          "y": 0.9909,
+          "z": 0.123,
+          "width": 0.0145,
+          "height": 0.2545,
+          "depth": 0.0145,
+          "colour": "#cbd5e1"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.3313,
+          "z": 0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.3313,
+          "z": 0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.3313,
+          "z": 0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.3313,
+          "z": -0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.3313,
+          "z": -0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.4155,
+          "y": 0.3313,
+          "z": -0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.4155,
+          "y": 0.3313,
+          "z": 0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.4155,
+          "y": 0.3313,
+          "z": -0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.4155,
+          "y": 0.3313,
+          "z": 0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.6033,
+          "z": 0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.6033,
+          "z": 0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.6033,
+          "z": 0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.6033,
+          "z": -0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.6033,
+          "z": -0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.4155,
+          "y": 0.6033,
+          "z": -0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.4155,
+          "y": 0.6033,
+          "z": 0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.4155,
+          "y": 0.6033,
+          "z": -0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.4155,
+          "y": 0.6033,
+          "z": 0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        }
+      ]
     },
     {
       "id": "tower-mid",
@@ -54,14 +328,288 @@
         "bounce": 0.35,
         "drag": 3
       },
-      "rigid": {
-        "shape": "box",
-        "width": 4.92,
-        "height": 5.1,
-        "depth": 4.92,
-        "material": "steel"
-      },
-      "colour": "#3d4d61"
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.025,
+          "z": 0.0,
+          "width": 0.87,
+          "height": 0.05,
+          "depth": 0.87,
+          "colour": "#3a4149"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.45,
+          "z": 0.0,
+          "width": 0.82,
+          "height": 0.85,
+          "depth": 0.82,
+          "colour": "#5f7082"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.895,
+          "z": 0.0,
+          "width": 0.86,
+          "height": 0.04,
+          "depth": 0.86,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.9433,
+          "z": 0.42,
+          "width": 0.86,
+          "height": 0.0583,
+          "depth": 0.02,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.9433,
+          "z": -0.42,
+          "width": 0.86,
+          "height": 0.0583,
+          "depth": 0.02,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": 0.42,
+          "y": 0.9433,
+          "z": 0.0,
+          "width": 0.02,
+          "height": 0.0583,
+          "depth": 0.86,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": -0.42,
+          "y": 0.9433,
+          "z": 0.0,
+          "width": 0.02,
+          "height": 0.0583,
+          "depth": 0.86,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1333,
+          "z": 0.415,
+          "width": 0.1167,
+          "height": 0.2167,
+          "depth": 0.01,
+          "colour": "#232a33"
+        },
+        {
+          "kind": "box",
+          "x": 0.1804,
+          "y": 0.965,
+          "z": -0.164,
+          "width": 0.15,
+          "height": 0.1,
+          "depth": 0.15,
+          "colour": "#454e59"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.205,
+          "y": 1.025,
+          "z": 0.123,
+          "width": 0.0133,
+          "height": 0.2333,
+          "depth": 0.0133,
+          "colour": "#cbd5e1"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.348,
+          "z": 0.415,
+          "width": 0.0917,
+          "height": 0.1333,
+          "depth": 0.01,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.348,
+          "z": 0.415,
+          "width": 0.0917,
+          "height": 0.1333,
+          "depth": 0.01,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.348,
+          "z": 0.415,
+          "width": 0.0917,
+          "height": 0.1333,
+          "depth": 0.01,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.348,
+          "z": -0.415,
+          "width": 0.0917,
+          "height": 0.1333,
+          "depth": 0.01,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.348,
+          "z": -0.415,
+          "width": 0.0917,
+          "height": 0.1333,
+          "depth": 0.01,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.415,
+          "y": 0.348,
+          "z": -0.205,
+          "width": 0.01,
+          "height": 0.1333,
+          "depth": 0.0917,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.415,
+          "y": 0.348,
+          "z": 0.205,
+          "width": 0.01,
+          "height": 0.1333,
+          "depth": 0.0917,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.415,
+          "y": 0.348,
+          "z": -0.205,
+          "width": 0.01,
+          "height": 0.1333,
+          "depth": 0.0917,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.415,
+          "y": 0.348,
+          "z": 0.205,
+          "width": 0.01,
+          "height": 0.1333,
+          "depth": 0.0917,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.637,
+          "z": 0.415,
+          "width": 0.0917,
+          "height": 0.1333,
+          "depth": 0.01,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.637,
+          "z": 0.415,
+          "width": 0.0917,
+          "height": 0.1333,
+          "depth": 0.01,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.637,
+          "z": 0.415,
+          "width": 0.0917,
+          "height": 0.1333,
+          "depth": 0.01,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.637,
+          "z": -0.415,
+          "width": 0.0917,
+          "height": 0.1333,
+          "depth": 0.01,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.637,
+          "z": -0.415,
+          "width": 0.0917,
+          "height": 0.1333,
+          "depth": 0.01,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.415,
+          "y": 0.637,
+          "z": -0.205,
+          "width": 0.01,
+          "height": 0.1333,
+          "depth": 0.0917,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.415,
+          "y": 0.637,
+          "z": 0.205,
+          "width": 0.01,
+          "height": 0.1333,
+          "depth": 0.0917,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.415,
+          "y": 0.637,
+          "z": -0.205,
+          "width": 0.01,
+          "height": 0.1333,
+          "depth": 0.0917,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.415,
+          "y": 0.637,
+          "z": 0.205,
+          "width": 0.01,
+          "height": 0.1333,
+          "depth": 0.0917,
+          "colour": "#16202b"
+        }
+      ]
     },
     {
       "id": "tower-south",
@@ -79,14 +627,288 @@
         "bounce": 0.35,
         "drag": 3
       },
-      "rigid": {
-        "shape": "box",
-        "width": 4.51,
-        "height": 3.8,
-        "depth": 4.51,
-        "material": "steel"
-      },
-      "colour": "#3d4d61"
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.0273,
+          "z": 0.0,
+          "width": 0.8745,
+          "height": 0.0545,
+          "depth": 0.8745,
+          "colour": "#3a4149"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.3727,
+          "z": 0.0,
+          "width": 0.82,
+          "height": 0.6909,
+          "depth": 0.82,
+          "colour": "#7d6f5c"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.74,
+          "z": 0.0,
+          "width": 0.8636,
+          "height": 0.0436,
+          "depth": 0.8636,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.7927,
+          "z": 0.4209,
+          "width": 0.8636,
+          "height": 0.0636,
+          "depth": 0.0218,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.7927,
+          "z": -0.4209,
+          "width": 0.8636,
+          "height": 0.0636,
+          "depth": 0.0218,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": 0.4209,
+          "y": 0.7927,
+          "z": 0.0,
+          "width": 0.0218,
+          "height": 0.0636,
+          "depth": 0.8636,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": -0.4209,
+          "y": 0.7927,
+          "z": 0.0,
+          "width": 0.0218,
+          "height": 0.0636,
+          "depth": 0.8636,
+          "colour": "#333c47"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1455,
+          "z": 0.4155,
+          "width": 0.1273,
+          "height": 0.2364,
+          "depth": 0.0109,
+          "colour": "#232a33"
+        },
+        {
+          "kind": "box",
+          "x": 0.1804,
+          "y": 0.8164,
+          "z": -0.164,
+          "width": 0.1636,
+          "height": 0.1091,
+          "depth": 0.1636,
+          "colour": "#454e59"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.205,
+          "y": 0.8818,
+          "z": 0.123,
+          "width": 0.0145,
+          "height": 0.2545,
+          "depth": 0.0145,
+          "colour": "#cbd5e1"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2898,
+          "z": 0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2898,
+          "z": 0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2898,
+          "z": 0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2898,
+          "z": -0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2898,
+          "z": -0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.4155,
+          "y": 0.2898,
+          "z": -0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.4155,
+          "y": 0.2898,
+          "z": 0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.4155,
+          "y": 0.2898,
+          "z": -0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.4155,
+          "y": 0.2898,
+          "z": 0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.5247,
+          "z": 0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.5247,
+          "z": 0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.5247,
+          "z": 0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.5247,
+          "z": -0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.5247,
+          "z": -0.4155,
+          "width": 0.1,
+          "height": 0.1455,
+          "depth": 0.0109,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.4155,
+          "y": 0.5247,
+          "z": -0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.4155,
+          "y": 0.5247,
+          "z": 0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.4155,
+          "y": 0.5247,
+          "z": -0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": -0.4155,
+          "y": 0.5247,
+          "z": 0.205,
+          "width": 0.0109,
+          "height": 0.1455,
+          "depth": 0.1,
+          "colour": "#16202b"
+        }
+      ]
     },
     {
       "id": "cover-1",
@@ -358,21 +1180,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 1.1,
+          "y": 1.667,
           "z": 0,
-          "width": 0.12,
-          "height": 2.2,
-          "depth": 0.12,
+          "width": 0.2,
+          "height": 3.333,
+          "depth": 0.2,
           "colour": "#2b3a46"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 2.45,
+          "y": 3.917,
           "z": 0,
-          "width": 0.42,
-          "height": 0.4,
-          "depth": 0.42,
+          "width": 0.7,
+          "height": 0.667,
+          "depth": 0.7,
           "colour": "#ffd36d"
         }
       ]
@@ -397,21 +1219,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 1.1,
+          "y": 1.667,
           "z": 0,
-          "width": 0.12,
-          "height": 2.2,
-          "depth": 0.12,
+          "width": 0.2,
+          "height": 3.333,
+          "depth": 0.2,
           "colour": "#2b3a46"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 2.45,
+          "y": 3.917,
           "z": 0,
-          "width": 0.42,
-          "height": 0.4,
-          "depth": 0.42,
+          "width": 0.7,
+          "height": 0.667,
+          "depth": 0.7,
           "colour": "#ffd36d"
         }
       ]
@@ -436,21 +1258,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 1.1,
+          "y": 1.667,
           "z": 0,
-          "width": 0.12,
-          "height": 2.2,
-          "depth": 0.12,
+          "width": 0.2,
+          "height": 3.333,
+          "depth": 0.2,
           "colour": "#2b3a46"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 2.45,
+          "y": 3.917,
           "z": 0,
-          "width": 0.42,
-          "height": 0.4,
-          "depth": 0.42,
+          "width": 0.7,
+          "height": 0.667,
+          "depth": 0.7,
           "colour": "#ffd36d"
         }
       ]
@@ -475,21 +1297,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 1.1,
+          "y": 1.667,
           "z": 0,
-          "width": 0.12,
-          "height": 2.2,
-          "depth": 0.12,
+          "width": 0.2,
+          "height": 3.333,
+          "depth": 0.2,
           "colour": "#2b3a46"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 2.45,
+          "y": 3.917,
           "z": 0,
-          "width": 0.42,
-          "height": 0.4,
-          "depth": 0.42,
+          "width": 0.7,
+          "height": 0.667,
+          "depth": 0.7,
           "colour": "#ffd36d"
         }
       ]
@@ -595,6 +1417,724 @@
       "colour": "#8a6f4d"
     },
     {
+      "id": "container-w",
+      "label": "Container W",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 4.6,
+      "xIn": 14,
+      "yIn": 27.5,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1848,
+          "z": 0.0,
+          "width": 0.913,
+          "height": 0.3696,
+          "depth": 0.3913,
+          "colour": "#a8543c"
+        },
+        {
+          "kind": "box",
+          "x": -0.3478,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": -0.1739,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.1739,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.3478,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.387,
+          "z": 0.0,
+          "width": 0.9348,
+          "height": 0.0348,
+          "depth": 0.413,
+          "colour": "#39424e"
+        }
+      ]
+    },
+    {
+      "id": "container-e",
+      "label": "Container E",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 4.6,
+      "xIn": 36,
+      "yIn": 16.5,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1848,
+          "z": 0.0,
+          "width": 0.913,
+          "height": 0.3696,
+          "depth": 0.3913,
+          "colour": "#3f7d8c"
+        },
+        {
+          "kind": "box",
+          "x": -0.3478,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": -0.1739,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.1739,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.3478,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.387,
+          "z": 0.0,
+          "width": 0.9348,
+          "height": 0.0348,
+          "depth": 0.413,
+          "colour": "#39424e"
+        }
+      ]
+    },
+    {
+      "id": "ruin-w",
+      "label": "Ruin W",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 3.4,
+      "xIn": 15.5,
+      "yIn": 37,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": -0.2059,
+          "y": 0.2353,
+          "z": 0.0,
+          "width": 0.7647,
+          "height": 0.4706,
+          "depth": 0.1029,
+          "colour": "#8a8378"
+        },
+        {
+          "kind": "box",
+          "x": 0.1324,
+          "y": 0.5441,
+          "z": 0.0,
+          "width": 0.3235,
+          "height": 0.1471,
+          "depth": 0.1029,
+          "colour": "#7a7468"
+        },
+        {
+          "kind": "box",
+          "x": -0.5441,
+          "y": 0.1618,
+          "z": 0.2059,
+          "width": 0.1029,
+          "height": 0.3235,
+          "depth": 0.5294,
+          "colour": "#948c7e"
+        }
+      ]
+    },
+    {
+      "id": "ruin-e",
+      "label": "Ruin E",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 3.4,
+      "xIn": 32.5,
+      "yIn": 10.5,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": -0.2059,
+          "y": 0.2353,
+          "z": 0.0,
+          "width": 0.7647,
+          "height": 0.4706,
+          "depth": 0.1029,
+          "colour": "#8a8378"
+        },
+        {
+          "kind": "box",
+          "x": 0.1324,
+          "y": 0.5441,
+          "z": 0.0,
+          "width": 0.3235,
+          "height": 0.1471,
+          "depth": 0.1029,
+          "colour": "#7a7468"
+        },
+        {
+          "kind": "box",
+          "x": -0.5441,
+          "y": 0.1618,
+          "z": 0.2059,
+          "width": 0.1029,
+          "height": 0.3235,
+          "depth": 0.5294,
+          "colour": "#948c7e"
+        }
+      ]
+    },
+    {
+      "id": "barrier-w",
+      "label": "Barrier W",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 2.4,
+      "xIn": 21,
+      "yIn": 20.5,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1042,
+          "z": 0.0,
+          "width": 0.9167,
+          "height": 0.2083,
+          "depth": 0.375,
+          "colour": "#9aa0a3"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2917,
+          "z": -0.0625,
+          "width": 0.9167,
+          "height": 0.1667,
+          "depth": 0.2292,
+          "colour": "#aab0b3"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2292,
+          "z": 0.1958,
+          "width": 0.9167,
+          "height": 0.0583,
+          "depth": 0.0208,
+          "colour": "#d9a441"
+        }
+      ]
+    },
+    {
+      "id": "barrier-e",
+      "label": "Barrier E",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 2.4,
+      "xIn": 27,
+      "yIn": 27.5,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1042,
+          "z": 0.0,
+          "width": 0.9167,
+          "height": 0.2083,
+          "depth": 0.375,
+          "colour": "#9aa0a3"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2917,
+          "z": -0.0625,
+          "width": 0.9167,
+          "height": 0.1667,
+          "depth": 0.2292,
+          "colour": "#aab0b3"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2292,
+          "z": 0.1958,
+          "width": 0.9167,
+          "height": 0.0583,
+          "depth": 0.0208,
+          "colour": "#d9a441"
+        }
+      ]
+    },
+    {
+      "id": "tree-w",
+      "label": "Planter W",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.8,
+      "xIn": 12,
+      "yIn": 16,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1389,
+          "z": 0.0,
+          "width": 0.8333,
+          "height": 0.2778,
+          "depth": 0.8333,
+          "colour": "#5c564c"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.0,
+          "y": 0.5833,
+          "z": 0.0,
+          "width": 0.1222,
+          "height": 0.6667,
+          "depth": 0.1222,
+          "colour": "#6b4f35"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.0,
+          "y": 1.1111,
+          "z": 0.0,
+          "width": 0.8333,
+          "height": 0.7222,
+          "depth": 0.8333,
+          "colour": "#4f7a4a"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.25,
+          "y": 0.8889,
+          "z": 0.1667,
+          "width": 0.5,
+          "height": 0.4444,
+          "depth": 0.5,
+          "colour": "#5f8c57"
+        }
+      ]
+    },
+    {
+      "id": "tree-e",
+      "label": "Planter E",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.8,
+      "xIn": 36,
+      "yIn": 32,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1389,
+          "z": 0.0,
+          "width": 0.8333,
+          "height": 0.2778,
+          "depth": 0.8333,
+          "colour": "#5c564c"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.0,
+          "y": 0.5833,
+          "z": 0.0,
+          "width": 0.1222,
+          "height": 0.6667,
+          "depth": 0.1222,
+          "colour": "#6b4f35"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.0,
+          "y": 1.1111,
+          "z": 0.0,
+          "width": 0.8333,
+          "height": 0.7222,
+          "depth": 0.8333,
+          "colour": "#4f7a4a"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.25,
+          "y": 0.8889,
+          "z": 0.1667,
+          "width": 0.5,
+          "height": 0.4444,
+          "depth": 0.5,
+          "colour": "#5f8c57"
+        }
+      ]
+    },
+    {
+      "id": "sign-nw",
+      "label": "Holo Sign NW",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 2.2,
+      "xIn": 18.5,
+      "yIn": 8,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": -0.3182,
+          "y": 0.4545,
+          "z": 0.0,
+          "width": 0.0545,
+          "height": 0.9091,
+          "depth": 0.0545,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.3182,
+          "y": 0.4545,
+          "z": 0.0,
+          "width": 0.0545,
+          "height": 0.9091,
+          "depth": 0.0545,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.9545,
+          "z": 0.0,
+          "width": 0.9091,
+          "height": 0.4091,
+          "depth": 0.0455,
+          "colour": "#2e86ab"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.9545,
+          "z": 0.0,
+          "width": 0.7273,
+          "height": 0.25,
+          "depth": 0.0545,
+          "colour": "#eaf6ff"
+        }
+      ]
+    },
+    {
+      "id": "sign-se",
+      "label": "Holo Sign SE",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 2.2,
+      "xIn": 29.5,
+      "yIn": 40,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": -0.3182,
+          "y": 0.4545,
+          "z": 0.0,
+          "width": 0.0545,
+          "height": 0.9091,
+          "depth": 0.0545,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.3182,
+          "y": 0.4545,
+          "z": 0.0,
+          "width": 0.0545,
+          "height": 0.9091,
+          "depth": 0.0545,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.9545,
+          "z": 0.0,
+          "width": 0.9091,
+          "height": 0.4091,
+          "depth": 0.0455,
+          "colour": "#d9a441"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.9545,
+          "z": 0.0,
+          "width": 0.7273,
+          "height": 0.25,
+          "depth": 0.0545,
+          "colour": "#eaf6ff"
+        }
+      ]
+    },
+    {
+      "id": "bunker-sw",
+      "label": "Bunker SW",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 3.6,
+      "xIn": 15,
+      "yIn": 42,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1667,
+          "z": 0.0,
+          "width": 0.8889,
+          "height": 0.3333,
+          "depth": 0.6111,
+          "colour": "#6e7276"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.3667,
+          "z": 0.0,
+          "width": 0.9444,
+          "height": 0.0667,
+          "depth": 0.6667,
+          "colour": "#4a5058"
+        },
+        {
+          "kind": "box",
+          "x": -0.1944,
+          "y": 0.2083,
+          "z": 0.3139,
+          "width": 0.25,
+          "height": 0.0694,
+          "depth": 0.0167,
+          "colour": "#141a21"
+        },
+        {
+          "kind": "box",
+          "x": 0.1944,
+          "y": 0.2083,
+          "z": 0.3139,
+          "width": 0.25,
+          "height": 0.0694,
+          "depth": 0.0167,
+          "colour": "#141a21"
+        }
+      ]
+    },
+    {
+      "id": "crates-sw",
+      "label": "Crates SW",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 2.0,
+      "xIn": 20,
+      "yIn": 31.5,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.225,
+          "z": 0.0,
+          "width": 0.85,
+          "height": 0.45,
+          "depth": 0.85,
+          "colour": "#9a7b4f"
+        },
+        {
+          "kind": "box",
+          "x": 0.075,
+          "y": 0.65,
+          "z": -0.05,
+          "width": 0.65,
+          "height": 0.4,
+          "depth": 0.65,
+          "colour": "#6d7a52"
+        },
+        {
+          "kind": "box",
+          "x": -0.05,
+          "y": 0.87,
+          "z": 0.025,
+          "width": 0.7,
+          "height": 0.04,
+          "depth": 0.7,
+          "colour": "#7c6540"
+        }
+      ]
+    },
+    {
       "id": "blue-s1a",
       "label": "Blue 1 \u00b7 S1",
       "team": "blue",
@@ -615,70 +2155,120 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.046875,
+          "y": 0.06,
           "z": 0,
           "width": 0.92,
-          "height": 0.09375,
+          "height": 0.12,
           "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.22499999999999998,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 0.66,
-          "height": 0.44999999999999996,
-          "depth": 0.66,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#46627f"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.48750000000000004,
-          "z": 0,
-          "width": 0.4,
-          "height": 0.325,
-          "depth": 0.4,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
         },
         {
           "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
           "x": -0.34,
-          "y": 0.34375,
+          "y": 0.84,
           "z": 0,
           "width": 0.24,
-          "height": 0.15,
+          "height": 0.24,
           "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
           "x": 0.34,
-          "y": 0.34375,
+          "y": 0.84,
           "z": 0,
           "width": 0.24,
-          "height": 0.15,
+          "height": 0.24,
           "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.28125,
-          "z": -0.3,
-          "width": 0.36,
-          "height": 0.2625,
-          "depth": 0.18,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#2b3a46"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.16,
-          "y": 0.7374999999999999,
+          "x": 0.18,
+          "y": 1.32,
           "z": -0.1,
           "width": 0.05,
-          "height": 0.22499999999999998,
+          "height": 0.42,
           "depth": 0.05,
           "colour": "#cbd5e1"
         }
@@ -705,70 +2295,120 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.046875,
+          "y": 0.06,
           "z": 0,
           "width": 0.92,
-          "height": 0.09375,
+          "height": 0.12,
           "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.22499999999999998,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 0.66,
-          "height": 0.44999999999999996,
-          "depth": 0.66,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#46627f"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.48750000000000004,
-          "z": 0,
-          "width": 0.4,
-          "height": 0.325,
-          "depth": 0.4,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
         },
         {
           "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
           "x": -0.34,
-          "y": 0.34375,
+          "y": 0.84,
           "z": 0,
           "width": 0.24,
-          "height": 0.15,
+          "height": 0.24,
           "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
           "x": 0.34,
-          "y": 0.34375,
+          "y": 0.84,
           "z": 0,
           "width": 0.24,
-          "height": 0.15,
+          "height": 0.24,
           "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.28125,
-          "z": -0.3,
-          "width": 0.36,
-          "height": 0.2625,
-          "depth": 0.18,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#2b3a46"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.16,
-          "y": 0.7374999999999999,
+          "x": 0.18,
+          "y": 1.32,
           "z": -0.1,
           "width": 0.05,
-          "height": 0.22499999999999998,
+          "height": 0.42,
           "depth": 0.05,
           "colour": "#cbd5e1"
         }
@@ -795,71 +2435,121 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07359375,
+          "y": 0.06,
           "z": 0,
-          "width": 1.4444000000000001,
-          "height": 0.1471875,
-          "depth": 1.4444000000000001,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.35324999999999995,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.0362,
-          "height": 0.7064999999999999,
-          "depth": 1.0362,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#46627f"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.765375,
-          "z": 0,
-          "width": 0.6280000000000001,
-          "height": 0.51025,
-          "depth": 0.6280000000000001,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
         },
         {
           "kind": "sphere",
-          "x": -0.5338,
-          "y": 0.5396875,
+          "x": 0,
+          "y": 1.02,
           "z": 0,
-          "width": 0.3768,
-          "height": 0.2355,
-          "depth": 0.3768,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
-          "x": 0.5338,
-          "y": 0.5396875,
+          "x": 0.34,
+          "y": 0.84,
           "z": 0,
-          "width": 0.3768,
-          "height": 0.2355,
-          "depth": 0.3768,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.44156249999999997,
-          "z": -0.471,
-          "width": 0.5652,
-          "height": 0.41212499999999996,
-          "depth": 0.2826,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#2b3a46"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.25120000000000003,
-          "y": 1.157875,
-          "z": -0.15700000000000003,
-          "width": 0.07850000000000001,
-          "height": 0.35324999999999995,
-          "depth": 0.07850000000000001,
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
           "colour": "#cbd5e1"
         }
       ]
@@ -885,71 +2575,121 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.10171875,
+          "y": 0.06,
           "z": 0,
-          "width": 1.9964,
-          "height": 0.2034375,
-          "depth": 1.9964,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.48824999999999996,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.4322,
-          "height": 0.9764999999999999,
-          "depth": 1.4322,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#46627f"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 1.057875,
-          "z": 0,
-          "width": 0.868,
-          "height": 0.70525,
-          "depth": 0.868,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
         },
         {
           "kind": "sphere",
-          "x": -0.7378,
-          "y": 0.7459375,
+          "x": 0,
+          "y": 1.02,
           "z": 0,
-          "width": 0.5207999999999999,
-          "height": 0.32549999999999996,
-          "depth": 0.5207999999999999,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
-          "x": 0.7378,
-          "y": 0.7459375,
+          "x": 0.34,
+          "y": 0.84,
           "z": 0,
-          "width": 0.5207999999999999,
-          "height": 0.32549999999999996,
-          "depth": 0.5207999999999999,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.6103125,
-          "z": -0.6509999999999999,
-          "width": 0.7811999999999999,
-          "height": 0.5696249999999999,
-          "depth": 0.39059999999999995,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#2b3a46"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.3472,
-          "y": 1.6003749999999999,
-          "z": -0.217,
-          "width": 0.1085,
-          "height": 0.48824999999999996,
-          "depth": 0.1085,
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
           "colour": "#cbd5e1"
         }
       ]
@@ -975,71 +2715,121 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.10171875,
+          "y": 0.06,
           "z": 0,
-          "width": 1.9964,
-          "height": 0.2034375,
-          "depth": 1.9964,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.48824999999999996,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.4322,
-          "height": 0.9764999999999999,
-          "depth": 1.4322,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#46627f"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 1.057875,
-          "z": 0,
-          "width": 0.868,
-          "height": 0.70525,
-          "depth": 0.868,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
         },
         {
           "kind": "sphere",
-          "x": -0.7378,
-          "y": 0.7459375,
+          "x": 0,
+          "y": 1.02,
           "z": 0,
-          "width": 0.5207999999999999,
-          "height": 0.32549999999999996,
-          "depth": 0.5207999999999999,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
-          "x": 0.7378,
-          "y": 0.7459375,
+          "x": 0.34,
+          "y": 0.84,
           "z": 0,
-          "width": 0.5207999999999999,
-          "height": 0.32549999999999996,
-          "depth": 0.5207999999999999,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.6103125,
-          "z": -0.6509999999999999,
-          "width": 0.7811999999999999,
-          "height": 0.5696249999999999,
-          "depth": 0.39059999999999995,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#2b3a46"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.3472,
-          "y": 1.6003749999999999,
-          "z": -0.217,
-          "width": 0.1085,
-          "height": 0.48824999999999996,
-          "depth": 0.1085,
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
           "colour": "#cbd5e1"
         }
       ]
@@ -1065,70 +2855,120 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.046875,
+          "y": 0.06,
           "z": 0,
           "width": 0.92,
-          "height": 0.09375,
+          "height": 0.12,
           "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.22499999999999998,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 0.66,
-          "height": 0.44999999999999996,
-          "depth": 0.66,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#7d5647"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.48750000000000004,
-          "z": 0,
-          "width": 0.4,
-          "height": 0.325,
-          "depth": 0.4,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
         },
         {
           "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
           "x": -0.34,
-          "y": 0.34375,
+          "y": 0.84,
           "z": 0,
           "width": 0.24,
-          "height": 0.15,
+          "height": 0.24,
           "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
           "x": 0.34,
-          "y": 0.34375,
+          "y": 0.84,
           "z": 0,
           "width": 0.24,
-          "height": 0.15,
+          "height": 0.24,
           "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.28125,
-          "z": -0.3,
-          "width": 0.36,
-          "height": 0.2625,
-          "depth": 0.18,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#3a2e2a"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.16,
-          "y": 0.7374999999999999,
+          "x": 0.18,
+          "y": 1.32,
           "z": -0.1,
           "width": 0.05,
-          "height": 0.22499999999999998,
+          "height": 0.42,
           "depth": 0.05,
           "colour": "#cbd5e1"
         }
@@ -1155,70 +2995,120 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.046875,
+          "y": 0.06,
           "z": 0,
           "width": 0.92,
-          "height": 0.09375,
+          "height": 0.12,
           "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.22499999999999998,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 0.66,
-          "height": 0.44999999999999996,
-          "depth": 0.66,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#7d5647"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.48750000000000004,
-          "z": 0,
-          "width": 0.4,
-          "height": 0.325,
-          "depth": 0.4,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
         },
         {
           "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
           "x": -0.34,
-          "y": 0.34375,
+          "y": 0.84,
           "z": 0,
           "width": 0.24,
-          "height": 0.15,
+          "height": 0.24,
           "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
           "x": 0.34,
-          "y": 0.34375,
+          "y": 0.84,
           "z": 0,
           "width": 0.24,
-          "height": 0.15,
+          "height": 0.24,
           "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.28125,
-          "z": -0.3,
-          "width": 0.36,
-          "height": 0.2625,
-          "depth": 0.18,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#3a2e2a"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.16,
-          "y": 0.7374999999999999,
+          "x": 0.18,
+          "y": 1.32,
           "z": -0.1,
           "width": 0.05,
-          "height": 0.22499999999999998,
+          "height": 0.42,
           "depth": 0.05,
           "colour": "#cbd5e1"
         }
@@ -1245,71 +3135,121 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07359375,
+          "y": 0.06,
           "z": 0,
-          "width": 1.4444000000000001,
-          "height": 0.1471875,
-          "depth": 1.4444000000000001,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.35324999999999995,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.0362,
-          "height": 0.7064999999999999,
-          "depth": 1.0362,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#7d5647"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.765375,
-          "z": 0,
-          "width": 0.6280000000000001,
-          "height": 0.51025,
-          "depth": 0.6280000000000001,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
         },
         {
           "kind": "sphere",
-          "x": -0.5338,
-          "y": 0.5396875,
+          "x": 0,
+          "y": 1.02,
           "z": 0,
-          "width": 0.3768,
-          "height": 0.2355,
-          "depth": 0.3768,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
-          "x": 0.5338,
-          "y": 0.5396875,
+          "x": 0.34,
+          "y": 0.84,
           "z": 0,
-          "width": 0.3768,
-          "height": 0.2355,
-          "depth": 0.3768,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.44156249999999997,
-          "z": -0.471,
-          "width": 0.5652,
-          "height": 0.41212499999999996,
-          "depth": 0.2826,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#3a2e2a"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.25120000000000003,
-          "y": 1.157875,
-          "z": -0.15700000000000003,
-          "width": 0.07850000000000001,
-          "height": 0.35324999999999995,
-          "depth": 0.07850000000000001,
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
           "colour": "#cbd5e1"
         }
       ]
@@ -1335,71 +3275,121 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.10171875,
+          "y": 0.06,
           "z": 0,
-          "width": 1.9964,
-          "height": 0.2034375,
-          "depth": 1.9964,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.48824999999999996,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.4322,
-          "height": 0.9764999999999999,
-          "depth": 1.4322,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#7d5647"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 1.057875,
-          "z": 0,
-          "width": 0.868,
-          "height": 0.70525,
-          "depth": 0.868,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
         },
         {
           "kind": "sphere",
-          "x": -0.7378,
-          "y": 0.7459375,
+          "x": 0,
+          "y": 1.02,
           "z": 0,
-          "width": 0.5207999999999999,
-          "height": 0.32549999999999996,
-          "depth": 0.5207999999999999,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
-          "x": 0.7378,
-          "y": 0.7459375,
+          "x": 0.34,
+          "y": 0.84,
           "z": 0,
-          "width": 0.5207999999999999,
-          "height": 0.32549999999999996,
-          "depth": 0.5207999999999999,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.6103125,
-          "z": -0.6509999999999999,
-          "width": 0.7811999999999999,
-          "height": 0.5696249999999999,
-          "depth": 0.39059999999999995,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#3a2e2a"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.3472,
-          "y": 1.6003749999999999,
-          "z": -0.217,
-          "width": 0.1085,
-          "height": 0.48824999999999996,
-          "depth": 0.1085,
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
           "colour": "#cbd5e1"
         }
       ]
@@ -1425,71 +3415,121 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.10171875,
+          "y": 0.06,
           "z": 0,
-          "width": 1.9964,
-          "height": 0.2034375,
-          "depth": 1.9964,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.48824999999999996,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.4322,
-          "height": 0.9764999999999999,
-          "depth": 1.4322,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#7d5647"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 1.057875,
-          "z": 0,
-          "width": 0.868,
-          "height": 0.70525,
-          "depth": 0.868,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
         },
         {
           "kind": "sphere",
-          "x": -0.7378,
-          "y": 0.7459375,
+          "x": 0,
+          "y": 1.02,
           "z": 0,
-          "width": 0.5207999999999999,
-          "height": 0.32549999999999996,
-          "depth": 0.5207999999999999,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
-          "x": 0.7378,
-          "y": 0.7459375,
+          "x": 0.34,
+          "y": 0.84,
           "z": 0,
-          "width": 0.5207999999999999,
-          "height": 0.32549999999999996,
-          "depth": 0.5207999999999999,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.6103125,
-          "z": -0.6509999999999999,
-          "width": 0.7811999999999999,
-          "height": 0.5696249999999999,
-          "depth": 0.39059999999999995,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#3a2e2a"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.3472,
-          "y": 1.6003749999999999,
-          "z": -0.217,
-          "width": 0.1085,
-          "height": 0.48824999999999996,
-          "depth": 0.1085,
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
           "colour": "#cbd5e1"
         }
       ]
@@ -1515,71 +3555,121 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07359375,
+          "y": 0.06,
           "z": 0,
-          "width": 1.4444000000000001,
-          "height": 0.1471875,
-          "depth": 1.4444000000000001,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.35324999999999995,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.0362,
-          "height": 0.7064999999999999,
-          "depth": 1.0362,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#46627f"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.765375,
-          "z": 0,
-          "width": 0.6280000000000001,
-          "height": 0.51025,
-          "depth": 0.6280000000000001,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
         },
         {
           "kind": "sphere",
-          "x": -0.5338,
-          "y": 0.5396875,
+          "x": 0,
+          "y": 1.02,
           "z": 0,
-          "width": 0.3768,
-          "height": 0.2355,
-          "depth": 0.3768,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
-          "x": 0.5338,
-          "y": 0.5396875,
+          "x": 0.34,
+          "y": 0.84,
           "z": 0,
-          "width": 0.3768,
-          "height": 0.2355,
-          "depth": 0.3768,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.44156249999999997,
-          "z": -0.471,
-          "width": 0.5652,
-          "height": 0.41212499999999996,
-          "depth": 0.2826,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#2b3a46"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.25120000000000003,
-          "y": 1.157875,
-          "z": -0.15700000000000003,
-          "width": 0.07850000000000001,
-          "height": 0.35324999999999995,
-          "depth": 0.07850000000000001,
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
           "colour": "#cbd5e1"
         }
       ]
@@ -1605,71 +3695,121 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07359375,
+          "y": 0.06,
           "z": 0,
-          "width": 1.4444000000000001,
-          "height": 0.1471875,
-          "depth": 1.4444000000000001,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.35324999999999995,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.0362,
-          "height": 0.7064999999999999,
-          "depth": 1.0362,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#46627f"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.765375,
-          "z": 0,
-          "width": 0.6280000000000001,
-          "height": 0.51025,
-          "depth": 0.6280000000000001,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
         },
         {
           "kind": "sphere",
-          "x": -0.5338,
-          "y": 0.5396875,
+          "x": 0,
+          "y": 1.02,
           "z": 0,
-          "width": 0.3768,
-          "height": 0.2355,
-          "depth": 0.3768,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
-          "x": 0.5338,
-          "y": 0.5396875,
+          "x": 0.34,
+          "y": 0.84,
           "z": 0,
-          "width": 0.3768,
-          "height": 0.2355,
-          "depth": 0.3768,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.44156249999999997,
-          "z": -0.471,
-          "width": 0.5652,
-          "height": 0.41212499999999996,
-          "depth": 0.2826,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#2b3a46"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.25120000000000003,
-          "y": 1.157875,
-          "z": -0.15700000000000003,
-          "width": 0.07850000000000001,
-          "height": 0.35324999999999995,
-          "depth": 0.07850000000000001,
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
           "colour": "#cbd5e1"
         }
       ]
@@ -1695,71 +3835,121 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.129375,
+          "y": 0.06,
           "z": 0,
-          "width": 2.5392,
-          "height": 0.25875,
-          "depth": 2.5392,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.6209999999999999,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.8215999999999999,
-          "height": 1.2419999999999998,
-          "depth": 1.8215999999999999,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#46627f"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 1.3455,
-          "z": 0,
-          "width": 1.1039999999999999,
-          "height": 0.8969999999999999,
-          "depth": 1.1039999999999999,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
         },
         {
           "kind": "sphere",
-          "x": -0.9384,
-          "y": 0.94875,
+          "x": 0,
+          "y": 1.02,
           "z": 0,
-          "width": 0.6623999999999999,
-          "height": 0.414,
-          "depth": 0.6623999999999999,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
-          "x": 0.9384,
-          "y": 0.94875,
+          "x": 0.34,
+          "y": 0.84,
           "z": 0,
-          "width": 0.6623999999999999,
-          "height": 0.414,
-          "depth": 0.6623999999999999,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.77625,
-          "z": -0.828,
-          "width": 0.9935999999999999,
-          "height": 0.7244999999999999,
-          "depth": 0.49679999999999996,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#2b3a46"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.4416,
-          "y": 2.0355,
-          "z": -0.27599999999999997,
-          "width": 0.13799999999999998,
-          "height": 0.6209999999999999,
-          "depth": 0.13799999999999998,
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
           "colour": "#cbd5e1"
         }
       ]
@@ -1785,71 +3975,121 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07359375,
+          "y": 0.06,
           "z": 0,
-          "width": 1.4444000000000001,
-          "height": 0.1471875,
-          "depth": 1.4444000000000001,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.35324999999999995,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.0362,
-          "height": 0.7064999999999999,
-          "depth": 1.0362,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#7d5647"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.765375,
-          "z": 0,
-          "width": 0.6280000000000001,
-          "height": 0.51025,
-          "depth": 0.6280000000000001,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
         },
         {
           "kind": "sphere",
-          "x": -0.5338,
-          "y": 0.5396875,
+          "x": 0,
+          "y": 1.02,
           "z": 0,
-          "width": 0.3768,
-          "height": 0.2355,
-          "depth": 0.3768,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
-          "x": 0.5338,
-          "y": 0.5396875,
+          "x": 0.34,
+          "y": 0.84,
           "z": 0,
-          "width": 0.3768,
-          "height": 0.2355,
-          "depth": 0.3768,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.44156249999999997,
-          "z": -0.471,
-          "width": 0.5652,
-          "height": 0.41212499999999996,
-          "depth": 0.2826,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#3a2e2a"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.25120000000000003,
-          "y": 1.157875,
-          "z": -0.15700000000000003,
-          "width": 0.07850000000000001,
-          "height": 0.35324999999999995,
-          "depth": 0.07850000000000001,
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
           "colour": "#cbd5e1"
         }
       ]
@@ -1875,71 +4115,121 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07359375,
+          "y": 0.06,
           "z": 0,
-          "width": 1.4444000000000001,
-          "height": 0.1471875,
-          "depth": 1.4444000000000001,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.35324999999999995,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.0362,
-          "height": 0.7064999999999999,
-          "depth": 1.0362,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#7d5647"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.765375,
-          "z": 0,
-          "width": 0.6280000000000001,
-          "height": 0.51025,
-          "depth": 0.6280000000000001,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
         },
         {
           "kind": "sphere",
-          "x": -0.5338,
-          "y": 0.5396875,
+          "x": 0,
+          "y": 1.02,
           "z": 0,
-          "width": 0.3768,
-          "height": 0.2355,
-          "depth": 0.3768,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
-          "x": 0.5338,
-          "y": 0.5396875,
+          "x": 0.34,
+          "y": 0.84,
           "z": 0,
-          "width": 0.3768,
-          "height": 0.2355,
-          "depth": 0.3768,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.44156249999999997,
-          "z": -0.471,
-          "width": 0.5652,
-          "height": 0.41212499999999996,
-          "depth": 0.2826,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#3a2e2a"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.25120000000000003,
-          "y": 1.157875,
-          "z": -0.15700000000000003,
-          "width": 0.07850000000000001,
-          "height": 0.35324999999999995,
-          "depth": 0.07850000000000001,
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
           "colour": "#cbd5e1"
         }
       ]
@@ -1965,71 +4255,121 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.129375,
+          "y": 0.06,
           "z": 0,
-          "width": 2.5392,
-          "height": 0.25875,
-          "depth": 2.5392,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.6209999999999999,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.8215999999999999,
-          "height": 1.2419999999999998,
-          "depth": 1.8215999999999999,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#7d5647"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 1.3455,
-          "z": 0,
-          "width": 1.1039999999999999,
-          "height": 0.8969999999999999,
-          "depth": 1.1039999999999999,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
         },
         {
           "kind": "sphere",
-          "x": -0.9384,
-          "y": 0.94875,
+          "x": 0,
+          "y": 1.02,
           "z": 0,
-          "width": 0.6623999999999999,
-          "height": 0.414,
-          "depth": 0.6623999999999999,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "sphere",
-          "x": 0.9384,
-          "y": 0.94875,
+          "x": 0.34,
+          "y": 0.84,
           "z": 0,
-          "width": 0.6623999999999999,
-          "height": 0.414,
-          "depth": 0.6623999999999999,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
           "colour": "#465569"
         },
         {
           "kind": "box",
           "x": 0,
-          "y": 0.77625,
-          "z": -0.828,
-          "width": 0.9935999999999999,
-          "height": 0.7244999999999999,
-          "depth": 0.49679999999999996,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
           "colour": "#3a2e2a"
         },
         {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
           "kind": "cylinder",
-          "x": 0.4416,
-          "y": 2.0355,
-          "z": -0.27599999999999997,
-          "width": 0.13799999999999998,
-          "height": 0.6209999999999999,
-          "depth": 0.13799999999999998,
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
           "colour": "#cbd5e1"
         }
       ]
@@ -2054,21 +4394,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.035,
           "z": 0,
-          "width": 1.8,
-          "height": 0.14,
-          "depth": 1.8,
+          "width": 0.9,
+          "height": 0.07,
+          "depth": 0.9,
           "colour": "#ffd36d"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.15,
           "z": 0,
-          "width": 0.9,
-          "height": 0.32,
-          "depth": 0.9,
+          "width": 0.45,
+          "height": 0.16,
+          "depth": 0.45,
           "colour": "#ffd36d"
         }
       ]
@@ -2093,21 +4433,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.035,
           "z": 0,
-          "width": 1.8,
-          "height": 0.14,
-          "depth": 1.8,
+          "width": 0.9,
+          "height": 0.07,
+          "depth": 0.9,
           "colour": "#ffd36d"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.15,
           "z": 0,
-          "width": 0.9,
-          "height": 0.32,
-          "depth": 0.9,
+          "width": 0.45,
+          "height": 0.16,
+          "depth": 0.45,
           "colour": "#ffd36d"
         }
       ]
@@ -2132,21 +4472,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0538,
           "z": 0,
-          "width": 1.1700000000000002,
-          "height": 0.14,
-          "depth": 1.1700000000000002,
+          "width": 0.9,
+          "height": 0.1077,
+          "depth": 0.9,
           "colour": "#3fa9e0"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.2308,
           "z": 0,
-          "width": 0.5850000000000001,
-          "height": 0.32,
-          "depth": 0.5850000000000001,
+          "width": 0.45,
+          "height": 0.2462,
+          "depth": 0.45,
           "colour": "#3fa9e0"
         }
       ]
@@ -2171,21 +4511,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0538,
           "z": 0,
-          "width": 1.1700000000000002,
-          "height": 0.14,
-          "depth": 1.1700000000000002,
+          "width": 0.9,
+          "height": 0.1077,
+          "depth": 0.9,
           "colour": "#e0573f"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.2308,
           "z": 0,
-          "width": 0.5850000000000001,
-          "height": 0.32,
-          "depth": 0.5850000000000001,
+          "width": 0.45,
+          "height": 0.2462,
+          "depth": 0.45,
           "colour": "#e0573f"
         }
       ]
@@ -2210,21 +4550,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
           "colour": "#9aa6b2"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.2727,
           "z": 0,
-          "width": 0.49500000000000005,
-          "height": 0.32,
-          "depth": 0.49500000000000005,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#9aa6b2"
         }
       ]
@@ -2249,21 +4589,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
           "colour": "#e06565"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.2727,
           "z": 0,
-          "width": 0.49500000000000005,
-          "height": 0.32,
-          "depth": 0.49500000000000005,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#e06565"
         }
       ]
@@ -2288,21 +4628,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
           "colour": "#5fae8d"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.2727,
           "z": 0,
-          "width": 0.49500000000000005,
-          "height": 0.32,
-          "depth": 0.49500000000000005,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#5fae8d"
         }
       ]
@@ -2327,21 +4667,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
           "colour": "#e0a04d"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.2727,
           "z": 0,
-          "width": 0.49500000000000005,
-          "height": 0.32,
-          "depth": 0.49500000000000005,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#e0a04d"
         }
       ]
@@ -2366,21 +4706,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
           "colour": "#e8e3c4"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.2727,
           "z": 0,
-          "width": 0.49500000000000005,
-          "height": 0.32,
-          "depth": 0.49500000000000005,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#e8e3c4"
         }
       ]
@@ -2405,21 +4745,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
           "colour": "#b08ad4"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.2727,
           "z": 0,
-          "width": 0.49500000000000005,
-          "height": 0.32,
-          "depth": 0.49500000000000005,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#b08ad4"
         }
       ]
@@ -2444,21 +4784,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
           "colour": "#7ac2e0"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.2727,
           "z": 0,
-          "width": 0.49500000000000005,
-          "height": 0.32,
-          "depth": 0.49500000000000005,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#7ac2e0"
         }
       ]
@@ -2483,21 +4823,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
           "colour": "#5fae8d"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.2727,
           "z": 0,
-          "width": 0.49500000000000005,
-          "height": 0.32,
-          "depth": 0.49500000000000005,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#5fae8d"
         }
       ]
@@ -2522,21 +4862,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
           "colour": "#f4e04d"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.2727,
           "z": 0,
-          "width": 0.49500000000000005,
-          "height": 0.32,
-          "depth": 0.49500000000000005,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#f4e04d"
         }
       ]
@@ -2561,21 +4901,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
           "colour": "#e05f5f"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.3,
+          "y": 0.2727,
           "z": 0,
-          "width": 0.49500000000000005,
-          "height": 0.32,
-          "depth": 0.49500000000000005,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#e05f5f"
         }
       ]

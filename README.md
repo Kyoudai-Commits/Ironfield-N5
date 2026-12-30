@@ -32,7 +32,7 @@ or TTS Workshop assets are included.
 - **Platform:** Ironfield virtual tabletop — `ironfield.community/1` manifest (the canonical exported package format).
 - **Engine:** 1.0.0-alpha.25 (from official `capabilities.json`).
 - **Manifest budget:** 262,144 bytes · 100 pieces · 600 parts · max sideIn 240.
-- **This package:** 51 pieces · 148 parts · 17 rigid bodies · hub home screen · ~61.3 KB manifest — comfortably inside budget.
+- **This package:** 63 pieces · 361 parts · 14 rigid bodies · hub home screen · ~108 KB manifest — comfortably inside budget.
 
 ## Installation
 
@@ -58,7 +58,7 @@ Like Table40, models are supplied by you on your own PC — they are not
 downloaded with the game. This table enables Ironfield's built-in **Model
 library**, so:
 
-1. Import the current root `game.json` (v1.1.0) as usual.
+1. Import the current root `game.json` (v1.2.0) as usual.
 2. Open the game hub → **Local collection** (or Manage game → Local collection).
 3. **Choose folder** or **Add files**, then match each miniature and press
    **Save choices**. Matched sculpts replace the pawn stand-ins on your device
