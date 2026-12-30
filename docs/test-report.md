@@ -333,3 +333,57 @@ Verification: targeted `tests/rules-bundle.test.mjs` 17 pass /
 757,360 B + data 1,580,632 B, container 2,339,268 B; extension
 validator passes with only the unsigned-approval warning; root
 validator PASS.
+
+## Current state & next steps (2026-12-29)
+
+Branch `arena/7beb0aaa-ironfield-n5`, HEAD `d1fda01` (pushed, clean tree).
+
+**Current state**
+
+- Root manual table (`game.json`, `ironfield.community/1`, engine
+  alpha.25/api1): 43 pieces / 62 parts, `tools/validate.py` PASS.
+  Manual play surface (lobby/camera/measure/sight/terrain/tokens/
+  turns/score); `network.stun=false`, army budget unenforced.
+- Guest extension (`infinity-n5-mod/`, `ironfield.extension/1`,
+  2 parts: guest 757,360 B + data 1,580,632 B; container
+  2,339,268 B): playable table over 205 IGL maps with scoped-storage
+  persistence; official army-code import from slim catalogs (56
+  armies); engine-adjudicated move (`movement.validate`) and shot
+  (`combat.attackSpec` + `resolveOrder`) via `rules-adapter.js`;
+  declaration-time weapon-mode picker; post-move/post-shot logs only
+  (no hover/pre-declaration measuring, per Order Expenditure
+  Sequence p.14 / Distances p.21 / Moving and Measuring p.27);
+  template/long-attack modes explicitly unsupported for manual
+  placement; persisted resolved effects + imported traits; HP/state
+  synchronisation. `Shoot (rules)` requires the active side and an
+  available order.
+- Verification: full suite 1170 pass / 0 fail / 0 skipped (53 suites);
+  targeted `tests/rules-bundle.test.mjs` 17 pass; extension validator
+  passes with only the unsigned-approval WARNING; root validator PASS.
+- Blockers unchanged: extension `approval` is 64 zero bytes
+  (unsigned, not installable until Ironfield release review);
+  desktop import/install and real-client rendering unverified;
+  official `check.mjs` parity still needs a run with the extracted
+  Creator Kit.
+
+**Next steps (in priority order)**
+
+1. Ironfield release review/signing, then desktop import/install and
+   a real-client playtest of the guest handshake, map rendering and
+   army import. Run the official `check.mjs` checker when the kit is
+   available.
+2. Build the full activation/ARO state machine (spend Order ->
+   declare first skill -> measure/place movement -> ARO window ->
+   declare second skill -> resolution) before adding any
+   declaration-time measuring aids. Until then keep measuring
+   post-placement/post-resolution only.
+3. Wire the remaining engine surfaces the guest does not reach:
+   Reset/Dodge/States-Phase expiry (`states.recover`/`statesPhase`),
+   Long Move second segment (MOV+MOV2) and Jump/Climb paths,
+   template placement (direct/impact/guided modes), engagement/ZoC
+   surfacing, survival choices (`pendingChoice`), elevation (`z`)
+   for rooftops, and per-unit itemisation of imported `unsupported`
+   features.
+4. Decide root-table remote-play settings (enable STUN) and keep
+   README / `docs/rules-coverage.md` / this report in sync as
+   features land.
