@@ -6,17 +6,21 @@ object.schema.json). Pawns/ghosts use the Sky Harvest `parts` pattern; big
 buildings and low cover use `rigid` geometry (docs example pattern).
 """
 import json
+import math
 
 PHYS = {"mass": 1, "friction": 0.5, "bounce": 0.35, "drag": 3}
 
 def physics(body, hull):
     return {"body": body, "hull": hull, **PHYS}
 
-def building(pid, label, x, y, d, height, wall="#6d7681", accent="#2e86ab"):
-    # Parts-built block: plinth, window rows (some lit), shopfront with neon
-    # sign + awning, door, roof slab with parapet, rooftop box/tank/antenna.
+def building(pid, label, x, y, d, height, wall="#6d7681", accent="#2e86ab",
+             roof_c="#2b333e", para_c="#55606e"):
+    # Parts-built city block. The client camera lives top-down, so detail is
+    # roof-first: two-tone slab/parapet, painted roof sign, skylight, hatch,
+    # water tank, rooftop box + antenna; faces keep windows/shopfront/sign
+    # for oblique views. Parts are inches here, divided by d on return.
     w = d * 0.82
-    roof_c, dark_c, lit_c = "#333c47", "#16202b", "#ffd36d"
+    dark_c, lit_c = "#141c26", "#ffd36d"
     parts = [
         {"kind": "box", "x": 0, "y": 0.15, "z": 0, "width": w + 0.3, "height": 0.3,
          "depth": w + 0.3, "colour": "#3a4149"},
@@ -25,13 +29,13 @@ def building(pid, label, x, y, d, height, wall="#6d7681", accent="#2e86ab"):
         {"kind": "box", "x": 0, "y": height + 0.27, "z": 0, "width": w + 0.24, "height": 0.24,
          "depth": w + 0.24, "colour": roof_c},
         {"kind": "box", "x": 0, "y": height + 0.56, "z": w / 2 + 0.06, "width": w + 0.24,
-         "height": 0.35, "depth": 0.12, "colour": roof_c},
+         "height": 0.35, "depth": 0.12, "colour": para_c},
         {"kind": "box", "x": 0, "y": height + 0.56, "z": -w / 2 - 0.06, "width": w + 0.24,
-         "height": 0.35, "depth": 0.12, "colour": roof_c},
+         "height": 0.35, "depth": 0.12, "colour": para_c},
         {"kind": "box", "x": w / 2 + 0.06, "y": height + 0.56, "z": 0, "width": 0.12,
-         "height": 0.35, "depth": w + 0.24, "colour": roof_c},
+         "height": 0.35, "depth": w + 0.24, "colour": para_c},
         {"kind": "box", "x": -w / 2 - 0.06, "y": height + 0.56, "z": 0, "width": 0.12,
-         "height": 0.35, "depth": w + 0.24, "colour": roof_c},
+         "height": 0.35, "depth": w + 0.24, "colour": para_c},
         {"kind": "box", "x": 0, "y": 0.8, "z": w / 2 + 0.10, "width": 0.7, "height": 1.3,
          "depth": 0.08, "colour": "#232a33"},
         # shopfront: dark glass segments either side of the door, framed rails
@@ -44,13 +48,13 @@ def building(pid, label, x, y, d, height, wall="#6d7681", accent="#2e86ab"):
         # neon sign board + bright face, above the awning
         {"kind": "box", "x": 0, "y": 1.78, "z": w / 2 + 0.09, "width": w * 0.66,
          "height": 0.42, "depth": 0.1, "colour": accent},
-        # awning canopy + front trim + support poles
-        {"kind": "box", "x": 0, "y": 1.48, "z": w / 2 + 0.5, "width": w * 0.78,
-         "height": 0.07, "depth": 1.0, "colour": accent},
-        {"kind": "cylinder", "x": -w * 0.36, "y": 0.74, "z": w / 2 + 0.92, "width": 0.07,
-         "height": 1.48, "depth": 0.07, "colour": "#2b3a46"},
-        {"kind": "cylinder", "x": w * 0.36, "y": 0.74, "z": w / 2 + 0.92, "width": 0.07,
-         "height": 1.48, "depth": 0.07, "colour": "#2b3a46"},
+        # roof detail pack: painted roof sign, skylight, hatch (top-down reads)
+        {"kind": "box", "x": 0, "y": height + 0.44, "z": -w * 0.12, "width": w * 0.55,
+         "height": 0.1, "depth": w * 0.34, "colour": accent},
+        {"kind": "gem", "x": w * 0.25, "y": height + 0.47, "z": w * 0.28, "width": 0.9,
+         "height": 0.12, "depth": 0.9, "colour": "#bfe9ff"},
+        {"kind": "box", "x": -w * 0.3, "y": height + 0.5, "z": w * 0.25, "width": 0.8,
+         "height": 0.22, "depth": 0.8, "colour": "#39424e"},
         # rooftop water tank + cap, second vent box, side drainpipe
         {"kind": "cylinder", "x": -w * 0.28, "y": height + 1.05, "z": -w * 0.22,
          "width": 0.85, "height": 0.9, "depth": 0.85, "colour": "#6b7683"},
@@ -62,17 +66,17 @@ def building(pid, label, x, y, d, height, wall="#6d7681", accent="#2e86ab"):
     for row, wy in enumerate((height * 0.38, height * 0.72)):
         for ci, cx in enumerate((-w / 4, 0, w / 4)):
             parts.append({"kind": "box", "x": cx, "y": wy + 0.15, "z": w / 2 + 0.03,
-                          "width": 0.55, "height": 0.8, "depth": 0.06,
+                          "width": 0.55, "height": 0.8, "depth": 0.12,
                           "colour": lit_c if (row + ci) % 2 == 0 else dark_c})
         if row == 0:
             for cx in (-w / 4, w / 4):
                 parts.append({"kind": "box", "x": cx, "y": wy + 0.15, "z": -w / 2 - 0.03,
-                              "width": 0.55, "height": 0.8, "depth": 0.06,
+                              "width": 0.55, "height": 0.8, "depth": 0.12,
                               "colour": dark_c})
             for sx in (w / 2 + 0.03, -w / 2 - 0.03):
                 for cz in (-w / 4, w / 4):
                     parts.append({"kind": "box", "x": sx, "y": wy + 0.15, "z": cz,
-                                  "width": 0.06, "height": 0.8, "depth": 0.55,
+                                  "width": 0.12, "height": 0.8, "depth": 0.55,
                                   "colour": dark_c})
     return {
         "id": pid, "label": label, "team": "neutral", "shape": "tower",
@@ -102,7 +106,7 @@ def pawn(pid, label, team, x, y, diameter, gem_c):
     # diameterIn; see official example pieces). Same fractions = same
     # proportions at every silhouette class.
     base_c = "#2b3a46" if team == "blue" else "#3a2e2a"
-    torso_c = "#46627f" if team == "blue" else "#7d5647"
+    torso_c = "#3b82c4" if team == "blue" else "#c2543a"
     return {
         "id": pid, "label": label, "team": team, "shape": "pawn",
         "localKey": label.split(" · ")[0],
@@ -265,7 +269,7 @@ def hovercar(pid, label, x, y, colour, axis="z"):
         for pt in parts:
             pt["x"], pt["z"] = pt["z"], pt["x"]
             pt["width"], pt["depth"] = pt["depth"], pt["width"]
-    return _scenic(pid, label, x, y, 4.4, parts)
+    return _scenic(pid, label, x, y, 5.0, parts)
 
 def dumpster(pid, label, x, y):
     parts = [
@@ -282,9 +286,14 @@ def dumpster(pid, label, x, y):
 pieces = []
 
 # --- Big centre buildings (broken line across the middle; gaps between them) ---
-pieces.append(building("tower-north", "Tower North", 24, 13, 5.5, 4.4, wall="#707684", accent="#2e86ab"))
-pieces.append(building("tower-mid", "Tower Mid", 24, 24, 6, 5.1, wall="#5f7082", accent="#d9a441"))
-pieces.append(building("tower-south", "Tower South", 24, 35, 5.5, 3.8, wall="#7d6f5c", accent="#c24d8f"))
+pieces.append(building("block-nw", "Block NW", 12, 10, 7.5, 4.6, wall="#5b6b82", accent="#2e86ab", roof_c="#232b36", para_c="#55606e"))
+pieces.append(building("block-n", "Block N", 24, 10, 7.5, 5.2, wall="#4e5f73", accent="#d9a441", roof_c="#2c3542", para_c="#5d6a7a"))
+pieces.append(building("block-ne", "Block NE", 36, 10, 7.5, 4.2, wall="#71604e", accent="#2ea88a", roof_c="#33291f", para_c="#6e6252"))
+pieces.append(building("block-w", "Block W", 13, 24, 7.5, 3.8, wall="#54626e", accent="#c24d8f", roof_c="#232b36", para_c="#55606e"))
+pieces.append(building("block-e", "Block E", 35, 24, 7.5, 4.8, wall="#5e5468", accent="#2e86ab", roof_c="#2c3542", para_c="#5d6a7a"))
+pieces.append(building("block-sw", "Block SW", 12, 38, 7.5, 4.4, wall="#6b5f4e", accent="#d9a441", roof_c="#33291f", para_c="#6e6252"))
+pieces.append(building("block-s", "Block S", 24, 38, 7.5, 3.6, wall="#4c5a6e", accent="#c24d8f", roof_c="#232b36", para_c="#55606e"))
+pieces.append(building("block-se", "Block SE", 36, 38, 7.5, 5.0, wall="#5b6b82", accent="#2ea88a", roof_c="#2c3542", para_c="#5d6a7a"))
 
 # --- Low cover, centre band (fire lanes between the buildings) ---
 pieces.append(cover("cover-1", "Cover 1", 16, 18, 3))
@@ -302,10 +311,10 @@ pieces.append(cover("cover-9", "Zone cover R1", 42, 9, 1.8))
 pieces.append(cover("cover-10", "Zone cover R2", 41.5, 34, 1.8))
 
 # --- Scenery props: lamps at the lane corners + crates between buildings ---
-pieces.append(lamp("lamp-nw", "Lamp NW", 20.5, 10.5))
-pieces.append(lamp("lamp-ne", "Lamp NE", 27.5, 10.5))
-pieces.append(lamp("lamp-sw", "Lamp SW", 20.5, 37.5))
-pieces.append(lamp("lamp-se", "Lamp SE", 27.5, 37.5))
+pieces.append(lamp("lamp-nw", "Lamp NW", 18, 17))
+pieces.append(lamp("lamp-ne", "Lamp NE", 30, 17))
+pieces.append(lamp("lamp-sw", "Lamp SW", 18, 31))
+pieces.append(lamp("lamp-se", "Lamp SE", 30, 31))
 pieces.append(cover("crate-w", "Crate W", 19, 24, 1.8, height=2.0))
 pieces.append(cover("crate-e", "Crate E", 29, 24, 1.8, height=2.0))
 pieces.append(cover("crate-n", "Crate N", 24, 18.5, 1.6, height=2.0))
@@ -323,9 +332,9 @@ pieces.append(planter("tree-e", "Planter E", 36, 32))
 pieces.append(holosign("sign-nw", "Holo Sign NW", 18.5, 8, "#2e86ab"))
 pieces.append(holosign("sign-se", "Holo Sign SE", 29.5, 40, "#d9a441"))
 pieces.append(bunker("bunker-sw", "Bunker SW", 15, 42))
-pieces.append(crate_stack("crates-sw", "Crates SW", 20, 31.5))
-pieces.append(hovercar("hover-w", "Hover Car W", 10.5, 22.5, "#9aa7b4", axis="z"))
-pieces.append(hovercar("hover-e", "Hover Car E", 39.5, 23, "#a8543c", axis="x"))
+pieces.append(crate_stack("crates-sw", "Crates Plaza", 24, 24))
+pieces.append(hovercar("hover-w", "Hover Car W", 18, 24, "#9aa7b4", axis="z"))
+pieces.append(hovercar("hover-e", "Hover Car E", 30, 24, "#a8543c", axis="z"))
 pieces.append(dumpster("dumpster-sw", "Dumpster SW", 18.6, 42.5))
 
 # --- Pawns (model stand-ins) ---
@@ -336,13 +345,13 @@ pieces.append(pawn("blue-s1a", "Blue 1 · S1", "blue", 5.5, 14, 1.0, BLUE_GEM))
 pieces.append(pawn("blue-s1b", "Blue 2 · S2", "blue", 5.5, 22, 1.0, BLUE_GEM))
 pieces.append(pawn("blue-s3", "Blue 3 · S3", "blue", 7.5, 21, 1.57, BLUE_GEM))
 pieces.append(pawn("blue-s4", "Blue 4 · S4", "blue", 6, 40, 2.17, BLUE_GEM))
-pieces.append(pawn("blue-s7", "Blue 5 · S7", "blue", 10, 26, 2.17, BLUE_GEM))
+pieces.append(pawn("blue-s7", "Blue 5 · S7", "blue", 6.5, 28, 2.17, BLUE_GEM))
 # red side
 pieces.append(pawn("red-s1a", "Red 1 · S1", "red", 42.5, 14, 1.0, RED_GEM))
 pieces.append(pawn("red-s1b", "Red 2 · S2", "red", 42.5, 22, 1.0, RED_GEM))
 pieces.append(pawn("red-s3", "Red 3 · S3", "red", 39, 19, 1.57, RED_GEM))
 pieces.append(pawn("red-s4", "Red 4 · S4", "red", 43, 40, 2.17, RED_GEM))
-pieces.append(pawn("red-s7", "Red 5 · S7", "red", 38, 26, 2.17, RED_GEM))
+pieces.append(pawn("red-s7", "Red 5 · S7", "red", 41.5, 28, 2.17, RED_GEM))
 
 # --- Fuller silhouette coverage: S5/S6 (40mm base) and S8 (70mm base) ---
 pieces.append(pawn("blue-s5", "Blue 6 · S5", "blue", 4.5, 26, 1.57, BLUE_GEM))
@@ -368,11 +377,46 @@ pieces.append(ghost("ghost-camo", "Camo", 41, 45.5, 1.1, "#5fae8d"))
 pieces.append(ghost("ghost-stun", "Stun", 44, 45.5, 1.1, "#f4e04d"))
 pieces.append(ghost("ghost-retreat", "Retreat!", 46.5, 45.5, 1.1, "#e05f5f"))
 
+def _clear_of(x, y, d, others):
+    for o in others:
+        if (x - o["xIn"]) ** 2 + (y - o["yIn"]) ** 2 < ((d + o["diameterIn"]) / 2) ** 2:
+            return False
+    return True
+
+def resolve_overlaps():
+    fixed_ids = None
+    def is_fixed(p):
+        return p["id"].startswith(("block-", "blue-", "red-", "ghost-"))
+    placed = [p for p in pieces if is_fixed(p)]
+    for p in pieces:
+        if is_fixed(p):
+            continue
+        d, x0, y0 = p["diameterIn"], p["xIn"], p["yIn"]
+        spot = None
+        for ring_i in range(0, 25):
+            ring = ring_i * 0.5
+            cands = [(x0, y0)] if ring == 0 else [
+                (x0 + ring * math.cos(a), y0 + ring * math.sin(a))
+                for a in [i * math.pi / 8 for i in range(16)]]
+            for cx, cy in cands:
+                if cx < d / 2 or cx > 48 - d / 2 or cy < d / 2 or cy > 48 - d / 2:
+                    continue
+                if _clear_of(cx, cy, d, placed):
+                    spot = (round(cx, 1), round(cy, 1))
+                    break
+            if spot:
+                break
+        if spot:
+            p["xIn"], p["yIn"] = spot
+        placed.append(p)
+
+resolve_overlaps()
+
 game = {
     "format": "ironfield.community/1",
     "id": "ironfield-n5-neutral",
     "title": "Ironfield N5 — Neutral Skirmish",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "author": "Fan project — unaffiliated with Ironfield",
     "licence": "MIT",
     "objective": (
@@ -391,11 +435,11 @@ game = {
         "turns": {"phases": "Deploy · Tactical · Impetuous · Orders · States", "movePhase": 0, "drawPhase": 0, "rounds": 3, "enforce": False},
         "tokens": {"x": 90, "y": 90, "label": "Orders", "start": 0, "cap": 99, "cardCost": 0},
         "camera": {"top": False, "zoom": 1},
-        "environment": {"grid": True, "mat": "#46536a", "intensity": 1.4},
+        "environment": {"grid": True, "mat": "#39445a", "intensity": 1.05},
         "deployment": {"axis": "Left / right", "depth": 8, "hide": True},
         "measure": {"units": "in", "precision": 1},
         "sight": {"pieces": False},
-        "terrain": {"solid": True, "blocks": True, "tint": "#5e6b7a"},
+        "terrain": {"solid": True, "blocks": True, "tint": "#4c586a"},
         "objects": {"copies": 10},
         "army": {"budget": 300, "enforce": False},
         "models": {"match": True, "scale": 1.6}

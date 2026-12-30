@@ -625,3 +625,28 @@ v1.2.0. Shipped v1.3.0 for the community table:
   matching (`modules.models`) unchanged — note any rebuild still
   requires re-picking local models in the client (links keyed by
   game.id + file hash).
+
+## 2026-12-29 — Root table v1.4.0 city blocks (fundamental layout rebuild)
+
+User screenshot of v1.3.0 in-client: "fails on a fundamental level" —
+three small buildings lost in an empty 48" grid, blank roof slabs to
+the top-down camera, washed-out walls at intensity 1.4, side-face
+dressing invisible from above. Rebuilt the layout:
+
+- 8 large blocks (Ø7.5) tiling the table in a 3x3 grid minus centre:
+  streets 4.5-6.5" wide, open plaza at centre with crate stack.
+- Roof-first detail (30 parts/building, under the 32 cap): two-tone
+  slab/parapet, painted roof sign, skylight gem, hatch, water tank,
+  varying wall/roof/accent palettes per block; windows thickened to
+  0.12" to satisfy schema minimums at Ø7.5.
+- Environment: intensity 1.4 -> 1.05, darker mat/tint; brighter pawn
+  torsos for top-down readability; S7 pawns moved into deployment
+  lanes clear of blocks.
+- Generator now auto-resolves scenery/cars/lamps placement
+  (`resolve_overlaps`) against all bases.
+- Counts: 71 pieces / 552 parts / 14 rigid / 153,734 bytes.
+  Validator PASS, zero warnings.
+
+Honest limit (told to user): the community-table format is a
+top-down parts diagram — it cannot be a TTS-style environment. The
+guest WebGL view is the VTT surface; see next entry.
