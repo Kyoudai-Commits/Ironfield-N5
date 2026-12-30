@@ -112,7 +112,14 @@ mine/hidden markers with claim and +1 OP scoring, free terrain
 rectangles that feed the rules engine's LoF/movement checks, a Map
 Saver for named layouts, per-player chess clocks and Command
 Tokens in the HUD, D20 pools, and an ITS scenario picker (from the
-bundled `data/scenarios.json`). Files
+bundled `data/scenarios.json`). Fog of War is identity-based, like
+the real game: a Map Controls viewpoint (Referee / P1 view / P2
+view) renders enemy CAMO, Hidden Deployment and Impersonation
+markers as unidentified `?` pieces to the opponent; reveals happen
+via the rules-engine **Discover** (WIP roll, Sensor retry for
+Hidden Deployment, IMP-1→IMP-2 downgrade) or automatically when a
+marker declares a move/shot, and Infiltrators show their extended
+deployment strip when selected. Files
 never leave the device — the host asks permission and transfers buffers
 (`read`) only. The root community table's built-in Local collection
 (see repo-root README) remains the works-today path until Ironfield

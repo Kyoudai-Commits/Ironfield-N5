@@ -780,3 +780,41 @@ tests 40/40 (new `tests/table-features.test.mjs`, 9 tests: token
 catalogue/toggling, marker defs, circle/teardrop coverage geometry,
 measure/clock helpers, scenario fallback, default tools state).
 Harness HTTP 200. Still unsigned (Ironfield approval pending).
+
+## 2026-12-29 — Fog of War (identity), Discover, Infiltration strips
+
+User asked how practical fog of war is and how CAMO/Stealth/
+Infiltration would work. Assessment grounded in the bundled
+engine: `src/rules/skills.js` already implements full Discover
+(discoverSpec/discoverResult: range bands, cover, mimetism, IMP-1,
+Albedo, Sensor mode, MSV3 automatic), `pregame.js` models
+infiltration deployment bounds, and Stealth already affects
+engine ARO/ZoC eligibility. True per-device fog is impossible in
+one hotseat guest screen, and spatial LoF fog would hide
+information Infinity players are entitled to — so the shipped
+model is identity fog, which is what the TTS FogOfWarTriggers and
+CAMO markers actually enforce.
+
+Shipped:
+- Adapter: guest tokens now translate to engine marker states
+  (hidden-deployment/holomask/impersonation/holoecho/decoy) in
+  `toRulesUnit`, and `N5RulesAdapter.discover()` wraps
+  discoverSpec/discoverResult with a Sensor-mode retry.
+- Guest: Map Controls viewpoint (Referee/P1/P2). Enemy hidden
+  units/markers render as grey `?` pieces with masked names,
+  dropdown entries and cards; markers keep their public position.
+- Reveal paths: Discover (rules) button (active side + order,
+  one failed attempt per marker per turn tracked guest-side,
+  IMP-1→IMP-2 downgrade without Biometric Visor), and automatic
+  reveal when a hidden trooper declares a move or shot.
+- Visual deployment aid: selected Infiltrator shows the extended
+  strip to the midline (Impersonation: to the enemy edge) in 2D
+  and 3D; Stealth/Camouflage/Infiltration/Impersonation/
+  Forward Deployment now appear on the profile card.
+
+Verification: node --check OK both guest files; build guest
+897,050 B, data unchanged; validator PASS (unsigned warning);
+tests 51/51 (11 new: fog matrix/viewpoints, reveal, infiltration
+detection, and live adapter Discover integration incl. Sensor-only
+Hidden Deployment and IMP-1 layer mapping). Harness HTTP 200.
+Still unsigned.
