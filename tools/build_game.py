@@ -193,7 +193,7 @@ game = {
     "tableDisplays": [
         {"kind": "label", "title": "BLUE — deploy zone", "xIn": 6, "yIn": 2.5, "widthIn": 11},
         {"kind": "label", "title": "RED — deploy zone", "xIn": 42, "yIn": 2.5, "widthIn": 11},
-        {"kind": "label", "title": "Blank mission — objectives at table", "xIn": 24, "yIn": 46.8, "widthIn": 16}
+        {"kind": "label", "title": "Blank mission — objectives at table", "xIn": 24, "yIn": 44.5, "widthIn": 16}
     ]
 }
 

@@ -258,6 +258,21 @@ if "tableDisplays" in d:
             range_ok(td["xIn"], 0, 500, f"{tf}.xIn", "manifest schema")
             range_ok(td["yIn"], 0, 500, f"{tf}.yIn", "manifest schema")
             range_ok(td["widthIn"], 0.5, 240, f"{tf}.widthIn", "manifest schema")
+            # Client EI(): xIn/yIn are the display CENTRE; half-height is
+            # (width/2)*0.4. The named display must sit fully inside a
+            # module table ("Keep the named display fully inside...").
+            try:
+                _half = td["widthIn"] / 2
+                _hh = _half * 0.4
+                if (not d.get("modules") or td["xIn"] < _half - 1e-6
+                        or td["xIn"] + _half > d["table"]["widthIn"] + 1e-6
+                        or td["yIn"] < _hh - 1e-6
+                        or td["yIn"] + _hh > d["table"]["depthIn"] + 1e-6):
+                    fail(f"{tf}: display extends outside module table "
+                         f"(centre {td['xIn']},{td['yIn']} w={td['widthIn']} on "
+                         f"{d['table']['widthIn']}x{d['table']['depthIn']})")
+            except (KeyError, TypeError, ValueError):
+                pass  # field errors already reported by the checks above
 
 
 # ---------- hub ----------
