@@ -458,3 +458,16 @@ extension descriptor; `tt`/`ha`/`Zk` remain signature-gated).
 - `tools/validate.py`: models-module schema check + hub `collection`
   requires `modules.models` (negative test: removing the module fails with
   that message, exit 1; restored file passes, exit 0; 61,883 bytes).
+
+## 2026-12-29 — Real-client sighting of root table v1.1.0 (user screenshots)
+
+- Review screen: "Ironfield N5 — Neutral Skirmish · v1.1.0", Update from
+  v1.0.0 prompt; 48×48″ · 51 objects · 3D; compatibility "17 of 29 compatible
+  modules enabled · 51/100 objects · 165/600 parts · 49 free slots"
+  (client counts 148 `parts` + 17 `rigid` bodies).
+- In-client top view renders the full table: deploy-zone labels, score and
+  orders widgets, towers/crates/lamps, blue/red pawns (with new
+  shoulders/backpacks), and the ghost-token tray along the bottom.
+- First desktop real-client rendering evidence for the current root table
+  (previously unverified locally). Local-collection matching itself remains
+  user-side (files stay on the user's PC).
