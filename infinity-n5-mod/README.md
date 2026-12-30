@@ -85,7 +85,11 @@ no longer flat-coloured primitives: buildings get procedurally
 generated canvas facade/roof textures (lit windows, rooftop huts,
 large cover becomes shipping containers, small cover concrete
 barriers, and the ground is a textured asphalt slab, with Day/Night
-ambient levels. Since the root community table is a top-down parts
+ambient levels, a desk plane with side hand trays, and a north menu
+station with clickable 3D hex tiles — all measured from the user's
+own TTS save (`TabletopSimulator-Saves.zip`: 1 TTS unit = 1 inch,
+48x48 mat at origin, menu strip beyond the far edge, hands at the
+sides). Since the root community table is a top-down parts
 diagram (no textures possible), the VTT *environment* lives here:
 wooden table frame, night-skyline room backdrop, distance fog,
 three facade variants (incl. neon-sign buildings), and a closer

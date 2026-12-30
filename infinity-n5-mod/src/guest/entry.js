@@ -1784,6 +1784,7 @@
   var curFogColor = [0.05, 0.08, 0.15];
   var curFogAmt = 0.4;
   var curCamPos = [0, 30, 60];
+  var hexTiles = [];
   var GUEST_TEX = null;
   function canvasTex(w, h, fn) {
     try {
@@ -1948,6 +1949,29 @@
       haze.addColorStop(1, 'rgba(120,150,190,.22)');
       g.fillStyle = haze; g.fillRect(0, h - 60, w, 60);
     });
+    function hexTex(label, fg) {
+      return canvasTex(256, 256, function (g, w, h) {
+        g.clearRect(0, 0, w, h);
+        g.fillStyle = '#10151d';
+        g.beginPath();
+        for (var i = 0; i < 6; i++) {
+          var a = i / 6 * Math.PI * 2 + Math.PI / 6;
+          var px = 128 + Math.cos(a) * 122, py = 128 + Math.sin(a) * 122;
+          if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+        }
+        g.closePath(); g.fill();
+        g.strokeStyle = fg; g.lineWidth = 7; g.stroke();
+        g.fillStyle = '#e2e8f0';
+        g.font = 'bold ' + (label.length > 5 ? 36 : 44) + 'px sans-serif';
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(label, 128, 134);
+      });
+    }
+    T.hexHELP = hexTex('HELP', '#facc15');
+    T.hexMAPS = hexTex('MAPS', '#38bdf8');
+    T.hexMODELS = hexTex('MODELS', '#f472b6');
+    T.hexREFERENCE = hexTex('REF', '#4ade80');
+    T.hexTERRAIN = hexTex('TERRAIN', '#fb923c');
     GUEST_TEX = T;
     return T;
   }
@@ -2030,6 +2054,36 @@
     PANEL_CACHE[key] = m;
     return m;
   }
+  var HEX_CACHE = {};
+  function genHexTile(r, h, mapName) {
+    var key = mapName + '|' + r + '|' + h;
+    if (HEX_CACHE[key]) return HEX_CACHE[key];
+    var m = { pos: [], nor: [], uv: [], groups: [],
+              materials: [{ kd: [0.16, 0.18, 0.22] }, { kd: [1, 1, 1], map: mapName }] };
+    var seg = 6, i;
+    function pt(a) { return [Math.cos(a) * r, Math.sin(a) * r]; }
+    for (i = 0; i < seg; i++) {
+      var a0 = i / seg * Math.PI * 2 + Math.PI / 6;
+      var a1 = (i + 1) / seg * Math.PI * 2 + Math.PI / 6;
+      var p0 = pt(a0), p1 = pt(a1);
+      var nx = Math.cos((a0 + a1) / 2), nz = Math.sin((a0 + a1) / 2);
+      pushQuadUV(m, [p0[0], 0, p0[1]], [p1[0], 0, p1[1]], [p1[0], h, p1[1]], [p0[0], h, p0[1]], [nx, 0, nz], 0, 0, 1, 1);
+    }
+    var topStart = m.pos.length / 3;
+    for (i = 0; i < seg; i++) {
+      var b0 = i / seg * Math.PI * 2 + Math.PI / 6;
+      var b1 = (i + 1) / seg * Math.PI * 2 + Math.PI / 6;
+      var q0 = pt(b0), q1 = pt(b1);
+      [[0, h, 0], [q1[0], h, q1[1]], [q0[0], h, q0[1]]].forEach(function (p) {
+        m.pos.push(p[0], p[1], p[2]);
+        m.nor.push(0, 1, 0);
+        m.uv.push(0.5 + p[0] / (2 * r), 0.5 + p[2] / (2 * r));
+      });
+    }
+    m.groups = [{ mat: 0, start: 0, count: topStart }, { mat: 1, start: topStart, count: seg * 3 }];
+    HEX_CACHE[key] = m;
+    return m;
+  }
   function mat4RotX(a) {
     var c = Math.cos(a), s = Math.sin(a);
     return [1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1];
@@ -2093,6 +2147,7 @@
     // room dressing: wooden table frame + night-skyline backdrop (VTT feel)
     (function () {
       var GT3 = guestTextures();
+      hexTiles.length = 0;
       var woodSide = { kd: [0.42, 0.31, 0.2], map: 'wood' };
       var frLong = boxMeshCached('frL' + bw, bw + 3, 0.55, 1.5, woodSide, woodSide, 3);
       var frShort = boxMeshCached('frS' + bh, 1.5, 0.55, bh, woodSide, woodSide, 1);
@@ -2100,6 +2155,24 @@
       drawMesh(ctx, frLong, mat4TRS(bw / 2, 0.22, bh + 0.75, 0, 1), vp, { textures: GT3 });
       drawMesh(ctx, frShort, mat4TRS(-0.75, 0.22, bh / 2, 0, 1), vp, { textures: GT3 });
       drawMesh(ctx, frShort, mat4TRS(bw + 0.75, 0.22, bh / 2, 0, 1), vp, { textures: GT3 });
+      // desk plane + side hand trays + north menu station (frame measured from
+      // the user's TTS save: 48x48 play mat at origin, menu hexes on a strip
+      // beyond the far edge, hand areas at x=\u00b152 / z=+59 in TTS units=inches)
+      var desk = boxMeshCached('desk' + bw + 'x' + bh, bw + 90, 0.3, bh + 110,
+        { kd: [0.13, 0.1, 0.07], map: 'wood' }, { kd: [0.2, 0.15, 0.1], map: 'wood' }, 8);
+      drawMesh(ctx, desk, mat4TRS(bw / 2, -0.42, bh / 2 - 6, 0, 1), vp, { textures: GT3 });
+      var tray = boxMeshCached('tray' + bw + 'x' + bh, 5, 0.4, bh * 0.55, woodSide, woodSide, 1);
+      drawMesh(ctx, tray, mat4TRS(-5.2, 0.1, bh * 0.28, 0, 1), vp, { textures: GT3 });
+      drawMesh(ctx, tray, mat4TRS(bw + 5.2, 0.1, bh * 0.72, 0, 1), vp, { textures: GT3 });
+      var plat = boxMeshCached('platN' + bw, bw * 0.62, 0.5, 5, woodSide, woodSide, 2);
+      drawMesh(ctx, plat, mat4TRS(bw / 2, 0.05, -6.2, 0, 1), vp, { textures: GT3 });
+      var hexDefs = [['hexHELP', 'ref-open:help'], ['hexMAPS', 'hex-maps'], ['hexMODELS', 'view-models'],
+                     ['hexREFERENCE', 'ref-open:booty'], ['hexTERRAIN', 'mc-t:terrain']];
+      hexDefs.forEach(function (hd, i) {
+        var hx = bw / 2 + (i - 2) * 5.2;
+        drawMesh(ctx, genHexTile(2.0, 0.35, hd[0]), mat4TRS(hx, 0.3, -6.2, 0, 1), vp, { textures: GT3 });
+        hexTiles.push({ x: hx, y: -6.2, r: 2.4, action: hd[1] });
+      });
       if ((state.mapControls || {}).bg !== 'day') {
         var R = Math.max(bw, bh) * 1.9, PH = R * 0.8;
         var panel = panelMesh(R * 2.4, PH, 'skyline', [0.16, 0.2, 0.3]);
@@ -2266,6 +2339,10 @@
     attachOrbit(canvas, function (ev) {
       var p = boardRay(canvas, ev.clientX, ev.clientY);
       if (!p) return;
+      for (var hi = 0; hi < hexTiles.length; hi++) {
+        var ht = hexTiles[hi];
+        if (Math.hypot(p.x - ht.x, p.y - ht.y) <= ht.r) { handleAction(ht.action); return; }
+      }
       var best = null, bestD = 1e9;
       state.units.forEach(function (u) {
         var d = Math.hypot(p.x - u.x, p.y - u.y);
@@ -2390,5 +2467,6 @@
     terrainMesh: terrainMesh,
     guestTextures: guestTextures,
     panelMesh: panelMesh,
+    genHexTile: genHexTile,
   };
 })();

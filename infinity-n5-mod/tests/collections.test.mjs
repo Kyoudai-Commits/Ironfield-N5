@@ -183,8 +183,19 @@ describe('VTT room dressing geometry', () => {
   });
   test('guestTextures exposes environment set (null textures without canvas)', () => {
     const T = guest.guestTextures();
-    for (const k of ['asphalt', 'facadeA', 'facadeB', 'facadeC', 'roof', 'wood', 'skyline', 'barrier', 'ruin']) {
+    for (const k of ['asphalt', 'facadeA', 'facadeB', 'facadeC', 'roof', 'wood', 'skyline', 'barrier', 'ruin', 'hexHELP', 'hexMAPS', 'hexMODELS', 'hexREFERENCE', 'hexTERRAIN']) {
       assert.ok(k in T, k);
     }
+  });
+});
+
+describe('menu hex tiles (TTS menu-station framing)', () => {
+  test('hex tile: 36 side verts + 18 top verts, textured top, cached', () => {
+    const m = guest.genHexTile(2, 0.35, 'hexHELP');
+    assert.equal(m.pos.length, 54 * 3);
+    assert.equal(m.groups[0].count, 36);
+    assert.equal(m.groups[1].count, 18);
+    assert.equal(m.materials[1].map, 'hexHELP');
+    assert.equal(guest.genHexTile(2, 0.35, 'hexHELP'), m);
   });
 });

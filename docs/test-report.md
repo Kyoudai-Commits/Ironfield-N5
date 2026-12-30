@@ -674,3 +674,31 @@ Build: guest 840,579 B, validator PASS (unsigned warning only).
 Still honest limits vs TTS: no physics/object spawning, procedural
 (not authored) textures, minis look right only when the user's
 library OBJs are bound. Dev harness serves the new build (200).
+
+## 2026-12-29 — Reframed from the user's actual TTS save zip
+
+User uploaded a zip (did not arrive in sandbox; repo already held
+`TabletopSimulator-Saves.zip` with 8 saves). Findings from the user's
+own saves, used as ground truth:
+
+- TS_Save_12524 "Infinity the Game" (menu/setup save): play mat is
+  48x48 TTS units at origin and **1 unit = 1 inch** (IGL mats in
+  TS_Save_12526: scaleX 24 on a 2-unit mesh = 48"). Menu hexes sit on
+  a strip beyond the far edge (z=-49..-59; bags: Buildings, Scatter
+  Terrain, Standard/Small Mats, Table SETs, Faction Dice), hand
+  areas at x=+-52 and z=+59, Private Info Cards at the sides,
+  room desk mesh (80x40) behind/below, Sky_Forest + custom wood
+  Table, grid cells every 4 units.
+- Guest maps already derive from TS_Save_12526 (205 IGL maps in
+  `data/igl-maps.json`); verified their x/y are centre-based (62
+  maps have 12-wide centrepieces at exactly 24,24; 96% corner-fit
+  with centre semantics) and the rules adapter's corner conversion
+  is consistent. No map fix needed.
+
+Guest environment aligned to the measured frame: large dark desk
+plane under the table, side hand trays (east/west), raised north
+menu platform with five clickable 3D hex tiles (HELP/MAPS/MODELS/
+REF/TERRAIN — tap raycasts to the same actions as the DOM hex row).
+The wooden frame and skyline backdrop from the previous commit
+remain. Tests 30/30 (hex-tile geometry + texture set). Build:
+guest 844,545 B, validator PASS (unsigned warning only).
