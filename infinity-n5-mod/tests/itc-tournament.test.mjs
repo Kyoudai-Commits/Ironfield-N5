@@ -95,7 +95,11 @@ describe('O1. Tactical Objectives Deck', () => {
     let state = createTacticalObjectives();
     state = drawTacticalObjectives(state);
     state = discardTacticalObjective(state, 0);
-    state = revealTacticalObjective(state, 0);
+    // Priority Target must be revealed first when held (engine rule),
+    // so reveal its actual index instead of assuming index 0 after a
+    // random draw (previously flaky depending on the draw).
+    const priorityIdx = state.objectives.findIndex(o => o.id === 'to-priority-target');
+    state = revealTacticalObjective(state, priorityIdx >= 0 ? priorityIdx : 0);
     assert.ok(state.revealed);
   });
 

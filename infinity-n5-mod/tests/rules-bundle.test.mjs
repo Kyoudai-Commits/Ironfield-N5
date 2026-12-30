@@ -171,6 +171,44 @@ describe('rules adapter (guest model <-> rules model)', () => {
     assert.equal(blocked.can, false);
     assert.equal(blocked.diagnostics.visible, false);
   });
+  test('weapon mode selection; template modes are unsupported, not silent no-ops', () => {
+    assert.deepEqual([...A.weaponModesFor({ weapon: 'Missile Launcher' }, []).map((m) => m.id)], ['blast', 'hit']);
+    const missile = { ...attacker, weapon: 'Missile Launcher' };
+    const blast = A.attack(missile, target, [missile, target], [], WEAPONS, () => 0.05);
+    assert.equal(blast.ok, false);
+    assert.equal(blast.unsupported, true);
+    assert.equal(blast.can, true);
+    assert.match(blast.reason, /template/i);
+    assert.equal(blast.result, undefined);
+    const hit = A.attack(missile, target, [missile, target], [], WEAPONS, () => 0.05, 'hit');
+    assert.equal(hit.ok, true);
+    assert.equal(hit.modeId, 'hit');
+    assert.equal(hit.spec.m.b, 1);
+    assert.equal(hit.result.details[0].incoming.hits, 1);
+    // Direct-template weapons have no placed shape in the guest, so
+    // they must fail loudly instead of spending an order on a no-op.
+    const flame = { ...attacker, weapon: 'Light Flamethrower' };
+    const near = { ...target, x: 12 };
+    const ft = A.attack(flame, near, [flame, near], [], WEAPONS, () => 0.05);
+    assert.equal(ft.ok, false);
+    assert.equal(ft.unsupported, true);
+    assert.equal(ft.result, undefined);
+    // MULTI ammo modes differ in burst; declaration picks the mode.
+    const mh = { ...attacker, weapon: 'Multi Heavy Machine Gun' };
+    const ap = A.attack(mh, target, [mh, target], [], WEAPONS, () => 0.05, 'AP');
+    const exp = A.attack(mh, target, [mh, target], [], WEAPONS, () => 0.05, 'EXP');
+    assert.equal(ap.ok, true); assert.equal(ap.modeId, 'AP'); assert.equal(ap.spec.m.b, 4);
+    assert.equal(exp.ok, true); assert.equal(exp.modeId, 'EXP'); assert.equal(exp.spec.m.b, 1);
+    // Synthesized picker weapons keep their template flag, so circle /
+    // teardrop weapons without a canonical ARMS entry are manual too.
+    const gl = { id: 'grenade-launcher', name: 'Grenade Launcher', kind: 'bs', ps: 7, burst: 1, ammo: 'N', saves: 'ARM', bands: [[48, 0]], template: 'circle' };
+    const glShooter = { ...attacker, weapon: 'Grenade Launcher' };
+    const glOut = A.attack(glShooter, target, [glShooter, target], [], [gl], () => 0.05);
+    assert.equal(glOut.ok, false);
+    assert.equal(glOut.unsupported, true);
+    assert.equal(glOut.armsKey, 'guest-grenade-launcher');
+  });
+
 });
 
 describe('official army catalogs + army-code import', () => {

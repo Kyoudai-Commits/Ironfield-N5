@@ -287,3 +287,49 @@ Moving and Measuring p.27; Order Expenditure Sequence p.14). Full suite:
 1169 pass / 0 fail. Extension rebuild: guest script 753,407 B + data
 1,580,632 B; validator passes with only the unsigned-approval warning.
 
+## Rules<->features cross-reference pass (2026-12-29, later)
+
+Cross-referenced the guest surface feature-by-feature against the
+engine (`combat`, `movement`, `states`, `engine`) and the official
+timing rules (Order Expenditure Sequence p.14; Distances and
+Measurements p.21; Moving and Measuring p.27). Verified fixes:
+
+- **Weapon modes are now selectable at declaration time.**
+  `rules-adapter.js` gained `weaponModesFor()` and an optional
+  `modeId` on `attack()` (passed to `combat.weaponMode` /
+  `resolveOrder`); the guest renders a mode picker for multi-mode
+  weapons (e.g. Missile hit/blast, MULTI ammo modes, Pistol BS/CC,
+  catalog modes) and persists the choice per unit. Previously every
+  weapon silently resolved as mode 1.
+- **Template/targetless modes no longer silently no-op.** Direct
+  templates (flamethrowers), impact templates (Missile blast,
+  grenades, guided) and long-attack modes need a placed
+  shape/target point, which the guest has no UI for; `attack()`
+  now returns `ok:false, unsupported:true` with diagnostics for
+  manual adjudication instead of `ok:true` with empty
+  losses/details (which also used to spend the order). Synthesized
+  picker weapons now preserve their `template` flag, so non-ARMS
+  template weapons (grenade launchers, E/Marat, mines...) take the
+  same manual path instead of resolving as ordinary BS rolls.
+- **`Shoot (rules)` follows order expenditure:** it now requires
+  the active side and an available order (the adapter adjudicates
+  active-turn shots only; `reactions:{}`). Board clicks remain
+  generic placement (deployment/corrections use them), so they
+  are intentionally not order-gated.
+- Smaller consistency fixes: picking a weapon in the manual
+  picker now clears a stale imported `weaponKey`/loadout (the
+  adapter previously kept resolving the catalog weapon), the
+  profile card shows the selected mode's bands, and saved
+  HP<=0 states are normalised through the same health sync.
+- `docs/rules-coverage.md` now distinguishes the root manual
+  table from the guest extension and carries a feature-by-feature
+  cross-reference (movement second segment/Jump/Climb, AROs,
+  template placement, elevation, Reset/Dodge/States-Phase expiry
+  and mission automation remain manual/absent in the guest).
+
+Verification: targeted `tests/rules-bundle.test.mjs` 17 pass /
+0 fail (new mode-selection/template-unsupported test); full suite
+1170 pass / 0 fail / 0 skipped. Extension rebuild: guest script
+757,360 B + data 1,580,632 B, container 2,339,268 B; extension
+validator passes with only the unsigned-approval warning; root
+validator PASS.

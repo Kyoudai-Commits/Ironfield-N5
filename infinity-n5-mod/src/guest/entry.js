@@ -110,7 +110,7 @@
       bs: 12, cc: 12, ph: 12, wip: 12, arm: 1, bts: 3, mov: 4, mov2: 4,
       s: 2, facing: side === 2 ? 270 : 90,
       // Imported-army extras (official army-code import; empty = manual).
-      weaponKey: '', loadout: [], armyWeapons: {}, officialAbilities: [],
+      weaponKey: '', weaponModeId: '', loadout: [], armyWeapons: {}, officialAbilities: [],
       unsupported: [], points: null, swc: null, combatGroup: null,
       lieutenant: false, en: '', trooperType: '',
       states: { prone: false, camo: false, unconscious: false, dead: false },
@@ -192,6 +192,7 @@
       base.s = clamp(Math.round(num(u.s, 2)), 0, 7);
       base.facing = isFinite(Number(u.facing)) ? Number(u.facing) : base.facing;
       base.weaponKey = String(u.weaponKey || '');
+      base.weaponModeId = String(u.weaponModeId || '');
       base.loadout = Array.isArray(u.loadout) ? u.loadout.map(String) : [];
       base.armyWeapons = (u.armyWeapons && typeof u.armyWeapons === 'object') ? u.armyWeapons : {};
       base.officialAbilities = Array.isArray(u.officialAbilities) ? u.officialAbilities.map(String) : [];
@@ -209,8 +210,7 @@
       base.traits = (u.traits && typeof u.traits === 'object' && !Array.isArray(u.traits)) ? u.traits : {};
       // Rules health ladder: 0 hp = Unconscious, -1 hp = Dead. Manual
       // overrides saved at positive HP are preserved across reloads.
-      if (base.hp <= -1) { base.states.dead = true; base.states.unconscious = false; }
-      else if (base.hp <= 0 && !hasSurvival(base)) base.states.unconscious = true;
+      if (base.hp <= 0) syncHealthFromHp(base);
       return base;
     });
     if (!s.units.length) s.units = d.units;
@@ -346,14 +346,30 @@
             'B' + w.burst + ' PS' + w.ps + ' ' + w.ammo + ' ' + w.saves;
         }
         var aw = u.armyWeapons && u.weaponKey ? u.armyWeapons[u.weaponKey] : null;
-        if (aw && aw.modes && aw.modes[0]) {
-          var m = aw.modes[0];
-          return 'B' + m.b + ' PS' + m.ps + ' ' + (m.ammo || '') + ' ' + (m.saveAttribute || 'ARM');
+        if (aw && aw.modes && aw.modes.length) {
+          var m = aw.modes[0], mi;
+          for (mi = 0; mi < aw.modes.length; mi++) {
+            if (aw.modes[mi].id === u.weaponModeId) { m = aw.modes[mi]; break; }
+          }
+          var mb = (m.bands && m.bands.length)
+            ? m.bands.map(function (b) { return b[0] + ':' + (b[1] > 0 ? '+' : '') + b[1]; }).join(' ') + ' · '
+            : '';
+          return mb + (m.name ? m.name + ' · ' : '') +
+            'B' + m.b + ' PS' + m.ps + ' ' + (m.ammo || '') + ' ' + (m.saveAttribute || 'ARM');
         }
         return '';
       }
       var cardDetail = weaponDetail(sel);
       var traitsText = traitSummary(sel);
+      var Aimp = rulesAdapter();
+      var selModes = (Aimp && Aimp.weaponModesFor) ? Aimp.weaponModesFor(sel, weapons) : [];
+      var selModeId = sel.weaponModeId || (selModes[0] && selModes[0].id) || '';
+      var modeSelectHtml = selModes.length > 1
+        ? ' Mode: <select id="n5-sel-mode">' + options(selModes,
+            function (m) { return m.id; },
+            function (m) { return m.name + (m.template ? ' (template — manual)' : ''); },
+            selModeId) + '</select>'
+        : '';
       var cardHtml =
         '<div style="border:2px solid ' + (sel.side === 2 ? '#f87171' : '#60a5fa') +
         ';border-radius:8px;padding:8px;margin-top:8px;background:rgba(15,23,42,.55)">' +
@@ -385,7 +401,7 @@
         '<div style="border:1px solid #475569;border-radius:8px;padding:8px;margin-top:8px">' +
         '<strong>Selected:</strong> <input id="n5-sel-name" value="' + esc(sel.name) + '" style="width:38%">' +
         ' side ' + sel.side + ' · at (' + sel.x + ', ' + sel.y + ')<br>' +
-        'Weapon: <select id="n5-sel-weapon">' + weaponOpts + '</select> ' +
+        'Weapon: <select id="n5-sel-weapon">' + weaponOpts + '</select>' + modeSelectHtml + ' ' +
         statInput('n5-sel-bs', 'BS', sel.bs) + ' ' + statInput('n5-sel-cc', 'CC', sel.cc) + ' ' +
         statInput('n5-sel-arm', 'ARM', sel.arm) + ' ' +
         'MOV <input id="n5-sel-mov" type="number" min="0" max="16" step="0.5" value="' +
@@ -496,10 +512,19 @@
     var A = rulesAdapter();
     if (!sel || !target) { commit('Select a shooter and a target first.'); return; }
     if (!A) { commit('Rules engine unavailable: adjudicate ' + sel.name + ' vs ' + target.name + ' manually.'); return; }
+    // Shoot (rules) adjudicates an active-turn BS/CC Attack, so it
+    // follows Order expenditure: only the active side, and only with an
+    // available order. (Board clicks stay generic token placement.)
+    if (sel.side !== state.activeSide) {
+      commit(sel.name + ' cannot shoot: Player ' + state.activeSide + ' is the active side.'); return;
+    }
+    if (!(sel.orders > 0)) {
+      commit(sel.name + ' needs an order to shoot: use + Orders first.'); return;
+    }
     var map = getMap(state.mapId);
     var out;
     try {
-      out = A.attack(sel, target, state.units, (map && map.terrain) || [], getWeapons(), Math.random);
+      out = A.attack(sel, target, state.units, (map && map.terrain) || [], getWeapons(), Math.random, sel.weaponModeId || undefined);
     } catch (e) {
       commit('Rules engine error: ' + e.message);
       return;
@@ -700,8 +725,16 @@
       sel.name = String(ev.target.value || '').trim() || sel.name;
       commit('Renamed to ' + sel.name + '.');
     } else if (id === 'n5-sel-weapon' && sel) {
-      sel.weapon = String(ev.target.value || '');
+      var picked = String(ev.target.value || '');
+      // An explicit picker choice replaces any imported catalog weapon;
+      // otherwise the adapter would keep resolving the old weaponKey.
+      if (picked !== sel.weapon) { sel.weaponKey = ''; sel.loadout = []; }
+      sel.weapon = picked;
+      sel.weaponModeId = '';
       commit(sel.name + ' weapon: ' + (sel.weapon || 'manual') + '.');
+    } else if (id === 'n5-sel-mode' && sel) {
+      sel.weaponModeId = String(ev.target.value || '');
+      commit(sel.name + ' weapon mode: ' + (sel.weaponModeId || 'default') + '.');
     } else if (sel && (id === 'n5-sel-bs' || id === 'n5-sel-cc' || id === 'n5-sel-arm' || id === 'n5-sel-mov')) {
       var field = id === 'n5-sel-bs' ? 'bs' : id === 'n5-sel-cc' ? 'cc' : id === 'n5-sel-arm' ? 'arm' : 'mov';
       var hi = field === 'mov' ? 16 : 20;

@@ -5,7 +5,11 @@ see `docs/research.md`) are the only N5 source of truth. Wiki pages are secondar
 Ironfield module capabilities come from the official schema.
 
 **Rule:** We never claim full N5 automation. Only the explicit "automated" rows in
-this matrix are Ironfield-automated; everything else is manual.
+this matrix are Ironfield-automated; everything else is manual. The matrix below
+describes the **root manual table** (`game.json` at the repo root); the separate
+guest extension (`infinity-n5-mod/`) automates more of the recovered engine —
+see "Guest extension cross-reference" below. "Not modeled" rows must not be read
+as claims about the extension.
 
 | Feature | Official source / version / section | Ironfield implementation | Automated / manual | Test / status |
 | --- | --- | --- | --- | --- |
@@ -42,6 +46,20 @@ this matrix are Ironfield-automated; everything else is manual.
 | Engine version pin | Ironfield capabilities / docs | `engine` { apiVersion 1, minimumVersion 1.0.0-alpha.25 } | **automated** (native) | validated structurally by `tools/validate.py` (semver minimumVersion, apiVersion 1–65535); not browser-verified (browser checker not reachable) |
 | Game package size / limits | Ironfield budget (262144 B / ≤100 pieces / ≤600 parts / maxSideIn 240) | 43 pieces / 62 parts / 13 rigid bodies / 36,859 bytes; max table side 48 in | **automated** (validator checks all budgets) | `tools/validate.py` → PASS (2026-12-28); not browser-verified |
 
+## Guest extension cross-reference (`infinity-n5-mod/`)
+
+| Rule / feature | Official / engine source | Guest feature | Status / gap |
+| --- | --- | --- | --- |
+| Order expenditure; measurement timing | Order Expenditure Sequence p.14; Distances and Measurements p.21; Moving and Measuring p.27 | No hover or pre-shot measuring/inspector; post-move and post-shot logs only. `Shoot (rules)` requires the active side and an available order | partial: no full activation/ARO state machine. Board click is a placement+Move hybrid (also used for deployment/corrections), not a declared activation |
+| BS Attack (incl. modes) | `combat.attackSpec` / `combat.resolveOrder`; `weaponMode(weapon, modeId)` | `Shoot (rules)` with declaration-time mode picker (MULTI ammo modes, Missile hit/blast, Pistol BS/CC, catalog modes); `reactions:{}` | partial: ARO declaration manual/absent. Direct/impact-template and long-attack (targetless) modes return an explicit unsupported result for manual placement (flamethrowers, grenades, blast/guided templates) instead of a silent no-op |
+| CC Attack | `attackSpec` silhouette-contact check | Same Shoot path; contact enforced by the engine | partial: no engaged-state UI beyond engine checks; CC bonuses arrive via imported traits |
+| Movement | `movement.validate` / `movement.budget` (incl. `secondMove`, jump/climb paths) | Single straight click-to-place Move; MOV (halved prone); distance vs budget logged after placement; facing = movement heading | partial: no waypoints/path drawing, no Long Move second segment (MOV+MOV2), Jump/Climb/Super-Jump/ZoC not surfaced; guest units have no elevation (`z` = 0) |
+| LoF / front / cover | `engine.visibility` / `engine.front` / `engine.cover`; adapter `terrainFor` adds stationary models as blockers | Computed only inside attack resolution/diagnostics; breakdown logs clear/partial/no LoF, front arc, cover, SV mods | partial: IGL `terrain_zone`/`marker` pieces are excluded before the engine (the source data carries no visibility subtype — objective zones are not smoke); rooftop/elevation geometry unrepresented |
+| States / effects | `states.js`, `state-catalog.js` | Prone/Camo/Unconscious/Dead toggles plus persisted stunned/targeted/isolated/immA/immB/disconnected/NWI/Dogged chips fed back into later engine checks | partial: Reset/Dodge/States-Phase expiry is manual clearing (engine `recover`/`statesPhase` not wired to buttons) |
+| Health / wounds | `states.health`/`apply`; `resolveOrder` losses | HP ladder synchronised with Unconscious/Dead/survival (NWI/Dogged at 0 HP); wounds applied from resolution | partial: no survival-choice UI (engine `pendingChoice`), no save-by-save log beyond the breakdown |
+| Army import / profiles | `army-importer` + slim catalogs; adapter `TRAIT_KEYS` round-trip | Official army-code import spawns catalog troopers; profile card shows stats/weapon/imported traits; catalog weapons registered and mode-selectable | partial: imported `unsupported` features are counted on the card, not itemised per unit in the UI |
+| Rounds / score / missions | `orders`/`mission` modules; root `turns`/`score` | Round/active-side/score/order counters are manual bookkeeping | not automated: deployment, mission objectives and order-pool structure remain tabletop work |
+
 ## N5 reading status (explicit)
 
 - Read in full: N5 rules v5.2 PDF chunks 0–4 and 12–13 (index, game summary, combat,
@@ -62,5 +80,6 @@ this matrix are Ironfield-automated; everything else is manual.
    Impetuous/Lt Order/Tactical on the ghost tray.
 6. Score on the blank objective area.
 
-No N5 combat, orders, states, or mission rules are automated. The "automated" column
-is only what Ironfield auto-pilots.
+No N5 combat, orders, states, or mission rules are automated **on the root
+table**. The "automated" column is only what Ironfield auto-pilots; see the guest
+extension cross-reference above for the extension surface.

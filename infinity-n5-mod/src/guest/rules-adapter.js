@@ -132,6 +132,10 @@
       bands: Array.isArray(entry.bands) ? entry.bands : [[48, 0]],
       saves: 1,
       synth: true,
+      // Preserve template weapons (grenade launchers, E/Marat, mines...)
+      // so attack() reports them unsupported for manual placement
+      // instead of silently resolving them as ordinary BS rolls.
+      template: entry.template || undefined,
       extra: extra,
       ammo: extra.ammo,
       saveAttribute: extra.saveAttribute,
@@ -296,7 +300,7 @@
       hp: Math.round(num(ru.hp, 1)), maxHp: Math.max(1, Math.round(num(maxHp, 1))),
       orders: Math.max(0, Math.round(num(ru.regularOrderCount, 0) + num(ru.lieutenantOrderCount, 0))),
       weapon: aw ? (aw.en || aw.name || ru.weapon) : String(ru.weapon || ''),
-      weaponKey: String(ru.weapon || ''),
+      weaponKey: String(ru.weapon || ''), weaponModeId: '',
       loadout: Array.isArray(ru.loadout) ? ru.loadout.slice() : [],
       armyWeapons: ru.armyWeapons || {},
       officialAbilities: Array.isArray(ru.officialAbilities) ? ru.officialAbilities.slice() : [],
@@ -373,11 +377,34 @@
     return err || '';
   }
 
+  // Modes available for the guest's assigned weapon (canonical ARMS
+  // modes, catalog-registered modes, or the single synthesized mode).
+  // The guest UI lets the player pick one at declaration time; template
+  // modes stay listed but are reported unsupported at resolution (see
+  // attack()) because this guest has no template-placement UI.
+  function weaponModesFor(guest, weapons) {
+    var R = rules();
+    var key = armsKeyFor(guest, weapons || []);
+    if (!key || !R || !R.combat || !R.combat.ARMS || !R.combat.ARMS[key]) return [];
+    return (R.combat.ARMS[key].modes || []).map(function (m) {
+      return { id: m.id, name: m.name || m.id, kind: m.kind || '', b: m.b, ps: m.ps,
+               ammo: m.ammo || '', template: m.template || '',
+               longAttack: !!m.longAttack, guided: !!m.guided };
+    });
+  }
+
   // Adjudicate one active-turn shot with combat.attackSpec +
   // combat.resolveOrder (no AROs declared in this table aid: reactions
-  // {}). Returns {ok, can, reason, spec, result, armsKey}; `result` is
-  // the engine aggregate whose `losses` map counts wounds per unit id.
-  function attack(attacker, target, allGuest, mapTerrain, weapons, rng) {
+  // {}). `modeId` optionally selects a non-default weapon mode (e.g.
+  // Missile Launcher hit vs blast, MULTI ammo modes, Pistol BS/CC).
+  // Returns {ok, can, reason, spec, result, armsKey, modeId,
+  // diagnostics}; `result` is the engine aggregate whose `losses` map
+  // counts wounds per unit id. Direct/impact-template and long-attack
+  // (targetless) modes return ok:false + unsupported:true instead of a
+  // silent no-op: resolveOrder needs a placed template shape/target
+  // point, which this guest does not provide, so those shots must be
+  // adjudicated manually at the table.
+  function attack(attacker, target, allGuest, mapTerrain, weapons, rng, modeId) {
     var R = rules();
     if (!available()) return { ok: false, reason: 'rules engine not loaded' };
     var key = armsKeyFor(attacker, weapons || []);
@@ -388,7 +415,7 @@
     var ra = toRulesUnit(attacker, weapons);
     var rb = toRulesUnit(target, weapons);
     var terrain = terrainFor(allGuest, mapTerrain, weapons);
-    var mode = R.combat.weaponMode(key);
+    var mode = R.combat.weaponMode(key, modeId);
     if (!mode) return { ok: false, reason: 'weapon mode unavailable: ' + key };
     var spec = R.combat.attackSpec(ra, rb, mode, terrain);
     var diagnostics = null;
@@ -407,7 +434,14 @@
       };
     } catch (e) { diagnostics = null; }
     if (!spec.can) {
-      return { ok: false, can: false, reason: spec.reason || 'cannot attack', spec: spec, armsKey: key, diagnostics: diagnostics };
+      return { ok: false, can: false, reason: spec.reason || 'cannot attack', spec: spec, armsKey: key, modeId: mode.id, diagnostics: diagnostics };
+    }
+    var sm = spec.m || mode;
+    if (mode.kind === 'direct' || mode.template || mode.longAttack ||
+        sm.kind === 'direct' || sm.template || sm.longAttack) {
+      return { ok: false, can: true, unsupported: true,
+        reason: 'template/targetless weapon modes need manual placement in this guest (no template or target-point UI); adjudicate manually instead of resolving a silent no-op',
+        spec: spec, armsKey: key, modeId: mode.id, diagnostics: diagnostics };
     }
     var result = R.combat.resolveOrder({
       active: ra,
@@ -420,13 +454,14 @@
       units: allRulesUnits(allGuest, weapons),
       terrain: terrain
     }, rng || Math.random);
-    return { ok: true, can: true, spec: spec, result: result, armsKey: key, diagnostics: diagnostics };
+    return { ok: true, can: true, spec: spec, result: result, armsKey: key, modeId: mode.id, diagnostics: diagnostics };
   }
 
   global.N5RulesAdapter = {
     available: available,
     weaponEntryFor: weaponEntryFor,
     armsKeyFor: armsKeyFor,
+    weaponModesFor: weaponModesFor,
     facingOf: facingOf,
     facingForMove: facingForMove,
     toRulesUnit: toRulesUnit,
