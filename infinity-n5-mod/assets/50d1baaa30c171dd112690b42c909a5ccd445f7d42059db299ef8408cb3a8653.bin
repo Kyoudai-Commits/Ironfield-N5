@@ -14659,11 +14659,11 @@ class GameStateBridge {
 
   // ---- rendering ----
   function terrainColor(kind) {
-    if (kind === 'building') return 'rgba(107,114,128,.85)';
-    if (kind === 'cover') return 'rgba(138,109,59,.85)';
+    if (kind === 'building') return 'linear-gradient(145deg,#7b8494,#4b5563)';
+    if (kind === 'cover') return 'linear-gradient(145deg,#a07c3f,#6b5326)';
     if (kind === 'terrain_zone') return 'rgba(59,130,246,.35)';
     if (kind === 'marker') return 'rgba(220,38,38,.8)';
-    return 'rgba(91,122,74,.85)';
+    return 'linear-gradient(145deg,#6d8a58,#43583a)';
   }
   function initials(name) {
     return String(name || '?').split(/\s+/).map(function (w) { return w[0]; })
@@ -15125,7 +15125,7 @@ class GameStateBridge {
         ? '<div style="text-align:center"><canvas id="n5-board3d" width="980" height="980" style="width:min(94vw,720px);aspect-ratio:' + bw + '/' + bh + ';display:block;margin:8px auto;touch-action:none;background:#1f2937;border:2px solid #64748b;border-radius:6px"></canvas>' +
           '<div style="font-size:12px;color:#94a3b8">Drag to orbit · wheel zoom · click a model to select, click ground to move</div></div>'
         : '<div id="n5-board" style="position:relative;width:min(94vw,720px);aspect-ratio:' + bw + '/' + bh +
-      ';margin:8px auto;background:#334155;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:' +
+      ';margin:8px auto;background:' + bgHex(mcNow.bg) + ';background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:' +
       (100 / bw) + '% ' + (100 / bh) + '%;border:2px solid #64748b;cursor:pointer">' +
       terrainHtml + overlaysHtml + unitsHtml + '</div>') +
       '<div style="font-size:13px;color:#cbd5e1">Add trooper: ' +
@@ -15954,11 +15954,11 @@ class GameStateBridge {
       'void main(){ vNor = mat3(uModel) * aNor; vUv = aUv; gl_Position = uMVP * vec4(aPos,1.0); }';
     var fs = 'precision mediump float;' +
       'varying vec3 vNor; varying vec2 vUv;' +
-      'uniform vec3 uColor; uniform float uAlpha; uniform sampler2D uTex; uniform float uUseTex;' +
+      'uniform vec3 uColor; uniform float uAlpha; uniform sampler2D uTex; uniform float uUseTex; uniform float uAmbient;' +
       'void main(){ vec3 n = normalize(vNor); vec3 l = normalize(vec3(0.45,0.8,0.55));' +
       'float d = max(dot(n,l),0.0); vec3 base = uColor;' +
       'if(uUseTex > 0.5){ base *= texture2D(uTex, vUv).rgb * 2.2; }' +
-      'gl_FragColor = vec4(base * (0.42 + 0.58 * d), uAlpha); }';
+      'gl_FragColor = vec4(base * (uAmbient + (1.0 - uAmbient) * d), uAlpha); }';
     function sh(type, src) {
       var s = gl.createShader(type);
       gl.shaderSource(s, src); gl.compileShader(s);
@@ -15993,6 +15993,7 @@ class GameStateBridge {
         uMVP: gl.getUniformLocation(prog, 'uMVP'), uModel: gl.getUniformLocation(prog, 'uModel'),
         uColor: gl.getUniformLocation(prog, 'uColor'), uAlpha: gl.getUniformLocation(prog, 'uAlpha'),
         uTex: gl.getUniformLocation(prog, 'uTex'), uUseTex: gl.getUniformLocation(prog, 'uUseTex'),
+        uAmbient: gl.getUniformLocation(prog, 'uAmbient'),
       },
       buffers: new WeakMap(), textures: {},
     };
@@ -16068,6 +16069,7 @@ class GameStateBridge {
       }
       gl.uniform3f(L.uColor, col[0], col[1], col[2]);
       gl.uniform1f(L.uUseTex, useTex);
+      if (L.uAmbient) gl.uniform1f(L.uAmbient, opts.ambient != null ? opts.ambient : curAmbient);
       gl.drawArrays(gl.TRIANGLES, g.start, g.count);
     });
   }
@@ -16132,9 +16134,176 @@ class GameStateBridge {
       PRIM.cyl = genCylinder(0.5, 0.5, 1, 20);
       PRIM.cone = genCylinder(0.06, 0.32, 1, 16);
       PRIM.sphere = genSphere(0.5, 8, 12);
+      PRIM.texbox = genBoxUV(1, 1, 1, { kd: [0.5, 0.53, 0.58], map: 'facade' }, { kd: [0.35, 0.38, 0.42], map: 'roof' }, 1);
     }
     return PRIM;
   }
+
+  // ---- procedural canvas textures + UV box geometry (no stretched flat colours) ----
+  var curAmbient = 0.42;
+  var GUEST_TEX = null;
+  function canvasTex(w, h, fn) {
+    try {
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      fn(c.getContext('2d'), w, h);
+      return c.toDataURL('image/png');
+    } catch (e) { return null; }
+  }
+  function speckle(g, w, h, n, cols, sz) {
+    for (var i = 0; i < n; i++) {
+      g.fillStyle = cols[(Math.random() * cols.length) | 0];
+      g.globalAlpha = 0.04 + Math.random() * 0.13;
+      var s = sz * (0.4 + Math.random());
+      g.fillRect(Math.random() * w, Math.random() * h, s, s);
+    }
+    g.globalAlpha = 1;
+  }
+  function guestTextures() {
+    if (GUEST_TEX) return GUEST_TEX;
+    var T = {};
+    T.asphalt = canvasTex(256, 256, function (g, w, h) {
+      g.fillStyle = '#333945'; g.fillRect(0, 0, w, h);
+      speckle(g, w, h, 2600, ['#454e5e', '#272d38', '#3d4452', '#565f6e'], 2.2);
+      g.globalAlpha = 0.16; g.fillStyle = '#1d222b';
+      for (var i = 0; i < 7; i++) {
+        g.beginPath();
+        g.ellipse(Math.random() * w, Math.random() * h, 18 + Math.random() * 42, 10 + Math.random() * 24, Math.random() * 3, 0, 7);
+        g.fill();
+      }
+      g.globalAlpha = 0.25; g.strokeStyle = '#20252f'; g.lineWidth = 2;
+      g.strokeRect(1, 1, w - 2, h - 2);
+      g.globalAlpha = 1;
+    });
+    T.facade = canvasTex(256, 256, function (g, w, h) {
+      g.fillStyle = '#767d88'; g.fillRect(0, 0, w, h);
+      speckle(g, w, h, 900, ['#858c96', '#666d78', '#7d838d'], 2);
+      g.strokeStyle = 'rgba(30,34,40,.55)'; g.lineWidth = 2;
+      for (var x = 0; x <= w; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+      for (var y = 0; y <= h; y += 52) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+      for (var cx = 0; cx < 4; cx++) for (var cy = 0; cy < 5; cy++) {
+        var lit = Math.random() < 0.34;
+        g.fillStyle = lit ? (Math.random() < 0.7 ? '#f2c169' : '#bcd9f2') : '#222933';
+        g.fillRect(10 + cx * 64, 10 + cy * 52, 44, 32);
+        g.fillStyle = 'rgba(255,255,255,.14)';
+        g.fillRect(10 + cx * 64, 10 + cy * 52, 44, 5);
+      }
+      var grad = g.createLinearGradient(0, h - 40, 0, h);
+      grad.addColorStop(0, 'rgba(20,22,26,0)');
+      grad.addColorStop(1, 'rgba(20,22,26,.45)');
+      g.fillStyle = grad; g.fillRect(0, h - 40, w, 40);
+    });
+    T.roof = canvasTex(256, 256, function (g, w, h) {
+      g.fillStyle = '#39404a'; g.fillRect(0, 0, w, h);
+      speckle(g, w, h, 1600, ['#454c57', '#2e343d', '#4c545f'], 2);
+      g.strokeStyle = 'rgba(180,190,205,.35)'; g.lineWidth = 6;
+      g.strokeRect(4, 4, w - 8, h - 8);
+      g.strokeStyle = 'rgba(15,18,22,.4)'; g.lineWidth = 2;
+      g.strokeRect(14, 14, w - 28, h - 28);
+    });
+    function containerTex(base, dark) {
+      return canvasTex(256, 256, function (g, w, h) {
+        g.fillStyle = base; g.fillRect(0, 0, w, h);
+        for (var x = 0; x < w; x += 16) {
+          g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(x, 0, 7, h);
+          g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(x + 7, 0, 3, h);
+        }
+        g.fillStyle = dark; g.fillRect(0, 0, w, 14); g.fillRect(0, h - 14, w, 14);
+        g.fillRect(w - 58, 14, 3, h - 28); g.fillRect(w - 30, 14, 3, h - 28);
+        speckle(g, w, h, 500, ['rgba(40,30,20,.5)', 'rgba(255,255,255,.4)'], 3);
+      });
+    }
+    T.containerRed = containerTex('#8a4a3a', '#5d3126');
+    T.containerBlue = containerTex('#3e5a78', '#2a3f55');
+    T.containerOlive = containerTex('#5c6142', '#3d402c');
+    T.barrier = canvasTex(256, 256, function (g, w, h) {
+      g.fillStyle = '#9aa0a6'; g.fillRect(0, 0, w, h);
+      speckle(g, w, h, 800, ['#a8aeb4', '#8a9096', '#7d848a'], 2);
+      g.strokeStyle = 'rgba(40,44,50,.6)'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+      for (var x = 0; x <= w; x += 86) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+      g.save(); g.beginPath(); g.rect(0, h - 34, w, 34); g.clip();
+      for (var sx = -40; sx < w + 40; sx += 36) {
+        g.fillStyle = '#d8a71c';
+        g.beginPath();
+        g.moveTo(sx, h); g.lineTo(sx + 18, h - 34); g.lineTo(sx + 36, h - 34); g.lineTo(sx + 18, h);
+        g.fill();
+      }
+      g.restore();
+    });
+    T.ruin = canvasTex(256, 256, function (g, w, h) {
+      g.fillStyle = '#857a6d'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(45,40,34,.55)'; g.lineWidth = 2;
+      for (var y = 0, row = 0; y < h; y += 26, row++) {
+        g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+        for (var x = (row % 2) * 32; x < w; x += 64) {
+          g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 26); g.stroke();
+        }
+      }
+      speckle(g, w, h, 700, ['#94897c', '#766c60', '#6b6257'], 3);
+    });
+    GUEST_TEX = T;
+    return T;
+  }
+
+  function pushQuadUV(m, a, b, c, d, n, u0, v0, u1, v1) {
+    var pts = [a, b, c, a, c, d];
+    var uvs = [[u0, v0], [u1, v0], [u1, v1], [u0, v0], [u1, v1], [u0, v1]];
+    for (var i = 0; i < 6; i++) {
+      m.pos.push(pts[i][0], pts[i][1], pts[i][2]);
+      m.nor.push(n[0], n[1], n[2]);
+      m.uv.push(uvs[i][0], uvs[i][1]);
+    }
+  }
+  function genBoxUV(w, h, d, side, top, rep) {
+    var m = { pos: [], nor: [], uv: [], groups: [], materials: [side, top] };
+    var x = w / 2, y = h / 2, z = d / 2;
+    var repX = Math.max(1, Math.round(w / 6)), repZ = Math.max(1, Math.round(d / 6));
+    rep = rep || 1;
+    pushQuadUV(m, [-x,-y,z],[-x,y,z],[-x,y,-z],[-x,-y,-z],[-1,0,0], 0, 0, repZ, 1);
+    pushQuadUV(m, [x,-y,-z],[x,y,-z],[x,y,z],[x,-y,z],[1,0,0], 0, 0, repZ, 1);
+    pushQuadUV(m, [-x,-y,-z],[-x,y,-z],[x,y,-z],[x,-y,-z],[0,0,-1], 0, 0, repX, 1);
+    pushQuadUV(m, [x,-y,z],[x,y,z],[-x,y,z],[-x,-y,z],[0,0,1], 0, 0, repX, 1);
+    pushQuadUV(m, [-x,y,-z],[x,y,-z],[x,y,z],[-x,y,z],[0,1,0], 0, 0, rep, rep);
+    pushQuadUV(m, [-x,-y,z],[x,-y,z],[x,-y,-z],[-x,-y,-z],[0,-1,0], 0, 0, 1, 1);
+    m.groups = [{ mat: 0, start: 0, count: 24 }, { mat: 1, start: 24, count: 6 }, { mat: 0, start: 30, count: 6 }];
+    return m;
+  }
+  var TERRAIN_CACHE = {};
+  var GROUND_CACHE = {};
+  function terrainMesh(kind, w, h, th) {
+    var key = kind + '|' + Math.round(w * 2) + '|' + Math.round(h * 2) + '|' + Math.round(th * 2);
+    if (TERRAIN_CACHE[key]) return TERRAIN_CACHE[key];
+    var m;
+    if (kind === 'building') {
+      m = genBoxUV(w, th, h, { kd: [0.5, 0.53, 0.58], map: 'facade' }, { kd: [0.35, 0.38, 0.42], map: 'roof' }, 1);
+    } else if (kind === 'cover') {
+      var names = ['containerRed', 'containerBlue', 'containerOlive'];
+      var pick = names[(((w * 7 + h * 13) | 0) % 3 + 3) % 3];
+      var big = w * h > 18;
+      m = genBoxUV(w, th, h,
+        { kd: [0.48, 0.5, 0.55], map: big ? pick : 'barrier' },
+        { kd: [0.6, 0.61, 0.62], map: big ? pick : 'barrier' }, 1);
+    } else {
+      m = genBoxUV(w, th, h, { kd: [0.55, 0.5, 0.45], map: 'ruin' }, { kd: [0.4, 0.4, 0.4], map: 'roof' }, 1);
+    }
+    TERRAIN_CACHE[key] = m;
+    return m;
+  }
+  function groundMesh(bw, bh) {
+    var key = bw + 'x' + bh;
+    if (GROUND_CACHE[key]) return GROUND_CACHE[key];
+    var rep = Math.max(2, Math.round(bw / 7));
+    var m = genBoxUV(bw, 0.12, bh,
+      { kd: [0.16, 0.18, 0.22], map: 'asphalt' }, { kd: [0.3, 0.32, 0.36], map: 'asphalt' }, rep);
+    GROUND_CACHE[key] = m;
+    return m;
+  }
+  function mat4RotX(a) {
+    var c = Math.cos(a), s = Math.sin(a);
+    return [1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1];
+  }
+
   function solidColor(kind) {
     if (kind === 'building') return [0.42, 0.45, 0.5];
     if (kind === 'cover') return [0.54, 0.42, 0.23];
@@ -16157,6 +16326,9 @@ class GameStateBridge {
     drawMesh(ctx, P.sphere, mat4Mul(m, mat4Mul(mat4TRS(0, 1.02, 0, 0, 1), S(0.34, 0.34, 0.34))), vp, { color: [0.25, 0.27, 0.32] });
     drawMesh(ctx, P.sphere, mat4Mul(m, mat4Mul(mat4TRS(-0.34, 0.84, 0, 0, 1), S(0.24, 0.24, 0.24))), vp, { color: main });
     drawMesh(ctx, P.sphere, mat4Mul(m, mat4Mul(mat4TRS(0.34, 0.84, 0, 0, 1), S(0.24, 0.24, 0.24))), vp, { color: main });
+    drawMesh(ctx, P.sphere, mat4Mul(m, mat4Mul(mat4TRS(0, 1.1, 0, 0, 1), S(0.4, 0.22, 0.4))), vp, { color: main });
+    drawMesh(ctx, P.box, mat4Mul(m, mat4Mul(mat4TRS(0, 0.68, -0.26, 0, 1), S(0.36, 0.42, 0.18))), vp, { color: [0.2, 0.22, 0.26] });
+    drawMesh(ctx, P.box, mat4Mul(m, mat4Mul(mat4TRS(0.32, 0.78, 0.3, 0, 1), mat4Mul(mat4RotX(0.16), S(0.09, 0.11, 0.62)))), vp, { color: [0.13, 0.14, 0.17] });
   }
   function orbitEye(cam, bw, bh) {
     var tx = cam.tx != null ? cam.tx : bw / 2, ty = cam.ty != null ? cam.ty : bh / 2;
@@ -16177,13 +16349,14 @@ class GameStateBridge {
     gl.viewport(0, 0, canvas.width, canvas.height);
     var bkc = bgClear((state.mapControls || {}).bg);
     gl.clearColor(bkc[0], bkc[1], bkc[2], 1);
+    curAmbient = (state.mapControls || {}).bg === 'day' ? 0.58 : (state.mapControls || {}).bg === 'off' ? 0.46 : 0.36;
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     var orb = orbitEye(cam3d, bw, bh);
     var proj = mat4Perspective(0.7, canvas.width / canvas.height, 0.1, 600);
     var viewM = mat4LookAt(orb.eye, orb.center, [0, 1, 0]);
     var vp = mat4Mul(proj, viewM);
-    // ground (unit box scaled to the full table footprint)
-    drawMesh(ctx, P.box, mat4Mul(mat4TRS(bw / 2, -0.06, bh / 2, 0, 1), [bw,0,0,0, 0,0.12,0,0, 0,0,bh,0, 0,0,0,1]), vp, { color: [0.24, 0.29, 0.39] });
+    // ground (textured asphalt slab sized to the table)
+    drawMesh(ctx, groundMesh(bw, bh), mat4TRS(bw / 2, -0.06, bh / 2, 0, 1), vp, { textures: guestTextures() });
     // grid lines every 4 inches as thin boxes
     for (var gx = 4; gx < bw; gx += 4) {
       drawMesh(ctx, P.box, mat4Mul(mat4TRS(gx, 0.012, bh / 2, 0, 1), [0.05,0,0,0, 0,0.02,0,0, 0,0,bh,0, 0,0,0,1]), vp, { color: [0.45, 0.52, 0.65], alpha: 0.5 });
@@ -16215,14 +16388,24 @@ class GameStateBridge {
         drawMesh(ctx, P.box, mat4Mul(mat4TRS(bw / 2, 0.04, bh / 2, 0, 1), [bw,0,0,0, 0,0.06,0,0, 0,0,0.14,0, 0,0,0,1]), vp, { color: [0.98, 0.8, 0.1], alpha: 0.85 });
       }
     })();
-    // terrain
+    // terrain (textured boxes: facade/roof buildings, containers, barriers)
     if (map && map.terrain && (state.mapControls || {}).terrain !== false) {
+      var GT = guestTextures();
       map.terrain.forEach(function (t) {
         var w = Math.max(0.2, num(t.w, 1)), h = Math.max(0.2, num(t.h, 1));
         var th = terrainHeight(t.kind);
-        var alpha = t.kind === 'terrain_zone' ? 0.45 : 1;
-        drawMesh(ctx, P.box, mat4Mul(mat4TRS(num(t.x, 0), th / 2, num(t.y, 0), 0, 1), [w,0,0,0, 0,th,0,0, 0,0,h,0, 0,0,0,1]), vp,
-          { color: solidColor(t.kind), alpha: alpha });
+        var tx = num(t.x, 0), tz = num(t.y, 0);
+        if (t.kind === 'terrain_zone') {
+          drawMesh(ctx, P.box, mat4Mul(mat4TRS(tx, 0.05, tz, 0, 1), [w,0,0,0, 0,0.1,0,0, 0,0,h,0, 0,0,0,1]), vp, { color: [0.23, 0.51, 0.97], alpha: 0.4 });
+        } else if (t.kind === 'marker') {
+          drawMesh(ctx, P.box, mat4Mul(mat4TRS(tx, th / 2, tz, 0, 1), [w,0,0,0, 0,th,0,0, 0,0,h,0, 0,0,0,1]), vp, { color: [0.86, 0.15, 0.15] });
+        } else {
+          drawMesh(ctx, terrainMesh(t.kind, w, h, th), mat4TRS(tx, th / 2, tz, 0, 1), vp, { textures: GT });
+          if (t.kind === 'building' && w >= 4 && h >= 4 && P.texbox) {
+            drawMesh(ctx, P.texbox, mat4Mul(mat4TRS(tx - w * 0.22, th + 0.5, tz - h * 0.22, 0, 1),
+              [w * 0.32,0,0,0, 0,1,0,0, 0,0,h * 0.32,0, 0,0,0,1]), vp, { textures: GT });
+          }
+        }
       });
     }
     // units
@@ -16352,6 +16535,7 @@ class GameStateBridge {
   function drawPreview3D(canvas) {
     var ctx = getGL(canvas);
     if (!ctx || !previewSel || !previewSel.model) return false;
+    curAmbient = 0.5;
     var gl = ctx.gl;
     var P = prims();
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -16448,5 +16632,8 @@ class GameStateBridge {
     BOOTY_TABLE: BOOTY_TABLE,
     META_TABLE: META_TABLE,
     mcDefaults: mcDefaults,
+    genBoxUV: genBoxUV,
+    terrainMesh: terrainMesh,
+    guestTextures: guestTextures,
   };
 })();

@@ -580,3 +580,29 @@ breakdown buckets, both charts full coverage) + `rules-bundle` —
 25/25 pass total. Extension build: guest 825,130 B, container
 2,407,038 B, validator PASS (unsigned warning only). Root table
 unchanged. Dev harness serves the new build (HTTP 200).
+
+## 2026-12-29 — De-primitivised 3D display (procedural textures)
+
+User feedback: the guest 3D view "still has the primitive display"
+(flat coloured boxes for terrain, cylinder pawns). Upgraded the
+WebGL renderer procedurally (no external assets shipped):
+
+- Canvas-generated textures: asphalt ground, building facade (panel
+  seams, window grid with lit windows, ground grime), rooftop
+  (parapet edge), three corrugated shipping-container liveries,
+  concrete barrier (seams + hazard stripe), ruined brick wall.
+- UV-mapped box geometry (`genBoxUV`, side/top material groups,
+  per-face UV repeat); terrain meshes cached by kind+size. Buildings
+  get facades + roofs + rooftop hut boxes; large cover → containers;
+  small cover → barriers; ground slab textured asphalt.
+- Lighting: `uAmbient` uniform driven by the Day/Night/Off backdrop
+  (day brighter ambient, night darker). 2D terrain uses gradients;
+  2D board background follows the backdrop setting.
+- Fallback pawn gains helmet cap, backpack and rifle so unbound
+  units read as troopers; bound library OBJs unchanged.
+
+Verification: geometry smoke tests (36-vert UV box, kind-based
+texture picks, cache identity) — suite 27/27 pass. Build: guest
+834,320 B, validator PASS (unsigned warning only). Note the build's
+own syntax checker caught and we fixed a dropped quote in the 2D
+background patch before committing.

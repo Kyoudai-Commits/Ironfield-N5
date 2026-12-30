@@ -149,3 +149,25 @@ describe('reference tables (transcribed from N5 V5.3 PDF)', () => {
     }
   });
 });
+
+describe('textured terrain geometry', () => {
+  test('UV box: 36 verts, side/top/bottom groups, texture maps', () => {
+    const m = guest.genBoxUV(4, 5, 6, { kd: [1, 1, 1], map: 'facade' }, { kd: [1, 1, 1], map: 'roof' }, 1);
+    assert.equal(m.pos.length, 36 * 3);
+    assert.equal(m.uv.length, 36 * 2);
+    assert.equal(m.nor.length, 36 * 3);
+    assert.equal(m.groups.reduce((a, g) => a + g.count, 0), 36);
+    assert.equal(m.materials[0].map, 'facade');
+    assert.equal(m.materials[1].map, 'roof');
+  });
+  test('terrainMesh picks textures by kind and caches by size', () => {
+    const b = guest.terrainMesh('building', 8, 6, 5);
+    assert.equal(b.materials[0].map, 'facade');
+    assert.equal(b.materials[1].map, 'roof');
+    assert.equal(guest.terrainMesh('building', 8, 6, 5), b);
+    const c = guest.terrainMesh('cover', 10, 4, 1.8);
+    assert.ok(c.materials[0].map.startsWith('container'));
+    const s = guest.terrainMesh('cover', 2, 2, 1.8);
+    assert.equal(s.materials[0].map, 'barrier');
+  });
+});

@@ -80,7 +80,12 @@ the Review-models screen matches imported loadouts to sculpts with
 percentages, manual overrides, and a 3D preview. The **3D table** view
 renders bound units as textured OBJ meshes (MTL + same-token textures)
 on a WebGL board with terrain blocks, orbit/zoom, and click-to-select /
-click-to-move; the 2D top-down view remains for manual play. The table
+click-to-move; the 2D top-down view remains for manual play. Terrain is
+no longer flat-coloured primitives: buildings get procedurally
+generated canvas facade/roof textures (lit windows, rooftop huts),
+large cover becomes shipping containers, small cover concrete
+barriers, and the ground is a textured asphalt slab, with Day/Night
+ambient levels. The table
 view also mirrors the reference TTS setup's HUD: a turn/orders panel
 (RED/BLUE TURN, orders left, per-group Impetuous/TacAware/Regular/
 Irregular/LT counts, refill on new round), Map Controls (deployment
