@@ -38,13 +38,21 @@ Also writes Ironfield-N5.ironfield (IFP1 single-file container:
 b"IFP1" + uint32le index len + JSON [[path,size,sha256],...] +
 concatenated bytes) mirroring Table40.ironfield structure.
 
-APPROVAL below is 64 zero bytes (shape-valid, signature-invalid):
-an explicit placeholder. Only Ironfield release review can sign.
+APPROVAL below defaults to 64 zero bytes (shape-valid,
+signature-invalid): an explicit placeholder, which the client
+reports as "Unverified extension". Only Ironfield release review
+can sign (Ed25519 by Ironfield's release key over the manifest
+without `approval`, part hashes included). Once Ironfield issues a
+signature for an unchanged build, inject it without touching the
+parts:  IRONFIELD_APPROVAL=<issued base64 signature> python3 scripts/build.py
+Any later part change invalidates that signature — rebuilds are
+deterministic, so the same sources reproduce the signed parts.
 """
 import base64
 import gzip
 import hashlib
 import json
+import os
 import re
 import shutil
 import struct
@@ -60,6 +68,28 @@ MAX_PART = 5_242_880
 
 # 64 zero bytes -> 88-char base64 ending "==" (descriptor shape-valid).
 PLACEHOLDER_APPROVAL = base64.b64encode(b"\x00" * 64).decode()
+
+
+def approval_value():
+    """Issued Ironfield signature from the environment, or placeholder.
+
+    The signature is meant to be distributed inside the package (it is
+    not a credential); this only changes the descriptor field, never
+    the parts. Shape is validated here; signature validity itself is
+    checked by the Ironfield client against its release key.
+    """
+    issued = os.environ.get("IRONFIELD_APPROVAL", "").strip()
+    if not issued:
+        return PLACEHOLDER_APPROVAL
+    if not re.fullmatch(r"[A-Za-z0-9+/]{86}==", issued):
+        raise SystemExit("IRONFIELD_APPROVAL fails client shape ^[A-Za-z0-9+/]{86}==$")
+    try:
+        decoded = base64.b64decode(issued, validate=True)
+    except Exception as e:
+        raise SystemExit(f"IRONFIELD_APPROVAL is not valid base64: {e}")
+    if len(decoded) != 64 or base64.b64encode(decoded).decode() != issued:
+        raise SystemExit("IRONFIELD_APPROVAL must decode to exactly 64 bytes")
+    return issued
 
 
 def strip_exports(js_text):
@@ -186,7 +216,7 @@ def main():
         },
         "saveVersion": 1,
         "parts": parts,
-        "approval": PLACEHOLDER_APPROVAL,
+        "approval": approval_value(),
     }
     manifest_bytes = json.dumps(manifest, separators=(",", ":"), ensure_ascii=False).encode()
     GAME_JSON.write_bytes(manifest_bytes)
@@ -207,7 +237,9 @@ def main():
     print(f"parts: {len(parts)} (client range 2..8)")
     for p in parts:
         print(f"  assets/{p['sha256']}.bin ({p['bytes']} bytes)")
-    print(f"manifest: game.json ({len(manifest_bytes)} bytes), approval=64 zero bytes PLACEHOLDER (unsigned)")
+    print(f"manifest: game.json ({len(manifest_bytes)} bytes), approval=" +
+          ("64 zero bytes PLACEHOLDER (unsigned)" if manifest["approval"] == PLACEHOLDER_APPROVAL
+           else "issued signature injected via IRONFIELD_APPROVAL"))
     print(f"container: Ironfield-N5.ironfield ({CONTAINER.stat().st_size} bytes)")
 
 

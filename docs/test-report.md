@@ -387,3 +387,20 @@ Branch `arena/7beb0aaa-ironfield-n5`, HEAD `d1fda01` (pushed, clean tree).
 4. Decide root-table remote-play settings (enable STUN) and keep
    README / `docs/rules-coverage.md` / this report in sync as
    features land.
+
+**Unverified-package note (2026-12-29):** Ironfield reports the
+extension as unverified on import. Diagnosed, not corruption:
+descriptor part hashes match the asset files and the IFP1 container
+embeds both parts verbatim (re-verified), but `approval` is the
+64-byte zero placeholder — the client requires a 64-byte Ed25519
+signature by Ironfield's release key over the manifest without
+`approval` (part hashes included), so an unsigned archive stops
+with "needs release review" / "Unverified extension" by design.
+Only Ironfield release review (playironfield.com) can issue that
+signature; it cannot be self-signed or forged locally. Preparation
+made: `scripts/build.py` now accepts an issued signature via
+`IRONFIELD_APPROVAL=<base64>` (shape-checked, parts untouched,
+rebuilds deterministic so the same sources reproduce the signed
+parts), and `scripts/validate.py` no longer claims "unsigned" when
+a non-placeholder approval is present. Default builds remain
+byte-identical to the unsigned artifact above.

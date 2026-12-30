@@ -94,6 +94,7 @@ def main():
         if isinstance(p.get("bytes"), int) and p["bytes"] > MAX_PART_SPEC:
             warn(f"parts[{i}].bytes: {p['bytes']} exceeds the documented 4 MiB campaign-part limit ({MAX_PART_SPEC}); client max is 5 MiB, a spec-conformant build would split")
     approval = d.get("approval", "")
+    approval_is_placeholder = False
     if not re.fullmatch(r"[A-Za-z0-9+/]{86}==", approval or ""):
         fail("approval: fails client shape /^[A-Za-z0-9+/]{86}==$/")
     else:
@@ -102,6 +103,7 @@ def main():
             if base64.b64encode(decoded).decode() != approval or len(decoded) != 64:
                 fail("approval: base64 round-trip/length check failed")
             elif decoded == b"\x00" * 64:
+                approval_is_placeholder = True
                 warn("approval is 64 ZERO BYTES (placeholder): descriptor-shape valid but "
                      "UNSIGNED — client will stop with 'needs release review' / "
                      "'Unverified extension' until Ironfield signs these exact parts")
@@ -174,8 +176,13 @@ def main():
             print(f"FAIL: {p}")
         print("❌ extension package FAILS client-mirrored structural validation")
         return 1
-    print("✅ descriptor + payload pass client-mirrored structural validation "
-          "(signature: see WARNING — unsigned placeholder is NOT a pass)")
+    if approval_is_placeholder:
+        print("✅ descriptor + payload pass client-mirrored structural validation "
+              "(signature: see WARNING — unsigned placeholder is NOT a pass)")
+    else:
+        print("✅ descriptor + payload pass client-mirrored structural validation "
+              "(approval present and shape-valid; signature itself is verified "
+              "by the Ironfield client against its release key)")
     return 0
 
 
