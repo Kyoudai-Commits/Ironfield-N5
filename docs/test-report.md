@@ -411,3 +411,12 @@ JSON drafts). For local testing, `infinity-n5-mod/dev-harness.html`
 + `dev-guest.html` simulate the client host in a browser (init
 handshake, data part, scoped-storage `store` op): serve
 `infinity-n5-mod/` over http and open `dev-harness.html`.
+Re-audited every alpha.42 import/run caller (`tt` import incl.
+local/GitHub/source-folder/editor paths, `ha` asset verification,
+`Zk` extension runner, `ko`/`pC` Ed25519 verify): all are
+signature-gated with no dev-flag/access-level/query bypass, so the
+harness/SDK-preview loop is the intended pre-review test path (the
+current docs' preview-SDK `ironfield.session/1` flow tests locally
+via its standalone library preview before compiling for review).
+Porting the guest to that SDK format would adopt the same loop
+officially; it needs preview-SDK access from Ironfield.
