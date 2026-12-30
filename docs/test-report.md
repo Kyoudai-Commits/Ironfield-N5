@@ -420,3 +420,18 @@ current docs' preview-SDK `ironfield.session/1` flow tests locally
 via its standalone library preview before compiling for review).
 Porting the guest to that SDK format would adopt the same loop
 officially; it needs preview-SDK access from Ironfield.
+
+**Design-reply workflow clarified (verified vs inferred):** the
+alpha.42 client's AI-assistant route uses `ironfield.design/1`
+replies — new-game `{format,template,idea,patch,summary}` with
+template in {trade,deck,battle,blank,bluff} (`GK`/`ZD`/`Ju`), or
+draft-revision `{format,project,base,summary,patch}` with
+`base` = sha256 of the EI-normalised draft (`UE`/`VD`). The
+Open AI design modal (`RK`) also accepts a complete
+`ironfield.community/1` game directly. Patch vocabulary is the
+`Ju` allowlist (editPieces = existing IDs only; no table-size or
+new-piece creation, no scripts). Inferred, not directly coded:
+that a created draft's next step is editor playtest (the modal
+only opens the project), and that no design path can produce a
+reviewed JS extension (no code path applies a patch to an
+extension descriptor; `tt`/`ha`/`Zk` remain signature-gated).
