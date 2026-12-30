@@ -2,7 +2,7 @@
   "format": "ironfield.community/1",
   "id": "ironfield-n5-neutral",
   "title": "Ironfield N5 \u2014 Neutral Skirmish",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "author": "Fan project \u2014 unaffiliated with Ironfield",
   "licence": "MIT",
   "objective": "Faction- and mission-neutral Infinity N5 table. Players bring their own armies and the official mission they choose. Ghost markers pass through pieces \u2014 they are generic state markers for the table (objective A/B, reserves, orders, wound, prone, impetuous, power-up, camo, stun, retreat) \u2014 not official token art. Buildings and low cover are fixed; the blue deploy zone has more cover than the red (per official N5 layout advice). Automated: camera, lobby, turns, score, tokens, measurement, sight, deployment, object copies. Manual: initiative, orders, states, dice and all combat.",
@@ -14,13 +14,13 @@
   },
   "pieces": [
     {
-      "id": "tower-north",
-      "label": "Tower North",
+      "id": "block-nw",
+      "label": "Block NW",
       "team": "neutral",
       "shape": "tower",
-      "diameterIn": 5.5,
-      "xIn": 24,
-      "yIn": 13,
+      "diameterIn": 7.5,
+      "xIn": 12,
+      "yIn": 10,
       "physics": {
         "body": "anchored",
         "hull": "box",
@@ -29,22 +29,954 @@
         "bounce": 0.35,
         "drag": 3
       },
-      "rigid": {
-        "shape": "box",
-        "width": 4.51,
-        "height": 4.4,
-        "depth": 4.51,
-        "material": "steel"
-      },
-      "colour": "#3d4d61"
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.02,
+          "z": 0.0,
+          "width": 0.86,
+          "height": 0.04,
+          "depth": 0.86,
+          "colour": "#3a4149"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.3267,
+          "z": 0.0,
+          "width": 0.82,
+          "height": 0.6133,
+          "depth": 0.82,
+          "colour": "#5b6b82"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.6493,
+          "z": 0.0,
+          "width": 0.852,
+          "height": 0.032,
+          "depth": 0.852,
+          "colour": "#232b36"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.688,
+          "z": 0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#55606e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.688,
+          "z": -0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#55606e"
+        },
+        {
+          "kind": "box",
+          "x": 0.418,
+          "y": 0.688,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#55606e"
+        },
+        {
+          "kind": "box",
+          "x": -0.418,
+          "y": 0.688,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#55606e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1067,
+          "z": 0.4233,
+          "width": 0.0933,
+          "height": 0.1733,
+          "depth": 0.0107,
+          "colour": "#232a33"
+        },
+        {
+          "kind": "box",
+          "x": -0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#1d2733"
+        },
+        {
+          "kind": "box",
+          "x": 0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#27384a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.176,
+          "z": 0.418,
+          "width": 0.7544,
+          "height": 0.016,
+          "depth": 0.016,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2373,
+          "z": 0.422,
+          "width": 0.5412,
+          "height": 0.056,
+          "depth": 0.0133,
+          "colour": "#2e86ab"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.672,
+          "z": -0.0984,
+          "width": 0.451,
+          "height": 0.0133,
+          "depth": 0.2788,
+          "colour": "#2e86ab"
+        },
+        {
+          "kind": "gem",
+          "x": 0.205,
+          "y": 0.676,
+          "z": 0.2296,
+          "width": 0.12,
+          "height": 0.016,
+          "depth": 0.12,
+          "colour": "#bfe9ff"
+        },
+        {
+          "kind": "box",
+          "x": -0.246,
+          "y": 0.68,
+          "z": 0.205,
+          "width": 0.1067,
+          "height": 0.0293,
+          "depth": 0.1067,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.2296,
+          "y": 0.7533,
+          "z": -0.1804,
+          "width": 0.1133,
+          "height": 0.12,
+          "depth": 0.1133,
+          "colour": "#6b7683"
+        },
+        {
+          "kind": "box",
+          "x": 0.1804,
+          "y": 0.7053,
+          "z": -0.164,
+          "width": 0.12,
+          "height": 0.08,
+          "depth": 0.12,
+          "colour": "#454e59"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.205,
+          "y": 0.7533,
+          "z": 0.123,
+          "width": 0.0107,
+          "height": 0.1867,
+          "depth": 0.0107,
+          "colour": "#cbd5e1"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2531,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2531,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2531,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2531,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2531,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2531,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2531,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2531,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2531,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.4616,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.4616,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.4616,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        }
+      ]
     },
     {
-      "id": "tower-mid",
-      "label": "Tower Mid",
+      "id": "block-n",
+      "label": "Block N",
       "team": "neutral",
       "shape": "tower",
-      "diameterIn": 6,
+      "diameterIn": 7.5,
       "xIn": 24,
+      "yIn": 10,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.02,
+          "z": 0.0,
+          "width": 0.86,
+          "height": 0.04,
+          "depth": 0.86,
+          "colour": "#3a4149"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.3667,
+          "z": 0.0,
+          "width": 0.82,
+          "height": 0.6933,
+          "depth": 0.82,
+          "colour": "#4e5f73"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.7293,
+          "z": 0.0,
+          "width": 0.852,
+          "height": 0.032,
+          "depth": 0.852,
+          "colour": "#2c3542"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.768,
+          "z": 0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#5d6a7a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.768,
+          "z": -0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#5d6a7a"
+        },
+        {
+          "kind": "box",
+          "x": 0.418,
+          "y": 0.768,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#5d6a7a"
+        },
+        {
+          "kind": "box",
+          "x": -0.418,
+          "y": 0.768,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#5d6a7a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1067,
+          "z": 0.4233,
+          "width": 0.0933,
+          "height": 0.1733,
+          "depth": 0.0107,
+          "colour": "#232a33"
+        },
+        {
+          "kind": "box",
+          "x": -0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#1d2733"
+        },
+        {
+          "kind": "box",
+          "x": 0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#27384a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.176,
+          "z": 0.418,
+          "width": 0.7544,
+          "height": 0.016,
+          "depth": 0.016,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2373,
+          "z": 0.422,
+          "width": 0.5412,
+          "height": 0.056,
+          "depth": 0.0133,
+          "colour": "#d9a441"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.752,
+          "z": -0.0984,
+          "width": 0.451,
+          "height": 0.0133,
+          "depth": 0.2788,
+          "colour": "#d9a441"
+        },
+        {
+          "kind": "gem",
+          "x": 0.205,
+          "y": 0.756,
+          "z": 0.2296,
+          "width": 0.12,
+          "height": 0.016,
+          "depth": 0.12,
+          "colour": "#bfe9ff"
+        },
+        {
+          "kind": "box",
+          "x": -0.246,
+          "y": 0.76,
+          "z": 0.205,
+          "width": 0.1067,
+          "height": 0.0293,
+          "depth": 0.1067,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.2296,
+          "y": 0.8333,
+          "z": -0.1804,
+          "width": 0.1133,
+          "height": 0.12,
+          "depth": 0.1133,
+          "colour": "#6b7683"
+        },
+        {
+          "kind": "box",
+          "x": 0.1804,
+          "y": 0.7853,
+          "z": -0.164,
+          "width": 0.12,
+          "height": 0.08,
+          "depth": 0.12,
+          "colour": "#454e59"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.205,
+          "y": 0.8333,
+          "z": 0.123,
+          "width": 0.0107,
+          "height": 0.1867,
+          "depth": 0.0107,
+          "colour": "#cbd5e1"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2835,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2835,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2835,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2835,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2835,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2835,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2835,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2835,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2835,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.5192,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.5192,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.5192,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        }
+      ]
+    },
+    {
+      "id": "block-ne",
+      "label": "Block NE",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 7.5,
+      "xIn": 36,
+      "yIn": 10,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.02,
+          "z": 0.0,
+          "width": 0.86,
+          "height": 0.04,
+          "depth": 0.86,
+          "colour": "#3a4149"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.3,
+          "z": 0.0,
+          "width": 0.82,
+          "height": 0.56,
+          "depth": 0.82,
+          "colour": "#71604e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.596,
+          "z": 0.0,
+          "width": 0.852,
+          "height": 0.032,
+          "depth": 0.852,
+          "colour": "#33291f"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.6347,
+          "z": 0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#6e6252"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.6347,
+          "z": -0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#6e6252"
+        },
+        {
+          "kind": "box",
+          "x": 0.418,
+          "y": 0.6347,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#6e6252"
+        },
+        {
+          "kind": "box",
+          "x": -0.418,
+          "y": 0.6347,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#6e6252"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1067,
+          "z": 0.4233,
+          "width": 0.0933,
+          "height": 0.1733,
+          "depth": 0.0107,
+          "colour": "#232a33"
+        },
+        {
+          "kind": "box",
+          "x": -0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#1d2733"
+        },
+        {
+          "kind": "box",
+          "x": 0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#27384a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.176,
+          "z": 0.418,
+          "width": 0.7544,
+          "height": 0.016,
+          "depth": 0.016,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2373,
+          "z": 0.422,
+          "width": 0.5412,
+          "height": 0.056,
+          "depth": 0.0133,
+          "colour": "#2ea88a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.6187,
+          "z": -0.0984,
+          "width": 0.451,
+          "height": 0.0133,
+          "depth": 0.2788,
+          "colour": "#2ea88a"
+        },
+        {
+          "kind": "gem",
+          "x": 0.205,
+          "y": 0.6227,
+          "z": 0.2296,
+          "width": 0.12,
+          "height": 0.016,
+          "depth": 0.12,
+          "colour": "#bfe9ff"
+        },
+        {
+          "kind": "box",
+          "x": -0.246,
+          "y": 0.6267,
+          "z": 0.205,
+          "width": 0.1067,
+          "height": 0.0293,
+          "depth": 0.1067,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.2296,
+          "y": 0.7,
+          "z": -0.1804,
+          "width": 0.1133,
+          "height": 0.12,
+          "depth": 0.1133,
+          "colour": "#6b7683"
+        },
+        {
+          "kind": "box",
+          "x": 0.1804,
+          "y": 0.652,
+          "z": -0.164,
+          "width": 0.12,
+          "height": 0.08,
+          "depth": 0.12,
+          "colour": "#454e59"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.205,
+          "y": 0.7,
+          "z": 0.123,
+          "width": 0.0107,
+          "height": 0.1867,
+          "depth": 0.0107,
+          "colour": "#cbd5e1"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2328,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2328,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2328,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2328,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2328,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2328,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2328,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2328,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2328,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.4232,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.4232,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.4232,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        }
+      ]
+    },
+    {
+      "id": "block-w",
+      "label": "Block W",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 7.5,
+      "xIn": 13,
       "yIn": 24,
       "physics": {
         "body": "anchored",
@@ -54,23 +986,317 @@
         "bounce": 0.35,
         "drag": 3
       },
-      "rigid": {
-        "shape": "box",
-        "width": 4.92,
-        "height": 5.1,
-        "depth": 4.92,
-        "material": "steel"
-      },
-      "colour": "#3d4d61"
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.02,
+          "z": 0.0,
+          "width": 0.86,
+          "height": 0.04,
+          "depth": 0.86,
+          "colour": "#3a4149"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2733,
+          "z": 0.0,
+          "width": 0.82,
+          "height": 0.5067,
+          "depth": 0.82,
+          "colour": "#54626e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.5427,
+          "z": 0.0,
+          "width": 0.852,
+          "height": 0.032,
+          "depth": 0.852,
+          "colour": "#232b36"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.5813,
+          "z": 0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#55606e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.5813,
+          "z": -0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#55606e"
+        },
+        {
+          "kind": "box",
+          "x": 0.418,
+          "y": 0.5813,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#55606e"
+        },
+        {
+          "kind": "box",
+          "x": -0.418,
+          "y": 0.5813,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#55606e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1067,
+          "z": 0.4233,
+          "width": 0.0933,
+          "height": 0.1733,
+          "depth": 0.0107,
+          "colour": "#232a33"
+        },
+        {
+          "kind": "box",
+          "x": -0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#1d2733"
+        },
+        {
+          "kind": "box",
+          "x": 0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#27384a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.176,
+          "z": 0.418,
+          "width": 0.7544,
+          "height": 0.016,
+          "depth": 0.016,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2373,
+          "z": 0.422,
+          "width": 0.5412,
+          "height": 0.056,
+          "depth": 0.0133,
+          "colour": "#c24d8f"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.5653,
+          "z": -0.0984,
+          "width": 0.451,
+          "height": 0.0133,
+          "depth": 0.2788,
+          "colour": "#c24d8f"
+        },
+        {
+          "kind": "gem",
+          "x": 0.205,
+          "y": 0.5693,
+          "z": 0.2296,
+          "width": 0.12,
+          "height": 0.016,
+          "depth": 0.12,
+          "colour": "#bfe9ff"
+        },
+        {
+          "kind": "box",
+          "x": -0.246,
+          "y": 0.5733,
+          "z": 0.205,
+          "width": 0.1067,
+          "height": 0.0293,
+          "depth": 0.1067,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.2296,
+          "y": 0.6467,
+          "z": -0.1804,
+          "width": 0.1133,
+          "height": 0.12,
+          "depth": 0.1133,
+          "colour": "#6b7683"
+        },
+        {
+          "kind": "box",
+          "x": 0.1804,
+          "y": 0.5987,
+          "z": -0.164,
+          "width": 0.12,
+          "height": 0.08,
+          "depth": 0.12,
+          "colour": "#454e59"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.205,
+          "y": 0.6467,
+          "z": 0.123,
+          "width": 0.0107,
+          "height": 0.1867,
+          "depth": 0.0107,
+          "colour": "#cbd5e1"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2125,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2125,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2125,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2125,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2125,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2125,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2125,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2125,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2125,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.3848,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.3848,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.3848,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        }
+      ]
     },
     {
-      "id": "tower-south",
-      "label": "Tower South",
+      "id": "block-e",
+      "label": "Block E",
       "team": "neutral",
       "shape": "tower",
-      "diameterIn": 5.5,
-      "xIn": 24,
-      "yIn": 35,
+      "diameterIn": 7.5,
+      "xIn": 35,
+      "yIn": 24,
       "physics": {
         "body": "anchored",
         "hull": "box",
@@ -79,14 +1305,1265 @@
         "bounce": 0.35,
         "drag": 3
       },
-      "rigid": {
-        "shape": "box",
-        "width": 4.51,
-        "height": 3.8,
-        "depth": 4.51,
-        "material": "steel"
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.02,
+          "z": 0.0,
+          "width": 0.86,
+          "height": 0.04,
+          "depth": 0.86,
+          "colour": "#3a4149"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.34,
+          "z": 0.0,
+          "width": 0.82,
+          "height": 0.64,
+          "depth": 0.82,
+          "colour": "#5e5468"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.676,
+          "z": 0.0,
+          "width": 0.852,
+          "height": 0.032,
+          "depth": 0.852,
+          "colour": "#2c3542"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.7147,
+          "z": 0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#5d6a7a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.7147,
+          "z": -0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#5d6a7a"
+        },
+        {
+          "kind": "box",
+          "x": 0.418,
+          "y": 0.7147,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#5d6a7a"
+        },
+        {
+          "kind": "box",
+          "x": -0.418,
+          "y": 0.7147,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#5d6a7a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1067,
+          "z": 0.4233,
+          "width": 0.0933,
+          "height": 0.1733,
+          "depth": 0.0107,
+          "colour": "#232a33"
+        },
+        {
+          "kind": "box",
+          "x": -0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#1d2733"
+        },
+        {
+          "kind": "box",
+          "x": 0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#27384a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.176,
+          "z": 0.418,
+          "width": 0.7544,
+          "height": 0.016,
+          "depth": 0.016,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2373,
+          "z": 0.422,
+          "width": 0.5412,
+          "height": 0.056,
+          "depth": 0.0133,
+          "colour": "#2e86ab"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.6987,
+          "z": -0.0984,
+          "width": 0.451,
+          "height": 0.0133,
+          "depth": 0.2788,
+          "colour": "#2e86ab"
+        },
+        {
+          "kind": "gem",
+          "x": 0.205,
+          "y": 0.7027,
+          "z": 0.2296,
+          "width": 0.12,
+          "height": 0.016,
+          "depth": 0.12,
+          "colour": "#bfe9ff"
+        },
+        {
+          "kind": "box",
+          "x": -0.246,
+          "y": 0.7067,
+          "z": 0.205,
+          "width": 0.1067,
+          "height": 0.0293,
+          "depth": 0.1067,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.2296,
+          "y": 0.78,
+          "z": -0.1804,
+          "width": 0.1133,
+          "height": 0.12,
+          "depth": 0.1133,
+          "colour": "#6b7683"
+        },
+        {
+          "kind": "box",
+          "x": 0.1804,
+          "y": 0.732,
+          "z": -0.164,
+          "width": 0.12,
+          "height": 0.08,
+          "depth": 0.12,
+          "colour": "#454e59"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.205,
+          "y": 0.78,
+          "z": 0.123,
+          "width": 0.0107,
+          "height": 0.1867,
+          "depth": 0.0107,
+          "colour": "#cbd5e1"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2632,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2632,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2632,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2632,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2632,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2632,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2632,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2632,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2632,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.4808,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.4808,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.4808,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        }
+      ]
+    },
+    {
+      "id": "block-sw",
+      "label": "Block SW",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 7.5,
+      "xIn": 12,
+      "yIn": 38,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
       },
-      "colour": "#3d4d61"
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.02,
+          "z": 0.0,
+          "width": 0.86,
+          "height": 0.04,
+          "depth": 0.86,
+          "colour": "#3a4149"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.3133,
+          "z": 0.0,
+          "width": 0.82,
+          "height": 0.5867,
+          "depth": 0.82,
+          "colour": "#6b5f4e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.6227,
+          "z": 0.0,
+          "width": 0.852,
+          "height": 0.032,
+          "depth": 0.852,
+          "colour": "#33291f"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.6613,
+          "z": 0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#6e6252"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.6613,
+          "z": -0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#6e6252"
+        },
+        {
+          "kind": "box",
+          "x": 0.418,
+          "y": 0.6613,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#6e6252"
+        },
+        {
+          "kind": "box",
+          "x": -0.418,
+          "y": 0.6613,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#6e6252"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1067,
+          "z": 0.4233,
+          "width": 0.0933,
+          "height": 0.1733,
+          "depth": 0.0107,
+          "colour": "#232a33"
+        },
+        {
+          "kind": "box",
+          "x": -0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#1d2733"
+        },
+        {
+          "kind": "box",
+          "x": 0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#27384a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.176,
+          "z": 0.418,
+          "width": 0.7544,
+          "height": 0.016,
+          "depth": 0.016,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2373,
+          "z": 0.422,
+          "width": 0.5412,
+          "height": 0.056,
+          "depth": 0.0133,
+          "colour": "#d9a441"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.6453,
+          "z": -0.0984,
+          "width": 0.451,
+          "height": 0.0133,
+          "depth": 0.2788,
+          "colour": "#d9a441"
+        },
+        {
+          "kind": "gem",
+          "x": 0.205,
+          "y": 0.6493,
+          "z": 0.2296,
+          "width": 0.12,
+          "height": 0.016,
+          "depth": 0.12,
+          "colour": "#bfe9ff"
+        },
+        {
+          "kind": "box",
+          "x": -0.246,
+          "y": 0.6533,
+          "z": 0.205,
+          "width": 0.1067,
+          "height": 0.0293,
+          "depth": 0.1067,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.2296,
+          "y": 0.7267,
+          "z": -0.1804,
+          "width": 0.1133,
+          "height": 0.12,
+          "depth": 0.1133,
+          "colour": "#6b7683"
+        },
+        {
+          "kind": "box",
+          "x": 0.1804,
+          "y": 0.6787,
+          "z": -0.164,
+          "width": 0.12,
+          "height": 0.08,
+          "depth": 0.12,
+          "colour": "#454e59"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.205,
+          "y": 0.7267,
+          "z": 0.123,
+          "width": 0.0107,
+          "height": 0.1867,
+          "depth": 0.0107,
+          "colour": "#cbd5e1"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2429,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2429,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2429,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2429,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2429,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2429,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2429,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2429,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2429,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.4424,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.4424,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.4424,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        }
+      ]
+    },
+    {
+      "id": "block-s",
+      "label": "Block S",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 7.5,
+      "xIn": 24,
+      "yIn": 38,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.02,
+          "z": 0.0,
+          "width": 0.86,
+          "height": 0.04,
+          "depth": 0.86,
+          "colour": "#3a4149"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.26,
+          "z": 0.0,
+          "width": 0.82,
+          "height": 0.48,
+          "depth": 0.82,
+          "colour": "#4c5a6e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.516,
+          "z": 0.0,
+          "width": 0.852,
+          "height": 0.032,
+          "depth": 0.852,
+          "colour": "#232b36"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.5547,
+          "z": 0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#55606e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.5547,
+          "z": -0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#55606e"
+        },
+        {
+          "kind": "box",
+          "x": 0.418,
+          "y": 0.5547,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#55606e"
+        },
+        {
+          "kind": "box",
+          "x": -0.418,
+          "y": 0.5547,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#55606e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1067,
+          "z": 0.4233,
+          "width": 0.0933,
+          "height": 0.1733,
+          "depth": 0.0107,
+          "colour": "#232a33"
+        },
+        {
+          "kind": "box",
+          "x": -0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#1d2733"
+        },
+        {
+          "kind": "box",
+          "x": 0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#27384a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.176,
+          "z": 0.418,
+          "width": 0.7544,
+          "height": 0.016,
+          "depth": 0.016,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2373,
+          "z": 0.422,
+          "width": 0.5412,
+          "height": 0.056,
+          "depth": 0.0133,
+          "colour": "#c24d8f"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.5387,
+          "z": -0.0984,
+          "width": 0.451,
+          "height": 0.0133,
+          "depth": 0.2788,
+          "colour": "#c24d8f"
+        },
+        {
+          "kind": "gem",
+          "x": 0.205,
+          "y": 0.5427,
+          "z": 0.2296,
+          "width": 0.12,
+          "height": 0.016,
+          "depth": 0.12,
+          "colour": "#bfe9ff"
+        },
+        {
+          "kind": "box",
+          "x": -0.246,
+          "y": 0.5467,
+          "z": 0.205,
+          "width": 0.1067,
+          "height": 0.0293,
+          "depth": 0.1067,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.2296,
+          "y": 0.62,
+          "z": -0.1804,
+          "width": 0.1133,
+          "height": 0.12,
+          "depth": 0.1133,
+          "colour": "#6b7683"
+        },
+        {
+          "kind": "box",
+          "x": 0.1804,
+          "y": 0.572,
+          "z": -0.164,
+          "width": 0.12,
+          "height": 0.08,
+          "depth": 0.12,
+          "colour": "#454e59"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.205,
+          "y": 0.62,
+          "z": 0.123,
+          "width": 0.0107,
+          "height": 0.1867,
+          "depth": 0.0107,
+          "colour": "#cbd5e1"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2024,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2024,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2024,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2024,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2024,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2024,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2024,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2024,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2024,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.3656,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.3656,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.3656,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        }
+      ]
+    },
+    {
+      "id": "block-se",
+      "label": "Block SE",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 7.5,
+      "xIn": 36,
+      "yIn": 38,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.02,
+          "z": 0.0,
+          "width": 0.86,
+          "height": 0.04,
+          "depth": 0.86,
+          "colour": "#3a4149"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.3533,
+          "z": 0.0,
+          "width": 0.82,
+          "height": 0.6667,
+          "depth": 0.82,
+          "colour": "#5b6b82"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.7027,
+          "z": 0.0,
+          "width": 0.852,
+          "height": 0.032,
+          "depth": 0.852,
+          "colour": "#2c3542"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.7413,
+          "z": 0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#5d6a7a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.7413,
+          "z": -0.418,
+          "width": 0.852,
+          "height": 0.0467,
+          "depth": 0.016,
+          "colour": "#5d6a7a"
+        },
+        {
+          "kind": "box",
+          "x": 0.418,
+          "y": 0.7413,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#5d6a7a"
+        },
+        {
+          "kind": "box",
+          "x": -0.418,
+          "y": 0.7413,
+          "z": 0.0,
+          "width": 0.016,
+          "height": 0.0467,
+          "depth": 0.852,
+          "colour": "#5d6a7a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1067,
+          "z": 0.4233,
+          "width": 0.0933,
+          "height": 0.1733,
+          "depth": 0.0107,
+          "colour": "#232a33"
+        },
+        {
+          "kind": "box",
+          "x": -0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#1d2733"
+        },
+        {
+          "kind": "box",
+          "x": 0.2214,
+          "y": 0.096,
+          "z": 0.4167,
+          "width": 0.328,
+          "height": 0.14,
+          "depth": 0.0133,
+          "colour": "#27384a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.176,
+          "z": 0.418,
+          "width": 0.7544,
+          "height": 0.016,
+          "depth": 0.016,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2373,
+          "z": 0.422,
+          "width": 0.5412,
+          "height": 0.056,
+          "depth": 0.0133,
+          "colour": "#2ea88a"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.7253,
+          "z": -0.0984,
+          "width": 0.451,
+          "height": 0.0133,
+          "depth": 0.2788,
+          "colour": "#2ea88a"
+        },
+        {
+          "kind": "gem",
+          "x": 0.205,
+          "y": 0.7293,
+          "z": 0.2296,
+          "width": 0.12,
+          "height": 0.016,
+          "depth": 0.12,
+          "colour": "#bfe9ff"
+        },
+        {
+          "kind": "box",
+          "x": -0.246,
+          "y": 0.7333,
+          "z": 0.205,
+          "width": 0.1067,
+          "height": 0.0293,
+          "depth": 0.1067,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.2296,
+          "y": 0.8067,
+          "z": -0.1804,
+          "width": 0.1133,
+          "height": 0.12,
+          "depth": 0.1133,
+          "colour": "#6b7683"
+        },
+        {
+          "kind": "box",
+          "x": 0.1804,
+          "y": 0.7587,
+          "z": -0.164,
+          "width": 0.12,
+          "height": 0.08,
+          "depth": 0.12,
+          "colour": "#454e59"
+        },
+        {
+          "kind": "cylinder",
+          "x": -0.205,
+          "y": 0.8067,
+          "z": 0.123,
+          "width": 0.0107,
+          "height": 0.1867,
+          "depth": 0.0107,
+          "colour": "#cbd5e1"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2733,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2733,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2733,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.2733,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.2733,
+          "z": -0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2733,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.414,
+          "y": 0.2733,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2733,
+          "z": -0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.414,
+          "y": 0.2733,
+          "z": 0.205,
+          "width": 0.016,
+          "height": 0.1067,
+          "depth": 0.0733,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": -0.205,
+          "y": 0.5,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.5,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "box",
+          "x": 0.205,
+          "y": 0.5,
+          "z": 0.414,
+          "width": 0.0733,
+          "height": 0.1067,
+          "depth": 0.016,
+          "colour": "#141c26"
+        }
+      ]
     },
     {
       "id": "cover-1",
@@ -269,8 +2746,8 @@
       "team": "neutral",
       "shape": "tower",
       "diameterIn": 1.8,
-      "xIn": 10,
-      "yIn": 41,
+      "xIn": 10.0,
+      "yIn": 42.5,
       "physics": {
         "body": "anchored",
         "hull": "box",
@@ -339,10 +2816,1392 @@
       "colour": "#8a6f4d"
     },
     {
+      "id": "lamp-nw",
+      "label": "Lamp NW",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 0.6,
+      "xIn": 18,
+      "yIn": 17,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 1.667,
+          "z": 0,
+          "width": 0.2,
+          "height": 3.333,
+          "depth": 0.2,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 3.917,
+          "z": 0,
+          "width": 0.7,
+          "height": 0.667,
+          "depth": 0.7,
+          "colour": "#ffd36d"
+        }
+      ]
+    },
+    {
+      "id": "lamp-ne",
+      "label": "Lamp NE",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 0.6,
+      "xIn": 30,
+      "yIn": 17,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 1.667,
+          "z": 0,
+          "width": 0.2,
+          "height": 3.333,
+          "depth": 0.2,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 3.917,
+          "z": 0,
+          "width": 0.7,
+          "height": 0.667,
+          "depth": 0.7,
+          "colour": "#ffd36d"
+        }
+      ]
+    },
+    {
+      "id": "lamp-sw",
+      "label": "Lamp SW",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 0.6,
+      "xIn": 18.5,
+      "yIn": 31.0,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 1.667,
+          "z": 0,
+          "width": 0.2,
+          "height": 3.333,
+          "depth": 0.2,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 3.917,
+          "z": 0,
+          "width": 0.7,
+          "height": 0.667,
+          "depth": 0.7,
+          "colour": "#ffd36d"
+        }
+      ]
+    },
+    {
+      "id": "lamp-se",
+      "label": "Lamp SE",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 0.6,
+      "xIn": 30.0,
+      "yIn": 31.5,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": 0,
+          "y": 1.667,
+          "z": 0,
+          "width": 0.2,
+          "height": 3.333,
+          "depth": 0.2,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 3.917,
+          "z": 0,
+          "width": 0.7,
+          "height": 0.667,
+          "depth": 0.7,
+          "colour": "#ffd36d"
+        }
+      ]
+    },
+    {
+      "id": "crate-w",
+      "label": "Crate W",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.8,
+      "xIn": 19,
+      "yIn": 24,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 1.8,
+        "height": 2.0,
+        "depth": 1.8,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "crate-e",
+      "label": "Crate E",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.8,
+      "xIn": 29,
+      "yIn": 24,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 1.8,
+        "height": 2.0,
+        "depth": 1.8,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "crate-n",
+      "label": "Crate N",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.6,
+      "xIn": 24,
+      "yIn": 18.5,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 1.6,
+        "height": 2.0,
+        "depth": 1.6,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "crate-s",
+      "label": "Crate S",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.6,
+      "xIn": 24,
+      "yIn": 29.5,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "rigid": {
+        "shape": "box",
+        "width": 1.6,
+        "height": 2.0,
+        "depth": 1.6,
+        "material": "stone"
+      },
+      "colour": "#8a6f4d"
+    },
+    {
+      "id": "container-w",
+      "label": "Container W",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 4.6,
+      "xIn": 12.9,
+      "yIn": 30.3,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1848,
+          "z": 0.0,
+          "width": 0.913,
+          "height": 0.3696,
+          "depth": 0.3913,
+          "colour": "#a8543c"
+        },
+        {
+          "kind": "box",
+          "x": -0.3478,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": -0.1739,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.1739,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.3478,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.387,
+          "z": 0.0,
+          "width": 0.9348,
+          "height": 0.0348,
+          "depth": 0.413,
+          "colour": "#39424e"
+        }
+      ]
+    },
+    {
+      "id": "container-e",
+      "label": "Container E",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 4.6,
+      "xIn": 36,
+      "yIn": 16.5,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1848,
+          "z": 0.0,
+          "width": 0.913,
+          "height": 0.3696,
+          "depth": 0.3913,
+          "colour": "#3f7d8c"
+        },
+        {
+          "kind": "box",
+          "x": -0.3478,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": -0.1739,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.1739,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.3478,
+          "y": 0.1848,
+          "z": 0.2043,
+          "width": 0.0391,
+          "height": 0.3261,
+          "depth": 0.0174,
+          "colour": "#2c333c"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.387,
+          "z": 0.0,
+          "width": 0.9348,
+          "height": 0.0348,
+          "depth": 0.413,
+          "colour": "#39424e"
+        }
+      ]
+    },
+    {
+      "id": "ruin-w",
+      "label": "Ruin W",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 3.4,
+      "xIn": 17.5,
+      "yIn": 37.0,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": -0.2059,
+          "y": 0.2353,
+          "z": 0.0,
+          "width": 0.7647,
+          "height": 0.4706,
+          "depth": 0.1029,
+          "colour": "#8a8378"
+        },
+        {
+          "kind": "box",
+          "x": 0.1324,
+          "y": 0.5441,
+          "z": 0.0,
+          "width": 0.3235,
+          "height": 0.1471,
+          "depth": 0.1029,
+          "colour": "#7a7468"
+        },
+        {
+          "kind": "box",
+          "x": -0.5441,
+          "y": 0.1618,
+          "z": 0.2059,
+          "width": 0.1029,
+          "height": 0.3235,
+          "depth": 0.5294,
+          "colour": "#948c7e"
+        }
+      ]
+    },
+    {
+      "id": "ruin-e",
+      "label": "Ruin E",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 3.4,
+      "xIn": 30.7,
+      "yIn": 11.3,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": -0.2059,
+          "y": 0.2353,
+          "z": 0.0,
+          "width": 0.7647,
+          "height": 0.4706,
+          "depth": 0.1029,
+          "colour": "#8a8378"
+        },
+        {
+          "kind": "box",
+          "x": 0.1324,
+          "y": 0.5441,
+          "z": 0.0,
+          "width": 0.3235,
+          "height": 0.1471,
+          "depth": 0.1029,
+          "colour": "#7a7468"
+        },
+        {
+          "kind": "box",
+          "x": -0.5441,
+          "y": 0.1618,
+          "z": 0.2059,
+          "width": 0.1029,
+          "height": 0.3235,
+          "depth": 0.5294,
+          "colour": "#948c7e"
+        }
+      ]
+    },
+    {
+      "id": "barrier-w",
+      "label": "Barrier W",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 2.4,
+      "xIn": 21,
+      "yIn": 20.5,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1042,
+          "z": 0.0,
+          "width": 0.9167,
+          "height": 0.2083,
+          "depth": 0.375,
+          "colour": "#9aa0a3"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2917,
+          "z": -0.0625,
+          "width": 0.9167,
+          "height": 0.1667,
+          "depth": 0.2292,
+          "colour": "#aab0b3"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2292,
+          "z": 0.1958,
+          "width": 0.9167,
+          "height": 0.0583,
+          "depth": 0.0208,
+          "colour": "#d9a441"
+        }
+      ]
+    },
+    {
+      "id": "barrier-e",
+      "label": "Barrier E",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 2.4,
+      "xIn": 27,
+      "yIn": 27.5,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1042,
+          "z": 0.0,
+          "width": 0.9167,
+          "height": 0.2083,
+          "depth": 0.375,
+          "colour": "#9aa0a3"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2917,
+          "z": -0.0625,
+          "width": 0.9167,
+          "height": 0.1667,
+          "depth": 0.2292,
+          "colour": "#aab0b3"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2292,
+          "z": 0.1958,
+          "width": 0.9167,
+          "height": 0.0583,
+          "depth": 0.0208,
+          "colour": "#d9a441"
+        }
+      ]
+    },
+    {
+      "id": "tree-w",
+      "label": "Planter W",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.8,
+      "xIn": 12,
+      "yIn": 16,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1389,
+          "z": 0.0,
+          "width": 0.8333,
+          "height": 0.2778,
+          "depth": 0.8333,
+          "colour": "#5c564c"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.0,
+          "y": 0.5833,
+          "z": 0.0,
+          "width": 0.1222,
+          "height": 0.6667,
+          "depth": 0.1222,
+          "colour": "#6b4f35"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.0,
+          "y": 1.1111,
+          "z": 0.0,
+          "width": 0.8333,
+          "height": 0.7222,
+          "depth": 0.8333,
+          "colour": "#4f7a4a"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.25,
+          "y": 0.8889,
+          "z": 0.1667,
+          "width": 0.5,
+          "height": 0.4444,
+          "depth": 0.5,
+          "colour": "#5f8c57"
+        }
+      ]
+    },
+    {
+      "id": "tree-e",
+      "label": "Planter E",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 1.8,
+      "xIn": 36,
+      "yIn": 32,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1389,
+          "z": 0.0,
+          "width": 0.8333,
+          "height": 0.2778,
+          "depth": 0.8333,
+          "colour": "#5c564c"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.0,
+          "y": 0.5833,
+          "z": 0.0,
+          "width": 0.1222,
+          "height": 0.6667,
+          "depth": 0.1222,
+          "colour": "#6b4f35"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.0,
+          "y": 1.1111,
+          "z": 0.0,
+          "width": 0.8333,
+          "height": 0.7222,
+          "depth": 0.8333,
+          "colour": "#4f7a4a"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.25,
+          "y": 0.8889,
+          "z": 0.1667,
+          "width": 0.5,
+          "height": 0.4444,
+          "depth": 0.5,
+          "colour": "#5f8c57"
+        }
+      ]
+    },
+    {
+      "id": "sign-nw",
+      "label": "Holo Sign NW",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 2.2,
+      "xIn": 18.5,
+      "yIn": 8,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": -0.3182,
+          "y": 0.4545,
+          "z": 0.0,
+          "width": 0.0545,
+          "height": 0.9091,
+          "depth": 0.0545,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.3182,
+          "y": 0.4545,
+          "z": 0.0,
+          "width": 0.0545,
+          "height": 0.9091,
+          "depth": 0.0545,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.9545,
+          "z": 0.0,
+          "width": 0.9091,
+          "height": 0.4091,
+          "depth": 0.0455,
+          "colour": "#2e86ab"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.9545,
+          "z": 0.0,
+          "width": 0.7273,
+          "height": 0.25,
+          "depth": 0.0545,
+          "colour": "#eaf6ff"
+        }
+      ]
+    },
+    {
+      "id": "sign-se",
+      "label": "Holo Sign SE",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 2.2,
+      "xIn": 29.5,
+      "yIn": 40,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "cylinder",
+          "x": -0.3182,
+          "y": 0.4545,
+          "z": 0.0,
+          "width": 0.0545,
+          "height": 0.9091,
+          "depth": 0.0545,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.3182,
+          "y": 0.4545,
+          "z": 0.0,
+          "width": 0.0545,
+          "height": 0.9091,
+          "depth": 0.0545,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.9545,
+          "z": 0.0,
+          "width": 0.9091,
+          "height": 0.4091,
+          "depth": 0.0455,
+          "colour": "#d9a441"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.9545,
+          "z": 0.0,
+          "width": 0.7273,
+          "height": 0.25,
+          "depth": 0.0545,
+          "colour": "#eaf6ff"
+        }
+      ]
+    },
+    {
+      "id": "bunker-sw",
+      "label": "Bunker SW",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 3.6,
+      "xIn": 16.0,
+      "yIn": 42.0,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.1667,
+          "z": 0.0,
+          "width": 0.8889,
+          "height": 0.3333,
+          "depth": 0.6111,
+          "colour": "#6e7276"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.3667,
+          "z": 0.0,
+          "width": 0.9444,
+          "height": 0.0667,
+          "depth": 0.6667,
+          "colour": "#4a5058"
+        },
+        {
+          "kind": "box",
+          "x": -0.1944,
+          "y": 0.2083,
+          "z": 0.3139,
+          "width": 0.25,
+          "height": 0.0694,
+          "depth": 0.0167,
+          "colour": "#141a21"
+        },
+        {
+          "kind": "box",
+          "x": 0.1944,
+          "y": 0.2083,
+          "z": 0.3139,
+          "width": 0.25,
+          "height": 0.0694,
+          "depth": 0.0167,
+          "colour": "#141a21"
+        }
+      ]
+    },
+    {
+      "id": "crates-sw",
+      "label": "Crates Plaza",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 2.0,
+      "xIn": 24,
+      "yIn": 24,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.225,
+          "z": 0.0,
+          "width": 0.85,
+          "height": 0.45,
+          "depth": 0.85,
+          "colour": "#9a7b4f"
+        },
+        {
+          "kind": "box",
+          "x": 0.075,
+          "y": 0.65,
+          "z": -0.05,
+          "width": 0.65,
+          "height": 0.4,
+          "depth": 0.65,
+          "colour": "#6d7a52"
+        },
+        {
+          "kind": "box",
+          "x": -0.05,
+          "y": 0.87,
+          "z": 0.025,
+          "width": 0.7,
+          "height": 0.04,
+          "depth": 0.7,
+          "colour": "#7c6540"
+        }
+      ]
+    },
+    {
+      "id": "hover-w",
+      "label": "Hover Car W",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 5.0,
+      "xIn": 21.2,
+      "yIn": 27.2,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.036,
+          "z": 0.0,
+          "width": 0.3,
+          "height": 0.024,
+          "depth": 0.68,
+          "colour": "#14181e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.104,
+          "z": 0.0,
+          "width": 0.34,
+          "height": 0.1,
+          "depth": 0.72,
+          "colour": "#9aa7b4"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.09,
+          "z": 0.38,
+          "width": 0.26,
+          "height": 0.068,
+          "depth": 0.14,
+          "colour": "#9aa7b4"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.17,
+          "z": 0.1,
+          "width": 0.22,
+          "height": 0.07,
+          "depth": 0.26,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.164,
+          "z": 0.232,
+          "width": 0.23,
+          "height": 0.06,
+          "depth": 0.016,
+          "colour": "#bfe9ff"
+        },
+        {
+          "kind": "box",
+          "x": -0.2,
+          "y": 0.1,
+          "z": 0.0,
+          "width": 0.07,
+          "height": 0.07,
+          "depth": 0.44,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0.2,
+          "y": 0.1,
+          "z": 0.0,
+          "width": 0.07,
+          "height": 0.07,
+          "depth": 0.44,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.17,
+          "z": -0.3,
+          "width": 0.016,
+          "height": 0.08,
+          "depth": 0.16,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "gem",
+          "x": -0.1,
+          "y": 0.11,
+          "z": -0.364,
+          "width": 0.05,
+          "height": 0.028,
+          "depth": 0.012,
+          "colour": "#ff5a5a"
+        },
+        {
+          "kind": "gem",
+          "x": 0.1,
+          "y": 0.11,
+          "z": -0.364,
+          "width": 0.05,
+          "height": 0.028,
+          "depth": 0.012,
+          "colour": "#ff5a5a"
+        },
+        {
+          "kind": "gem",
+          "x": -0.14,
+          "y": 0.02,
+          "z": 0.28,
+          "width": 0.06,
+          "height": 0.024,
+          "depth": 0.06,
+          "colour": "#67e8f9"
+        },
+        {
+          "kind": "gem",
+          "x": 0.14,
+          "y": 0.02,
+          "z": 0.28,
+          "width": 0.06,
+          "height": 0.024,
+          "depth": 0.06,
+          "colour": "#67e8f9"
+        },
+        {
+          "kind": "gem",
+          "x": -0.14,
+          "y": 0.02,
+          "z": -0.28,
+          "width": 0.06,
+          "height": 0.024,
+          "depth": 0.06,
+          "colour": "#67e8f9"
+        },
+        {
+          "kind": "gem",
+          "x": 0.14,
+          "y": 0.02,
+          "z": -0.28,
+          "width": 0.06,
+          "height": 0.024,
+          "depth": 0.06,
+          "colour": "#67e8f9"
+        }
+      ]
+    },
+    {
+      "id": "hover-e",
+      "label": "Hover Car E",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 5.0,
+      "xIn": 26.8,
+      "yIn": 20.8,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.036,
+          "z": 0.0,
+          "width": 0.3,
+          "height": 0.024,
+          "depth": 0.68,
+          "colour": "#14181e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.104,
+          "z": 0.0,
+          "width": 0.34,
+          "height": 0.1,
+          "depth": 0.72,
+          "colour": "#a8543c"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.09,
+          "z": 0.38,
+          "width": 0.26,
+          "height": 0.068,
+          "depth": 0.14,
+          "colour": "#a8543c"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.17,
+          "z": 0.1,
+          "width": 0.22,
+          "height": 0.07,
+          "depth": 0.26,
+          "colour": "#16202b"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.164,
+          "z": 0.232,
+          "width": 0.23,
+          "height": 0.06,
+          "depth": 0.016,
+          "colour": "#bfe9ff"
+        },
+        {
+          "kind": "box",
+          "x": -0.2,
+          "y": 0.1,
+          "z": 0.0,
+          "width": 0.07,
+          "height": 0.07,
+          "depth": 0.44,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0.2,
+          "y": 0.1,
+          "z": 0.0,
+          "width": 0.07,
+          "height": 0.07,
+          "depth": 0.44,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.17,
+          "z": -0.3,
+          "width": 0.016,
+          "height": 0.08,
+          "depth": 0.16,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "gem",
+          "x": -0.1,
+          "y": 0.11,
+          "z": -0.364,
+          "width": 0.05,
+          "height": 0.028,
+          "depth": 0.012,
+          "colour": "#ff5a5a"
+        },
+        {
+          "kind": "gem",
+          "x": 0.1,
+          "y": 0.11,
+          "z": -0.364,
+          "width": 0.05,
+          "height": 0.028,
+          "depth": 0.012,
+          "colour": "#ff5a5a"
+        },
+        {
+          "kind": "gem",
+          "x": -0.14,
+          "y": 0.02,
+          "z": 0.28,
+          "width": 0.06,
+          "height": 0.024,
+          "depth": 0.06,
+          "colour": "#67e8f9"
+        },
+        {
+          "kind": "gem",
+          "x": 0.14,
+          "y": 0.02,
+          "z": 0.28,
+          "width": 0.06,
+          "height": 0.024,
+          "depth": 0.06,
+          "colour": "#67e8f9"
+        },
+        {
+          "kind": "gem",
+          "x": -0.14,
+          "y": 0.02,
+          "z": -0.28,
+          "width": 0.06,
+          "height": 0.024,
+          "depth": 0.06,
+          "colour": "#67e8f9"
+        },
+        {
+          "kind": "gem",
+          "x": 0.14,
+          "y": 0.02,
+          "z": -0.28,
+          "width": 0.06,
+          "height": 0.024,
+          "depth": 0.06,
+          "colour": "#67e8f9"
+        }
+      ]
+    },
+    {
+      "id": "dumpster-sw",
+      "label": "Dumpster SW",
+      "team": "neutral",
+      "shape": "tower",
+      "diameterIn": 2.2,
+      "xIn": 19.1,
+      "yIn": 42.5,
+      "physics": {
+        "body": "anchored",
+        "hull": "box",
+        "mass": 1,
+        "friction": 0.5,
+        "bounce": 0.35,
+        "drag": 3
+      },
+      "parts": [
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.2955,
+          "z": 0.0,
+          "width": 0.8636,
+          "height": 0.5909,
+          "depth": 0.5,
+          "colour": "#3f5a43"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.6273,
+          "z": 0.0,
+          "width": 0.8864,
+          "height": 0.0545,
+          "depth": 0.5227,
+          "colour": "#33473a"
+        },
+        {
+          "kind": "box",
+          "x": -0.2727,
+          "y": 0.3182,
+          "z": 0.2591,
+          "width": 0.0364,
+          "height": 0.5,
+          "depth": 0.0182,
+          "colour": "#2b3a2f"
+        },
+        {
+          "kind": "box",
+          "x": 0.0,
+          "y": 0.3182,
+          "z": 0.2591,
+          "width": 0.0364,
+          "height": 0.5,
+          "depth": 0.0182,
+          "colour": "#2b3a2f"
+        },
+        {
+          "kind": "box",
+          "x": 0.2727,
+          "y": 0.3182,
+          "z": 0.2591,
+          "width": 0.0364,
+          "height": 0.5,
+          "depth": 0.0182,
+          "colour": "#2b3a2f"
+        },
+        {
+          "kind": "box",
+          "x": -0.3182,
+          "y": 0.0364,
+          "z": 0.1364,
+          "width": 0.1,
+          "height": 0.0727,
+          "depth": 0.1,
+          "colour": "#14181e"
+        },
+        {
+          "kind": "box",
+          "x": 0.3182,
+          "y": 0.0364,
+          "z": 0.1364,
+          "width": 0.1,
+          "height": 0.0727,
+          "depth": 0.1,
+          "colour": "#14181e"
+        }
+      ]
+    },
+    {
       "id": "blue-s1a",
       "label": "Blue 1 \u00b7 S1",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 1",
       "diameterIn": 1.0,
       "xIn": 5.5,
       "yIn": 14,
@@ -358,32 +4217,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.046875,
+          "y": 0.06,
           "z": 0,
           "width": 0.92,
-          "height": 0.09375,
+          "height": 0.12,
           "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.22499999999999998,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 0.66,
-          "height": 0.44999999999999996,
-          "depth": 0.66,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#3b82c4"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.48750000000000004,
-          "z": 0,
-          "width": 0.4,
-          "height": 0.325,
-          "depth": 0.4,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -392,6 +4341,7 @@
       "label": "Blue 2 \u00b7 S2",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 2",
       "diameterIn": 1.0,
       "xIn": 5.5,
       "yIn": 22,
@@ -407,32 +4357,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.046875,
+          "y": 0.06,
           "z": 0,
           "width": 0.92,
-          "height": 0.09375,
+          "height": 0.12,
           "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.22499999999999998,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 0.66,
-          "height": 0.44999999999999996,
-          "depth": 0.66,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#3b82c4"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.48750000000000004,
-          "z": 0,
-          "width": 0.4,
-          "height": 0.325,
-          "depth": 0.4,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -441,6 +4481,7 @@
       "label": "Blue 3 \u00b7 S3",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 3",
       "diameterIn": 1.57,
       "xIn": 7.5,
       "yIn": 21,
@@ -456,32 +4497,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07359375,
+          "y": 0.06,
           "z": 0,
-          "width": 1.4444000000000001,
-          "height": 0.1471875,
-          "depth": 1.4444000000000001,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.35324999999999995,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.0362,
-          "height": 0.7064999999999999,
-          "depth": 1.0362,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#3b82c4"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.765375,
-          "z": 0,
-          "width": 0.6280000000000001,
-          "height": 0.51025,
-          "depth": 0.6280000000000001,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -490,6 +4621,7 @@
       "label": "Blue 4 \u00b7 S4",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 4",
       "diameterIn": 2.17,
       "xIn": 6,
       "yIn": 40,
@@ -505,32 +4637,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.10171875,
+          "y": 0.06,
           "z": 0,
-          "width": 1.9964,
-          "height": 0.2034375,
-          "depth": 1.9964,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.48824999999999996,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.4322,
-          "height": 0.9764999999999999,
-          "depth": 1.4322,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#3b82c4"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 1.057875,
-          "z": 0,
-          "width": 0.868,
-          "height": 0.70525,
-          "depth": 0.868,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -539,9 +4761,10 @@
       "label": "Blue 5 \u00b7 S7",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 5",
       "diameterIn": 2.17,
-      "xIn": 10,
-      "yIn": 26,
+      "xIn": 6.5,
+      "yIn": 28,
       "physics": {
         "body": "dynamic",
         "hull": "circle",
@@ -554,32 +4777,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.10171875,
+          "y": 0.06,
           "z": 0,
-          "width": 1.9964,
-          "height": 0.2034375,
-          "depth": 1.9964,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.48824999999999996,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.4322,
-          "height": 0.9764999999999999,
-          "depth": 1.4322,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#3b82c4"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 1.057875,
-          "z": 0,
-          "width": 0.868,
-          "height": 0.70525,
-          "depth": 0.868,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -588,6 +4901,7 @@
       "label": "Red 1 \u00b7 S1",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 1",
       "diameterIn": 1.0,
       "xIn": 42.5,
       "yIn": 14,
@@ -603,32 +4917,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.046875,
+          "y": 0.06,
           "z": 0,
           "width": 0.92,
-          "height": 0.09375,
+          "height": 0.12,
           "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.22499999999999998,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 0.66,
-          "height": 0.44999999999999996,
-          "depth": 0.66,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#c2543a"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.48750000000000004,
-          "z": 0,
-          "width": 0.4,
-          "height": 0.325,
-          "depth": 0.4,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#3a2e2a"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -637,6 +5041,7 @@
       "label": "Red 2 \u00b7 S2",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 2",
       "diameterIn": 1.0,
       "xIn": 42.5,
       "yIn": 22,
@@ -652,32 +5057,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.046875,
+          "y": 0.06,
           "z": 0,
           "width": 0.92,
-          "height": 0.09375,
+          "height": 0.12,
           "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.22499999999999998,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 0.66,
-          "height": 0.44999999999999996,
-          "depth": 0.66,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#c2543a"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.48750000000000004,
-          "z": 0,
-          "width": 0.4,
-          "height": 0.325,
-          "depth": 0.4,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#3a2e2a"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -686,6 +5181,7 @@
       "label": "Red 3 \u00b7 S3",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 3",
       "diameterIn": 1.57,
       "xIn": 39,
       "yIn": 19,
@@ -701,32 +5197,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07359375,
+          "y": 0.06,
           "z": 0,
-          "width": 1.4444000000000001,
-          "height": 0.1471875,
-          "depth": 1.4444000000000001,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.35324999999999995,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.0362,
-          "height": 0.7064999999999999,
-          "depth": 1.0362,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#c2543a"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.765375,
-          "z": 0,
-          "width": 0.6280000000000001,
-          "height": 0.51025,
-          "depth": 0.6280000000000001,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#3a2e2a"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -735,6 +5321,7 @@
       "label": "Red 4 \u00b7 S4",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 4",
       "diameterIn": 2.17,
       "xIn": 43,
       "yIn": 40,
@@ -750,32 +5337,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.10171875,
+          "y": 0.06,
           "z": 0,
-          "width": 1.9964,
-          "height": 0.2034375,
-          "depth": 1.9964,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.48824999999999996,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.4322,
-          "height": 0.9764999999999999,
-          "depth": 1.4322,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#c2543a"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 1.057875,
-          "z": 0,
-          "width": 0.868,
-          "height": 0.70525,
-          "depth": 0.868,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#3a2e2a"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -784,9 +5461,10 @@
       "label": "Red 5 \u00b7 S7",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 5",
       "diameterIn": 2.17,
-      "xIn": 38,
-      "yIn": 26,
+      "xIn": 41.5,
+      "yIn": 28,
       "physics": {
         "body": "dynamic",
         "hull": "circle",
@@ -799,32 +5477,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.10171875,
+          "y": 0.06,
           "z": 0,
-          "width": 1.9964,
-          "height": 0.2034375,
-          "depth": 1.9964,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.48824999999999996,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.4322,
-          "height": 0.9764999999999999,
-          "depth": 1.4322,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#c2543a"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 1.057875,
-          "z": 0,
-          "width": 0.868,
-          "height": 0.70525,
-          "depth": 0.868,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#3a2e2a"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -833,6 +5601,7 @@
       "label": "Blue 6 \u00b7 S5",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 6",
       "diameterIn": 1.57,
       "xIn": 4.5,
       "yIn": 26,
@@ -848,32 +5617,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07359375,
+          "y": 0.06,
           "z": 0,
-          "width": 1.4444000000000001,
-          "height": 0.1471875,
-          "depth": 1.4444000000000001,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.35324999999999995,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.0362,
-          "height": 0.7064999999999999,
-          "depth": 1.0362,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#3b82c4"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.765375,
-          "z": 0,
-          "width": 0.6280000000000001,
-          "height": 0.51025,
-          "depth": 0.6280000000000001,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -882,6 +5741,7 @@
       "label": "Blue 7 \u00b7 S6",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 7",
       "diameterIn": 1.57,
       "xIn": 7.5,
       "yIn": 32,
@@ -897,32 +5757,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07359375,
+          "y": 0.06,
           "z": 0,
-          "width": 1.4444000000000001,
-          "height": 0.1471875,
-          "depth": 1.4444000000000001,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.35324999999999995,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.0362,
-          "height": 0.7064999999999999,
-          "depth": 1.0362,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#3b82c4"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.765375,
-          "z": 0,
-          "width": 0.6280000000000001,
-          "height": 0.51025,
-          "depth": 0.6280000000000001,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -931,6 +5881,7 @@
       "label": "Blue 8 \u00b7 S8",
       "team": "blue",
       "shape": "pawn",
+      "localKey": "Blue 8",
       "diameterIn": 2.76,
       "xIn": 3.5,
       "yIn": 15,
@@ -946,32 +5897,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.129375,
+          "y": 0.06,
           "z": 0,
-          "width": 2.5392,
-          "height": 0.25875,
-          "depth": 2.5392,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#2b3a46"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.6209999999999999,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.8215999999999999,
-          "height": 1.2419999999999998,
-          "depth": 1.8215999999999999,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#3b82c4"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 1.3455,
-          "z": 0,
-          "width": 1.1039999999999999,
-          "height": 0.8969999999999999,
-          "depth": 1.1039999999999999,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#93dbff"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#2b3a46"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -980,6 +6021,7 @@
       "label": "Red 6 \u00b7 S5",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 6",
       "diameterIn": 1.57,
       "xIn": 43.5,
       "yIn": 26,
@@ -995,32 +6037,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07359375,
+          "y": 0.06,
           "z": 0,
-          "width": 1.4444000000000001,
-          "height": 0.1471875,
-          "depth": 1.4444000000000001,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.35324999999999995,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.0362,
-          "height": 0.7064999999999999,
-          "depth": 1.0362,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#c2543a"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.765375,
-          "z": 0,
-          "width": 0.6280000000000001,
-          "height": 0.51025,
-          "depth": 0.6280000000000001,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#3a2e2a"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -1029,6 +6161,7 @@
       "label": "Red 7 \u00b7 S6",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 7",
       "diameterIn": 1.57,
       "xIn": 40.5,
       "yIn": 32,
@@ -1044,32 +6177,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07359375,
+          "y": 0.06,
           "z": 0,
-          "width": 1.4444000000000001,
-          "height": 0.1471875,
-          "depth": 1.4444000000000001,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.35324999999999995,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.0362,
-          "height": 0.7064999999999999,
-          "depth": 1.0362,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#c2543a"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 0.765375,
-          "z": 0,
-          "width": 0.6280000000000001,
-          "height": 0.51025,
-          "depth": 0.6280000000000001,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#3a2e2a"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -1078,6 +6301,7 @@
       "label": "Red 8 \u00b7 S8",
       "team": "red",
       "shape": "pawn",
+      "localKey": "Red 8",
       "diameterIn": 2.76,
       "xIn": 44.5,
       "yIn": 15,
@@ -1093,32 +6317,122 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.129375,
+          "y": 0.06,
           "z": 0,
-          "width": 2.5392,
-          "height": 0.25875,
-          "depth": 2.5392,
+          "width": 0.92,
+          "height": 0.12,
+          "depth": 0.92,
           "colour": "#3a2e2a"
         },
         {
-          "kind": "cone",
-          "x": 0,
-          "y": 0.6209999999999999,
+          "kind": "cylinder",
+          "x": -0.16,
+          "y": 0.3,
           "z": 0,
-          "width": 1.8215999999999999,
-          "height": 1.2419999999999998,
-          "depth": 1.8215999999999999,
-          "colour": "#465569"
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.16,
+          "y": 0.3,
+          "z": 0,
+          "width": 0.2,
+          "height": 0.44,
+          "depth": 0.2,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": 0,
+          "width": 0.52,
+          "height": 0.44,
+          "depth": 0.34,
+          "colour": "#c2543a"
         },
         {
           "kind": "gem",
           "x": 0,
-          "y": 1.3455,
-          "z": 0,
-          "width": 1.1039999999999999,
-          "height": 0.8969999999999999,
-          "depth": 1.1039999999999999,
+          "y": 0.74,
+          "z": 0.19,
+          "width": 0.22,
+          "height": 0.2,
+          "depth": 0.1,
           "colour": "#ffb08c"
+        },
+        {
+          "kind": "sphere",
+          "x": 0,
+          "y": 1.02,
+          "z": 0,
+          "width": 0.34,
+          "height": 0.34,
+          "depth": 0.34,
+          "colour": "#39424e"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 1.02,
+          "z": 0.16,
+          "width": 0.24,
+          "height": 0.1,
+          "depth": 0.05,
+          "colour": "#10151c"
+        },
+        {
+          "kind": "sphere",
+          "x": -0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "sphere",
+          "x": 0.34,
+          "y": 0.84,
+          "z": 0,
+          "width": 0.24,
+          "height": 0.24,
+          "depth": 0.24,
+          "colour": "#465569"
+        },
+        {
+          "kind": "box",
+          "x": 0,
+          "y": 0.68,
+          "z": -0.25,
+          "width": 0.34,
+          "height": 0.4,
+          "depth": 0.16,
+          "colour": "#3a2e2a"
+        },
+        {
+          "kind": "box",
+          "x": 0.3,
+          "y": 0.6,
+          "z": 0.28,
+          "width": 0.09,
+          "height": 0.12,
+          "depth": 0.62,
+          "colour": "#22262b"
+        },
+        {
+          "kind": "cylinder",
+          "x": 0.18,
+          "y": 1.32,
+          "z": -0.1,
+          "width": 0.05,
+          "height": 0.42,
+          "depth": 0.05,
+          "colour": "#cbd5e1"
         }
       ]
     },
@@ -1142,11 +6456,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.035,
           "z": 0,
-          "width": 1.8,
-          "height": 0.14,
-          "depth": 1.8,
+          "width": 0.9,
+          "height": 0.07,
+          "depth": 0.9,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.15,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.16,
+          "depth": 0.45,
           "colour": "#ffd36d"
         }
       ]
@@ -1171,11 +6495,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.035,
           "z": 0,
-          "width": 1.8,
-          "height": 0.14,
-          "depth": 1.8,
+          "width": 0.9,
+          "height": 0.07,
+          "depth": 0.9,
+          "colour": "#ffd36d"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.15,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.16,
+          "depth": 0.45,
           "colour": "#ffd36d"
         }
       ]
@@ -1200,11 +6534,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0538,
           "z": 0,
-          "width": 1.1700000000000002,
-          "height": 0.14,
-          "depth": 1.1700000000000002,
+          "width": 0.9,
+          "height": 0.1077,
+          "depth": 0.9,
+          "colour": "#3fa9e0"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.2308,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.2462,
+          "depth": 0.45,
           "colour": "#3fa9e0"
         }
       ]
@@ -1229,11 +6573,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0538,
           "z": 0,
-          "width": 1.1700000000000002,
-          "height": 0.14,
-          "depth": 1.1700000000000002,
+          "width": 0.9,
+          "height": 0.1077,
+          "depth": 0.9,
+          "colour": "#e0573f"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.2308,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.2462,
+          "depth": 0.45,
           "colour": "#e0573f"
         }
       ]
@@ -1258,11 +6612,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
+          "colour": "#9aa6b2"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.2727,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#9aa6b2"
         }
       ]
@@ -1287,11 +6651,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
+          "colour": "#e06565"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.2727,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#e06565"
         }
       ]
@@ -1316,11 +6690,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
+          "colour": "#5fae8d"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.2727,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#5fae8d"
         }
       ]
@@ -1345,11 +6729,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
+          "colour": "#e0a04d"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.2727,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#e0a04d"
         }
       ]
@@ -1374,11 +6768,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
+          "colour": "#e8e3c4"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.2727,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#e8e3c4"
         }
       ]
@@ -1403,11 +6807,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
+          "colour": "#b08ad4"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.2727,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#b08ad4"
         }
       ]
@@ -1432,11 +6846,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
+          "colour": "#7ac2e0"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.2727,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#7ac2e0"
         }
       ]
@@ -1461,11 +6885,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
+          "colour": "#5fae8d"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.2727,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#5fae8d"
         }
       ]
@@ -1490,11 +6924,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
+          "colour": "#f4e04d"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.2727,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#f4e04d"
         }
       ]
@@ -1519,11 +6963,21 @@
         {
           "kind": "cylinder",
           "x": 0,
-          "y": 0.07,
+          "y": 0.0636,
           "z": 0,
-          "width": 0.9900000000000001,
-          "height": 0.14,
-          "depth": 0.9900000000000001,
+          "width": 0.9,
+          "height": 0.1273,
+          "depth": 0.9,
+          "colour": "#e05f5f"
+        },
+        {
+          "kind": "gem",
+          "x": 0,
+          "y": 0.2727,
+          "z": 0,
+          "width": 0.45,
+          "height": 0.2909,
+          "depth": 0.45,
           "colour": "#e05f5f"
         }
       ]
@@ -1581,8 +7035,8 @@
     },
     "environment": {
       "grid": true,
-      "mat": "#39424f",
-      "intensity": 1
+      "mat": "#39445a",
+      "intensity": 1.05
     },
     "deployment": {
       "axis": "Left / right",
@@ -1599,7 +7053,7 @@
     "terrain": {
       "solid": true,
       "blocks": true,
-      "tint": "#5e6b7a"
+      "tint": "#4c586a"
     },
     "objects": {
       "copies": 10
@@ -1607,6 +7061,10 @@
     "army": {
       "budget": 300,
       "enforce": false
+    },
+    "models": {
+      "match": true,
+      "scale": 1.6
     }
   },
   "design": {
@@ -1616,12 +7074,13 @@
   "simulation": {
     "mode": "tabletop",
     "floor": "felt",
-    "quality": "balanced"
+    "quality": "high"
   },
   "hub": {
     "heading": "Skirmish hub",
     "menu": [
       "play",
+      "collection",
       "page-table-check",
       "rules"
     ],
@@ -1649,6 +7108,10 @@
           {
             "kind": "toggle",
             "label": "Sides picked"
+          },
+          {
+            "kind": "toggle",
+            "label": "Local models matched"
           },
           {
             "kind": "choice",
@@ -1697,7 +7160,7 @@
       "kind": "label",
       "title": "Blank mission \u2014 objectives at table",
       "xIn": 24,
-      "yIn": 46.8,
+      "yIn": 44.5,
       "widthIn": 16
     }
   ]

@@ -5,7 +5,11 @@ see `docs/research.md`) are the only N5 source of truth. Wiki pages are secondar
 Ironfield module capabilities come from the official schema.
 
 **Rule:** We never claim full N5 automation. Only the explicit "automated" rows in
-this matrix are Ironfield-automated; everything else is manual.
+this matrix are Ironfield-automated; everything else is manual. The matrix below
+describes the **root manual table** (`game.json` at the repo root); the separate
+guest extension (`infinity-n5-mod/`) automates more of the recovered engine —
+see "Guest extension cross-reference" below. "Not modeled" rows must not be read
+as claims about the extension.
 
 | Feature | Official source / version / section | Ironfield implementation | Automated / manual | Test / status |
 | --- | --- | --- | --- | --- |
@@ -37,10 +41,30 @@ this matrix are Ironfield-automated; everything else is manual.
 | Replay / undo | — | replay module (undo, branch) | **automated** (in-game replay) | manual |
 | Camera / environment / grid | — | camera + environment modules (top view, zoom 1, grid, slate mat) | **automated** (in-game UI) | manual |
 | Object copies | — | `objects.copies = 10` | **automated** (in-game) | manual |
+| Roster / library / collection | — | Guest **Models & armies** screen: host library scan/pick/resume/forget + Review-models assignments persisted per unit (`modelBinding`) | **implemented** (unsigned); signed client pending | `tests/collections.test.mjs` |
+| Turn & orders HUD | TTS mod RED TURN panel | Guest HUD: active side, orders left, per-group Impetuous/TacAware/Regular/Irregular/LT; refill on new round (`maxOrders` from import) | **implemented** (visual aid; orders still spent manually per unit) | `tests/collections.test.mjs` orderBreakdown |
+| Map controls (DZ/grid/midline/quadrants/background) | TTS mod Map Controls rail | Guest Map Controls panel; overlays in 2D + WebGL 3D; Day/Night/Off backdrop; Turn 180° | **implemented** (visual aids only, no rules effect) | build+validate PASS 2026-12-29 |
+| Reference tables: Booty / Metachemistry / Speedball | TTS mod Reference Tables | Guest popups with D20 roller; charts transcribed from N5 V5.3 PDF (pp.87/102); Speedball summary (engine has full A18 module) | **implemented** | chart coverage test (D20 1–20) |
 | Roster / library / collection | — | Not used (manual faction-neutral table) | manual | manual |
 | Hub / sidebar UI | Ironfield docs (not N5) | `hub` heading "Skirmish hub"; menu [play, table-check, rules]; sidebar [measure, score, table-check, rules, home]; page "table-check": 3 toggles (Armies loaded / Mission chosen / Sides picked) + choice Mission size (Beginner/Standard/Large) + counter Rounds (1–3) | **automated** (native hub) | validated structurally by `tools/validate.py` (heading ≤64, menu 1–30, pages ≤12 with unique ids, controls ≤20, options 2–20, action pattern); not browser-verified (no shell browser) |
 | Engine version pin | Ironfield capabilities / docs | `engine` { apiVersion 1, minimumVersion 1.0.0-alpha.25 } | **automated** (native) | validated structurally by `tools/validate.py` (semver minimumVersion, apiVersion 1–65535); not browser-verified (browser checker not reachable) |
-| Game package size / limits | Ironfield budget (262144 B / ≤100 pieces / ≤600 parts / maxSideIn 240) | 43 pieces / 62 parts / 13 rigid bodies / 36,859 bytes; max table side 48 in | **automated** (validator checks all budgets) | `tools/validate.py` → PASS (2026-12-28); not browser-verified |
+| Local model collections (extension guest) | Client host `pick`/`discover`/`read`/`resumeCollection` (local-collections capability) + `src/rules/army-collection.js` matcher | Guest links a library (`Workshop/Models/Images`), Review-models matches imported loadouts to OBJ sculpts (exact unit/group, name, weapon), 3D preview + textured WebGL table render; counter fallback when unbound | **implemented in guest**; needs signed build in real client; dev harness simulates host ops | `tests/collections.test.mjs` (OBJ parse, index, matching); build+validate PASS 2026-12-29 |
+| Local model import (community table) | Ironfield client "Local collection" (Model library module) | `modules.models {match:true, scale:1.6}`; pawn `localKey` = Blue/Red 1–8; hub menu `collection`. User-side OBJ matching on device only | **automated** (validator checks module + hub dependency); file choice manual in client | `tools/validate.py` PASS (2026-12-29); client `qD/cv/Qa` paths read in alpha.42 binary; parts are unit fractions of `diameterIn` (renderer `wE` scales by it) |
+| Game package size / limits | Ironfield budget (262144 B / ≤100 pieces / ≤600 parts / maxSideIn 240) | 71 pieces / 552 parts / 14 rigid bodies / 153,734 bytes · v1.4.0 city blocks; max table side 48 in | **automated** (validator checks all budgets) | `tools/validate.py` → PASS (2026-12-28); not browser-verified |
+
+## Guest extension cross-reference (`infinity-n5-mod/`)
+
+| Rule / feature | Official / engine source | Guest feature | Status / gap |
+| --- | --- | --- | --- |
+| Order expenditure; measurement timing | Order Expenditure Sequence p.14; Distances and Measurements p.21; Moving and Measuring p.27 | No hover or pre-shot measuring/inspector; post-move and post-shot logs only. `Shoot (rules)` requires the active side and an available order | partial: no full activation/ARO state machine. Board click is a placement+Move hybrid (also used for deployment/corrections), not a declared activation |
+| BS Attack (incl. modes) | `combat.attackSpec` / `combat.resolveOrder`; `weaponMode(weapon, modeId)` | `Shoot (rules)` with declaration-time mode picker (MULTI ammo modes, Missile hit/blast, Pistol BS/CC, catalog modes); `reactions:{}` | partial: ARO declaration manual/absent. Direct/impact-template and long-attack (targetless) modes return an explicit unsupported result for manual placement (flamethrowers, grenades, blast/guided templates) instead of a silent no-op |
+| CC Attack | `attackSpec` silhouette-contact check | Same Shoot path; contact enforced by the engine | partial: no engaged-state UI beyond engine checks; CC bonuses arrive via imported traits |
+| Movement | `movement.validate` / `movement.budget` (incl. `secondMove`, jump/climb paths) | Single straight click-to-place Move; MOV (halved prone); distance vs budget logged after placement; facing = movement heading | partial: no waypoints/path drawing, no Long Move second segment (MOV+MOV2), Jump/Climb/Super-Jump/ZoC not surfaced; guest units have no elevation (`z` = 0) |
+| LoF / front / cover | `engine.visibility` / `engine.front` / `engine.cover`; adapter `terrainFor` adds stationary models as blockers | Computed only inside attack resolution/diagnostics; breakdown logs clear/partial/no LoF, front arc, cover, SV mods | partial: IGL `terrain_zone`/`marker` pieces are excluded before the engine (the source data carries no visibility subtype — objective zones are not smoke); rooftop/elevation geometry unrepresented |
+| States / effects | `states.js`, `state-catalog.js` | Prone/Camo/Unconscious/Dead toggles plus persisted stunned/targeted/isolated/immA/immB/disconnected/NWI/Dogged chips fed back into later engine checks | partial: Reset/Dodge/States-Phase expiry is manual clearing (engine `recover`/`statesPhase` not wired to buttons) |
+| Health / wounds | `states.health`/`apply`; `resolveOrder` losses | HP ladder synchronised with Unconscious/Dead/survival (NWI/Dogged at 0 HP); wounds applied from resolution | partial: no survival-choice UI (engine `pendingChoice`), no save-by-save log beyond the breakdown |
+| Army import / profiles | `army-importer` + slim catalogs; adapter `TRAIT_KEYS` round-trip | Official army-code import spawns catalog troopers; profile card shows stats/weapon/imported traits; catalog weapons registered and mode-selectable | partial: imported `unsupported` features are counted on the card, not itemised per unit in the UI |
+| Rounds / score / missions | `orders`/`mission` modules; root `turns`/`score` | Round/active-side/score/order counters are manual bookkeeping | not automated: deployment, mission objectives and order-pool structure remain tabletop work |
 
 ## N5 reading status (explicit)
 
@@ -62,5 +86,6 @@ this matrix are Ironfield-automated; everything else is manual.
    Impetuous/Lt Order/Tactical on the ghost tray.
 6. Score on the blank objective area.
 
-No N5 combat, orders, states, or mission rules are automated. The "automated" column
-is only what Ironfield auto-pilots.
+No N5 combat, orders, states, or mission rules are automated **on the root
+table**. The "automated" column is only what Ironfield auto-pilots; see the guest
+extension cross-reference above for the extension surface.

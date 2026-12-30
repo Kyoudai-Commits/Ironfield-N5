@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ironfield N5 — local dev harness (unsigned-build playtest)</title>
+<style>
+  body { font-family: sans-serif; background: #0b1220; color: #e2e8f0; margin: 0; padding: 12px; }
+  #status { font-size: 13px; color: #93c5fd; margin: 0 0 8px; white-space: pre-line; }
+  iframe { width: 100%; height: 78vh; border: 2px solid #475569; border-radius: 8px; background: #111827; }
+  button { margin: 4px 4px 4px 0; }
+</style>
+</head>
+<body>
+<h1 style="font-size:17px;margin:4px 0">Ironfield N5 — local dev harness</h1>
+<p id="status">Loading built parts from game.json…</p>
+<button id="clear-saved" type="button">Clear saved table state</button>
+<button id="reload-guest" type="button">Reload guest (keep saved state)</button>
+<button id="choose-library" type="button">Choose models library folder (dev host)</button>
+<input id="library-input" type="file" webkitdirectory multiple hidden>
+<iframe id="guest" src="dev-guest.html" title="N5 guest"></iframe>
+<script>
+(function () {
+  var statusEl = document.getElementById('status');
+  var frame = document.getElementById('guest');
+  var SAVED_KEY = 'n5-dev-harness-saved-v1';
+  var guestReady = false;
+
+  function loadSaved() {
+    try { return JSON.parse(localStorage.getItem(SAVED_KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+  function persistSaved(obj) {
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(obj)); } catch (e) { /* private mode */ }
+  }
+  function say(txt) { statusEl.textContent = txt; }
+
+  // --- Simulated host local-collections service (pick/discover/read/...) ---
+  // The real client shows a consent dialog, scans usual library locations,
+  // and transfers ArrayBuffers. Here you choose a folder once (Workshop/
+  // Models/Images shape, or a flat folder of .obj/.png/.json) and the
+  // harness serves it through the same listing format.
+  var LIB = null; // {listing, byHandle: {handle: File}}
+  var pendingLib = [];
+  var libraryInput = document.getElementById('library-input');
+
+  function buildListing(files) {
+    var entries = [];
+    files.forEach(function (f) {
+      var rel = f.webkitRelativePath || f.name;
+      var segs = rel.split('/');
+      var cat = null;
+      if (segs.indexOf('Models') >= 0) cat = 'Models';
+      else if (segs.indexOf('Images') >= 0) cat = 'Images';
+      else if (segs.indexOf('Workshop') >= 0) cat = 'Workshop';
+      else if (/\.obj$/i.test(f.name)) cat = 'Models';
+      else if (/\.(png|jpe?g|webp)$/i.test(f.name)) cat = 'Images';
+      else if (/\.json$/i.test(f.name)) cat = 'Workshop';
+      if (cat) entries.push({ file: f, cat: cat });
+    });
+    var byHandle = {};
+    var listing = { key: 'dev-library', unreadable: false, files: [], sizes: [], ids: [], workshop: [] };
+    entries.forEach(function (e, i) {
+      var handle = 'dev-handle-' + i;
+      byHandle[handle] = e.file;
+      listing.files.push(e.file.name);
+      listing.sizes.push(e.file.size);
+      listing.ids.push(handle);
+      if (e.cat === 'Workshop') listing.workshop.push({ index: i, name: e.file.name, sample: '', modified: e.file.lastModified || 0 });
+    });
+    return Promise.all(listing.workshop.map(function (w) {
+      var f = byHandle[listing.ids[w.index]];
+      return f.slice(0, 10240).text().then(function (t) { w.sample = t; }).catch(function () {});
+    })).then(function () { return { listing: listing, byHandle: byHandle }; });
+  }
+  document.getElementById('choose-library').addEventListener('click', function () {
+    libraryInput.click();
+  });
+  libraryInput.addEventListener('change', function () {
+    var files = Array.prototype.slice.call(libraryInput.files || []);
+    buildListing(files).then(function (lib) {
+      LIB = lib;
+      say('Host: library linked — ' + lib.listing.files.length + ' file(s) (' +
+        lib.listing.files.filter(function (n) { return /\.obj$/i.test(n); }).length + ' OBJ). ' +
+        'Guest pick/discover requests will use it.');
+      var pending = pendingLib; pendingLib = [];
+      pending.forEach(function (jp) { jp(LIB.listing); });
+    }).catch(function (e) { say('Host: library index failed: ' + e.message); });
+  });
+
+  function startGuest(manifest) {
+    guestReady = false;
+    var win = frame.contentWindow;
+    var part0 = manifest.parts[0];
+    var dataPart = manifest.parts[manifest.parts.length - 1];
+    say('Fetching parts per game.json (script ' + part0.bytes + ' B, data ' + dataPart.bytes + ' B)…');
+    Promise.all([
+      fetch('assets/' + part0.sha256 + '.bin').then(function (r) {
+        if (!r.ok) throw new Error('script part HTTP ' + r.status);
+        return r.text();
+      }),
+      fetch('assets/' + dataPart.sha256 + '.bin').then(function (r) {
+        if (!r.ok) throw new Error('data part HTTP ' + r.status);
+        return r.arrayBuffer();
+      })
+    ]).then(function (results) {
+      var scriptText = results[0];
+      var dataBuf = results[1];
+      // Inject the guest script into the iframe document (it grabs
+      // #mount at load), then speak the real client protocol.
+      win.eval(scriptText);
+      var ch = new MessageChannel();
+      var started = new Date().toLocaleTimeString();
+      ch.port2.onmessage = function (ev) {
+        var m = ev.data || {};
+        if (m.op === 'pick' || m.op === 'discover') {
+          var replyList = function (listing) {
+            ch.port2.postMessage({ id: m.id, ok: true, value: listing });
+            say('Host: ' + m.op + ' -> listing with ' + listing.files.length + ' file(s).');
+          };
+          if (LIB) replyList(LIB.listing);
+          else {
+            pendingLib.push(replyList);
+            say('Guest asked to ' + m.op + ' a library. Use "Choose models library folder (dev host)" above, then the guest continues automatically.');
+          }
+        } else if (m.op === 'resumeCollection') {
+          if (LIB) { ch.port2.postMessage({ id: m.id, ok: true, value: LIB.listing }); }
+          else ch.port2.postMessage({ id: m.id, ok: false, error: 'No linked library in dev harness (choose a folder first).' });
+        } else if (m.op === 'forgetCollection') {
+          LIB = null;
+          say('Host: library forgotten (dev simulation).');
+          ch.port2.postMessage({ id: m.id, ok: true, value: true });
+        } else if (m.op === 'read') {
+          var f = LIB && LIB.byHandle[m.handle];
+          if (!f) ch.port2.postMessage({ id: m.id, ok: false, error: 'Unknown handle (link a library first).' });
+          else f.arrayBuffer().then(function (buf) {
+            ch.port2.postMessage({ id: m.id, ok: true, value: buf }, [buf]);
+          }).catch(function (e) {
+            ch.port2.postMessage({ id: m.id, ok: false, error: e.message });
+          });
+        } else if (m.op === 'store') {
+          var saved = loadSaved();
+          saved[m.key] = m.value;
+          persistSaved(saved);
+          ch.port2.postMessage({ id: m.id, ok: true, value: null });
+          say('Host: stored "' + m.key + '" (scoped-storage simulation).');
+        } else if (m.kind === 'back') {
+          say('Host: guest asked to go back to library (ignored in dev harness).');
+        } else {
+          say('Host: unhandled guest message: ' + JSON.stringify(m).slice(0, 200));
+        }
+      };
+      ch.port2.start();
+      win.postMessage(
+        { kind: 'ironfield:init', version: 1, data: dataBuf, saved: loadSaved(),
+          capabilities: { collectionMemory: true, linkedCollection: !!LIB }, game: { id: 'ironfield-n5', title: 'Infinity N5', version: '1.1.0' } },
+        '*',
+        [ch.port1]
+      );
+      guestReady = true;
+      say('Guest started at ' + started + ' with the ironfield:init handshake. ' +
+          'This is the UNSIGNED build in a simulated host — not the real client.');
+    }).catch(function (e) {
+      say('Dev harness failed: ' + e.message +
+          '\nRebuild first: python3 scripts/build.py, and serve over http (not file://).');
+    });
+  }
+
+  var manifestPromise = fetch('game.json').then(function (r) {
+    if (!r.ok) throw new Error('game.json HTTP ' + r.status);
+    return r.json();
+  });
+
+  frame.addEventListener('load', function () {
+    manifestPromise.then(startGuest).catch(function (e) {
+      say('Dev harness failed: ' + e.message);
+    });
+  });
+
+  document.getElementById('clear-saved').addEventListener('click', function () {
+    localStorage.removeItem(SAVED_KEY);
+    say('Saved table state cleared. Reload the guest to start fresh.');
+  });
+  document.getElementById('reload-guest').addEventListener('click', function () {
+    frame.contentWindow.location.reload();
+  });
+})();
+</script>
+</body>
+</html>

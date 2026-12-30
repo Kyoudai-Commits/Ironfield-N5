@@ -32,6 +32,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_PART = 5_242_880
+# Docs campaign compiler: "bundles the entry and its dependencies into at most eight 4 MiB parts"
+# (https://playironfield.com/docs.html#campaigns). The client enforces 5 MiB; exceeding the
+# documented 4 MiB spec is flagged as a warning so a future SDK build splits parts correctly.
+MAX_PART_SPEC = 4_194_304
 problems = []
 warnings = []
 
@@ -87,7 +91,10 @@ def main():
             fail(f"parts[{i}].sha256: not lowercase sha256 hex")
         if not (isinstance(p.get("bytes"), int) and 1 <= p["bytes"] <= MAX_PART):
             fail(f"parts[{i}].bytes: {p.get('bytes')!r} outside 1..{MAX_PART}")
+        if isinstance(p.get("bytes"), int) and p["bytes"] > MAX_PART_SPEC:
+            warn(f"parts[{i}].bytes: {p['bytes']} exceeds the documented 4 MiB campaign-part limit ({MAX_PART_SPEC}); client max is 5 MiB, a spec-conformant build would split")
     approval = d.get("approval", "")
+    approval_is_placeholder = False
     if not re.fullmatch(r"[A-Za-z0-9+/]{86}==", approval or ""):
         fail("approval: fails client shape /^[A-Za-z0-9+/]{86}==$/")
     else:
@@ -96,6 +103,7 @@ def main():
             if base64.b64encode(decoded).decode() != approval or len(decoded) != 64:
                 fail("approval: base64 round-trip/length check failed")
             elif decoded == b"\x00" * 64:
+                approval_is_placeholder = True
                 warn("approval is 64 ZERO BYTES (placeholder): descriptor-shape valid but "
                      "UNSIGNED — client will stop with 'needs release review' / "
                      "'Unverified extension' until Ironfield signs these exact parts")
@@ -168,8 +176,13 @@ def main():
             print(f"FAIL: {p}")
         print("❌ extension package FAILS client-mirrored structural validation")
         return 1
-    print("✅ descriptor + payload pass client-mirrored structural validation "
-          "(signature: see WARNING — unsigned placeholder is NOT a pass)")
+    if approval_is_placeholder:
+        print("✅ descriptor + payload pass client-mirrored structural validation "
+              "(signature: see WARNING — unsigned placeholder is NOT a pass)")
+    else:
+        print("✅ descriptor + payload pass client-mirrored structural validation "
+              "(approval present and shape-valid; signature itself is verified "
+              "by the Ironfield client against its release key)")
     return 0
 
 

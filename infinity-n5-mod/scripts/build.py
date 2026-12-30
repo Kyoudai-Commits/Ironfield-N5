@@ -23,26 +23,41 @@ Payload (client fn Zk + ha):
   Hence: >=2 parts, script chunks first, exactly one data part last
   (<=5 MiB — embed larger data in the script text instead).
 
-Guest script built here = src/controller/state-bridge.js (export
-prefixes stripped) + src/guest/entry.js. Rules-dependent controller
-methods (index.js/action-handlers.js, ESM) are not part of the guest
-script; the guest uses the port protocol (store/records/…) directly.
-When src/rules/** and data/** are supplied, extend the script bundle
-with a bundler step and put aggregated data JSON in the data part.
+Guest script built here = rules bundle (scripts/bundle_rules.mjs
+ESM->classic transform of src/rules/**, window.N5Rules) +
+src/controller/state-bridge.js (export prefixes stripped) +
+src/guest/rules-adapter.js (guest<->rules seam) + src/guest/entry.js.
+Rules-dependent controller methods (index.js/action-handlers.js, ESM)
+stay host-side only; the guest uses the port protocol (store/…)
+directly, and adjudicates move/attack through window.N5Rules when the
+bundle loaded. Aggregated data JSON goes in the data part, including a
+slim army-catalog bundle (scripts/build_catalogs.py) so official army
+codes from the Infinity Army builder can be imported in the guest.
 
 Also writes Ironfield-N5.ironfield (IFP1 single-file container:
 b"IFP1" + uint32le index len + JSON [[path,size,sha256],...] +
 concatenated bytes) mirroring Table40.ironfield structure.
 
-APPROVAL below is 64 zero bytes (shape-valid, signature-invalid):
-an explicit placeholder. Only Ironfield release review can sign.
+APPROVAL below defaults to 64 zero bytes (shape-valid,
+signature-invalid): an explicit placeholder, which the client
+reports as "Unverified extension". Only Ironfield release review
+can sign (Ed25519 by Ironfield's release key over the manifest
+without `approval`, part hashes included). Once Ironfield issues a
+signature for an unchanged build, inject it without touching the
+parts:  IRONFIELD_APPROVAL=<issued base64 signature> python3 scripts/build.py
+Any later part change invalidates that signature — rebuilds are
+deterministic, so the same sources reproduce the signed parts.
 """
 import base64
 import gzip
 import hashlib
 import json
+import os
 import re
+import shutil
 import struct
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +70,28 @@ MAX_PART = 5_242_880
 PLACEHOLDER_APPROVAL = base64.b64encode(b"\x00" * 64).decode()
 
 
+def approval_value():
+    """Issued Ironfield signature from the environment, or placeholder.
+
+    The signature is meant to be distributed inside the package (it is
+    not a credential); this only changes the descriptor field, never
+    the parts. Shape is validated here; signature validity itself is
+    checked by the Ironfield client against its release key.
+    """
+    issued = os.environ.get("IRONFIELD_APPROVAL", "").strip()
+    if not issued:
+        return PLACEHOLDER_APPROVAL
+    if not re.fullmatch(r"[A-Za-z0-9+/]{86}==", issued):
+        raise SystemExit("IRONFIELD_APPROVAL fails client shape ^[A-Za-z0-9+/]{86}==$")
+    try:
+        decoded = base64.b64decode(issued, validate=True)
+    except Exception as e:
+        raise SystemExit(f"IRONFIELD_APPROVAL is not valid base64: {e}")
+    if len(decoded) != 64 or base64.b64encode(decoded).decode() != issued:
+        raise SystemExit("IRONFIELD_APPROVAL must decode to exactly 64 bytes")
+    return issued
+
+
 def strip_exports(js_text):
     out = []
     for line in js_text.splitlines():
@@ -64,13 +101,31 @@ def strip_exports(js_text):
     return "\n".join(out)
 
 
+def build_rules_bundle():
+    """ESM->classic transform of src/rules/** into build/n5-rules.js."""
+    node = shutil.which("node")
+    if not node:
+        raise SystemExit("node not found on PATH — needed to bundle src/rules (scripts/bundle_rules.mjs)")
+    proc = subprocess.run(
+        [node, str(ROOT / "scripts" / "bundle_rules.mjs")],
+        capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise SystemExit(f"rules bundler failed:\n{proc.stdout}{proc.stderr}")
+    bundle = (ROOT / "build" / "n5-rules.js").read_text(encoding="utf-8")
+    print(f"rules bundle: {proc.stdout.strip()}")
+    return bundle
+
+
 def build_script_text():
+    bundle = build_rules_bundle()
     bridge = (ROOT / "src/controller/state-bridge.js").read_text(encoding="utf-8")
+    adapter = (ROOT / "src/guest/rules-adapter.js").read_text(encoding="utf-8")
     entry = (ROOT / "src/guest/entry.js").read_text(encoding="utf-8")
     script = (
         "// Ironfield N5 guest script (built by scripts/build.py).\n"
-        "// bundle: state-bridge (exports stripped) + guest/entry\n"
-        + strip_exports(bridge) + "\n;\n" + entry
+        "// bundle: rules (window.N5Rules) + state-bridge (exports stripped)"
+        " + rules-adapter + guest/entry\n"
+        + bundle + "\n;\n" + strip_exports(bridge) + "\n;\n" + adapter + "\n;\n" + entry
     )
     if "</script" in script.lower():
         raise SystemExit("guest script contains '</script' — client would reject packaging")
@@ -81,12 +136,26 @@ def build_script_text():
     return script.encode("utf-8")
 
 
+def build_army_catalogs():
+    """Slim official-Army catalog bundle (build/army-catalogs.json)."""
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "build_catalogs.py")],
+        capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise SystemExit(f"army catalog builder failed:\n{proc.stdout}{proc.stderr}")
+    print(f"army catalogs: {proc.stdout.strip()}")
+    return json.loads((ROOT / "build" / "army-catalogs.json").read_text(encoding="utf-8"))
+
+
 def build_data_part():
     data_dir = ROOT / "data"
     files = {}
     if data_dir.is_dir():
         for path in sorted(data_dir.rglob("*.json")):
             files[path.relative_to(ROOT).as_posix()] = json.loads(path.read_text(encoding="utf-8"))
+    # Official army catalogs, slimmed (no logos); guest registers the
+    # needed faction on army-code import instead of fetching files.
+    files["data/army-catalogs.json"] = build_army_catalogs()
     rules_present = (ROOT / "src/rules").is_dir()
     payload = {
         "format": "ironfield-n5-data/1",
@@ -147,7 +216,7 @@ def main():
         },
         "saveVersion": 1,
         "parts": parts,
-        "approval": PLACEHOLDER_APPROVAL,
+        "approval": approval_value(),
     }
     manifest_bytes = json.dumps(manifest, separators=(",", ":"), ensure_ascii=False).encode()
     GAME_JSON.write_bytes(manifest_bytes)
@@ -168,7 +237,9 @@ def main():
     print(f"parts: {len(parts)} (client range 2..8)")
     for p in parts:
         print(f"  assets/{p['sha256']}.bin ({p['bytes']} bytes)")
-    print(f"manifest: game.json ({len(manifest_bytes)} bytes), approval=64 zero bytes PLACEHOLDER (unsigned)")
+    print(f"manifest: game.json ({len(manifest_bytes)} bytes), approval=" +
+          ("64 zero bytes PLACEHOLDER (unsigned)" if manifest["approval"] == PLACEHOLDER_APPROVAL
+           else "issued signature injected via IRONFIELD_APPROVAL"))
     print(f"container: Ironfield-N5.ironfield ({CONTAINER.stat().st_size} bytes)")
 
 

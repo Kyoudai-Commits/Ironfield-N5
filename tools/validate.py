@@ -6,15 +6,20 @@ Every rule below is a number/enum/range taken verbatim from the official schema:
   - https://playironfield.com/schema/1/object.schema.json  (chunk 0)
   - https://playironfield.com/schema/1/README.md           (budget: 262144 bytes / 100 pieces / 600 parts / max sideIn 240)
 Each check names its source. Fails hard with a list of every violation.
+Warnings mirror the official docs diagnostics (https://playironfield.com/docs.html#diagnostics):
+SIZE (spare capacity <=10%), PLACEMENT (overlapping bases), COPY_CAPACITY (objects budget).
 """
-import json, re, sys
+import json, math, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "game.json"
 problems = []
+warnings = []
 
 def fail(msg): problems.append(msg)
+
+def warn(msg): warnings.append(msg)
 
 def enum_ok(v, allowed, field, src):
     if v not in allowed:
@@ -52,6 +57,7 @@ except Exception as e:
 BYTES = GAME.stat().st_size
 print(f"manifest: {BYTES} bytes (budget 262144)")
 if BYTES > 262144: fail(f"manifest size {BYTES} > 262144 bytes")
+elif BYTES > 262144 * 0.9: warn(f"SIZE: manifest {BYTES} bytes leaves <=10% spare capacity (budget 262144)")
 
 # ---------- root ----------
 required(d, ["format","id","title","version","author","licence","table","pieces","objective"], "game.json", "manifest schema root required")
@@ -93,6 +99,11 @@ for i, p in enumerate(pieces):
     range_ok(p["diameterIn"], 0.1, 240, f"{f}.diameterIn", "object.schema")
     range_ok(p["xIn"], 0, 240, f"{f}.xIn", "object.schema")
     range_ok(p["yIn"], 0, 240, f"{f}.yIn", "object.schema")
+    if isinstance(p.get("diameterIn"), (int, float)) and isinstance(p.get("xIn"), (int, float)) and isinstance(p.get("yIn"), (int, float)) \
+       and isinstance(t.get("widthIn"), (int, float)) and isinstance(t.get("depthIn"), (int, float)):
+        _r = p["diameterIn"] / 2
+        if p["xIn"] - _r < 0 or p["xIn"] + _r > t["widthIn"] or p["yIn"] - _r < 0 or p["yIn"] + _r > t["depthIn"]:
+            fail(f"{f}: base (centre +/- diameterIn/2) starts outside the table (docs: boundary error)")
     if "facing" in p: range_ok(p["facing"], 0, 360, f"{f}.facing", "object.schema")
     if "colour" in p: pattern_ok(p["colour"], r"^#[0-9a-fA-F]{6}$", f"{f}.colour", "object.schema")
     if "physics" in p:
@@ -130,6 +141,13 @@ for i, p in enumerate(pieces):
         if "modelScale" in rg: range_ok(rg["modelScale"], 0.01, 30, f"{f}.rigid.modelScale", "object.schema")
 
 if total_parts > 600: fail(f"total parts {total_parts} > 600")
+# PLACEMENT warnings: overlapping bases (bounding circles) — official checker flags these
+for _i, _a in enumerate(pieces):
+    if not all(isinstance(_a.get(k), (int, float)) for k in ("xIn", "yIn", "diameterIn")): continue
+    for _b in pieces[_i+1:]:
+        if not all(isinstance(_b.get(k), (int, float)) for k in ("xIn", "yIn", "diameterIn")): continue
+        if math.hypot(_a["xIn"] - _b["xIn"], _a["yIn"] - _b["yIn"]) < (_a["diameterIn"] + _b["diameterIn"]) / 2 - 1e-9:
+            warn(f"PLACEMENT: bases of {_a['id']!r} and {_b['id']!r} overlap")
 
 # ---------- modules ----------
 mod = d.get("modules", {})
@@ -201,6 +219,11 @@ if "army" in mod:
     required(mod["army"], ["budget","enforce"], "modules.army", "manifest schema")
     range_ok(mod["army"]["budget"], 1, 100000, "modules.army.budget", "manifest schema")
     enum_ok(str(mod["army"]["enforce"]).lower(), {"true","false"}, "modules.army.enforce", "manifest schema")
+if "models" in mod:
+    required(mod["models"], ["match","scale"], "modules.models", "manifest schema")
+    no_extra(mod["models"], {"match","scale"}, "modules.models", "manifest schema")
+    enum_ok(str(mod["models"]["match"]).lower(), {"true","false"}, "modules.models.match", "manifest schema")
+    range_ok(mod["models"]["scale"], 0.1, 12, "modules.models.scale", "manifest schema")
 
 # ---------- design ----------
 if "design" in d:
@@ -240,6 +263,21 @@ if "tableDisplays" in d:
             range_ok(td["xIn"], 0, 500, f"{tf}.xIn", "manifest schema")
             range_ok(td["yIn"], 0, 500, f"{tf}.yIn", "manifest schema")
             range_ok(td["widthIn"], 0.5, 240, f"{tf}.widthIn", "manifest schema")
+            # Client EI(): xIn/yIn are the display CENTRE; half-height is
+            # (width/2)*0.4. The named display must sit fully inside a
+            # module table ("Keep the named display fully inside...").
+            try:
+                _half = td["widthIn"] / 2
+                _hh = _half * 0.4
+                if (not d.get("modules") or td["xIn"] < _half - 1e-6
+                        or td["xIn"] + _half > d["table"]["widthIn"] + 1e-6
+                        or td["yIn"] < _hh - 1e-6
+                        or td["yIn"] + _hh > d["table"]["depthIn"] + 1e-6):
+                    fail(f"{tf}: display extends outside module table "
+                         f"(centre {td['xIn']},{td['yIn']} w={td['widthIn']} on "
+                         f"{d['table']['widthIn']}x{d['table']['depthIn']})")
+            except (KeyError, TypeError, ValueError):
+                pass  # field errors already reported by the checks above
 
 
 # ---------- hub ----------
@@ -251,6 +289,8 @@ if "hub" in d:
     if not isinstance(hub["menu"], list) or not (1 <= len(hub["menu"]) <= 30): fail("hub.menu: expected 1-30 items")
     else:
         for j, m in enumerate(hub["menu"]): pattern_ok(m, r"^[a-z0-9][a-z0-9-]*$", f"hub.menu[{j}]", "manifest schema")
+    if isinstance(hub.get("menu"), list) and "collection" in hub["menu"] and "models" not in (d.get("modules") or {}):
+        fail("hub.menu: 'collection' needs modules.models (Model library) — client EI rejects it otherwise")
     if not isinstance(hub["sidebar"], list) or not (0 <= len(hub["sidebar"]) <= 48): fail("hub.sidebar: expected 0-48 items")
     else:
         for j, s in enumerate(hub["sidebar"]): pattern_ok(s, r"^[a-z0-9][a-z0-9-]*$", f"hub.sidebar[{j}]", "manifest schema")
@@ -291,10 +331,19 @@ if "engine" in d:
     pattern_ok(eng["minimumVersion"], r"^(0|[1-9][0-9]{0,8})[.](0|[1-9][0-9]{0,8})[.](0|[1-9][0-9]{0,8})(-(alpha|beta|rc)[.](0|[1-9][0-9]{0,8}))?$", "engine.minimumVersion", "manifest schema")
     range_ok(eng["apiVersion"], 1, 65535, "engine.apiVersion", "manifest schema")
 
+# ---------- COPY_CAPACITY (docs: reserve slots for new objects on a 100-object table) ----------
+_objs = mod.get("objects") if isinstance(mod, dict) else None
+if isinstance(_objs, dict) and isinstance(_objs.get("copies"), int):
+    if len(pieces) + _objs["copies"] > 100:
+        warn(f"COPY_CAPACITY: {len(pieces)} pieces + objects.copies={_objs['copies']} exceeds the 100-object budget")
+
 # ---------- report ----------
 print(f"pieces: {len(pieces)} (limit 400) · parts: {total_parts} (limit 600) · bytes: {BYTES} (limit 262144)")
 if problems:
     print(f"\n❌ {len(problems)} problem(s) found:")
     for p in problems: print("  -", p)
     sys.exit(1)
+if warnings:
+    print(f"\n⚠️ {len(warnings)} warning(s) (non-blocking, like the official checker):")
+    for w in warnings: print("  -", w)
 print("\n✅ game.json passes every constraint checked against the official schema")
