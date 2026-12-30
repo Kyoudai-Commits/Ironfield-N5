@@ -79,6 +79,33 @@ Blender/MeshLab). Models are auto-fitted to the piece's base size. Choices are
 saved per exact game file, so if the table is updated you re-match once.
 Only use/share model files you have the rights to.
 
+### Using TTS models
+
+Tabletop Simulator mods store miniatures two ways (audited in the saves in
+this repo): the *Infinity the Game — Models* pack (Workshop 2987737442) uses
+plain custom-model OBJ meshes, while the French community pack (3809626901)
+uses Unity assetbundles. Either way:
+
+1. Subscribe/load the mod once in TTS so the files download to your PC
+   (search for `.obj` under `Documents\My Games\Tabletop Simulator\Mods\Workshop`
+   and `Steam\steamapps\workshop\content\286884\<mod-id>`).
+2. Assetbundle packs: export the meshes to OBJ first (AssetStudio, free) —
+   keep the export filenames.
+3. Pick your 16 and rename/stage them to `Blue1.obj` … `Red8.obj` with the
+   helper in this repo (no assets included, works on your local files only):
+
+   ```
+   python3 tools/tts_models.py list --save TS_Save_12525.json --bag "Yu Jing"
+   python3 tools/tts_models.py stage --save TS_Save_12525.json --objs <your-obj-folder> --mapping map.json --out staged-models
+   python3 tools/tts_models.py check staged-models
+   ```
+
+   `map.json` looks like `{"Blue1": "<nickname or filename>", …}`. If a file
+   exceeds 3,000 triangles, simplify it (Blender Decimate) until `check` passes.
+4. In Ironfield: **Local collection → Choose folder** → your staged folder →
+   **Save choices**. Models render single-colour (OBJ textures don't transfer
+   in this importer). Unofficial models stay on your PC — don't redistribute them.
+
 ## Native vs manually adjudicated
 
 **Automated by Ironfield (in-game):** camera/view, lobby seats, replay/undo, score

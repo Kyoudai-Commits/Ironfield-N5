@@ -496,3 +496,21 @@ extension descriptor; `tt`/`ha`/`Zk` remain signature-gated).
   render single-colour (no textures/materials in `Qa`); painted/textured
   miniatures require coloured-part `.object.json` models or the signed
   extension's textured collection path (not implemented in our guest).
+
+## 2026-12-29 — TTS unofficial models route (helper script, no assets)
+
+- Audited the supplied saves: `TS_Save_12525` (Models pack 2987737442) stores
+  miniatures as `Custom_Model` with Steam-hosted mesh URLs (files named by
+  URL token in the TTS cache; several nicknames may share one token/sculpt);
+  `TS_Save_12528` (French community pack 3809626901) stores miniatures as
+  `Custom_Assetbundle` (Unity assetbundles — export to OBJ first, e.g.
+  AssetStudio). No meshes/URLs are reproduced or redistributed in this repo.
+- Added `tools/tts_models.py` (stdlib only): `list` (bags + nicknames +
+  tokens from a local TTS save), `check` (mirrors client `Qa` limits:
+  ≤2 MB, ≤12,000 verts, ≤3,000 tris), `stage` (copy chosen OBJs to
+  `Blue1.obj`…`Red8.obj` slot names for Local-collection auto-match).
+  Tested on both real saves (listing) and synthetic OBJs (stage/check,
+  oversized file correctly rejected). Test files lived in /tmp, not the repo.
+- Workflow for the user (own PC only): load mod in TTS once → locate/export
+  OBJs → stage 16 → Ironfield Local collection → Choose folder → Save choices.
+  Rendering remains single-colour (no textures via community importer).
