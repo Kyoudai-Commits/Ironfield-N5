@@ -101,7 +101,18 @@ zones Off/Normal/+4/+8 in, grid, midline, quadrants, terrain toggle,
 Day/Night/Off backdrop, 180° turn — overlays drawn in both 2D and 3D),
 a hex quick-menu (HELP/MAPS/MODELS/REFERENCE/TERRAIN), and popups for
 the Booty and MetaChemistry D20 charts (transcribed from the N5 V5.3
-PDF) plus a Speedball summary. Files
+PDF) plus a Speedball summary. A Tools row mirrors the rest of the
+TTS table's physical systems, measured from the user's
+`Infinity-The-Game-N5` save: a state-token tray (the Positive
+States and Wounds & Negative Effects bags — Targeted, Stunned,
+Suppression Fire, Nanoscreen, Holomask, Hidden Deployment, …) with a
+States Phase button, a measure tool, placeable template/teardrop
+pieces that list the troopers they cover, objective/console/HVT/
+mine/hidden markers with claim and +1 OP scoring, free terrain
+rectangles that feed the rules engine's LoF/movement checks, a Map
+Saver for named layouts, per-player chess clocks and Command
+Tokens in the HUD, D20 pools, and an ITS scenario picker (from the
+bundled `data/scenarios.json`). Files
 never leave the device — the host asks permission and transfers buffers
 (`read`) only. The root community table's built-in Local collection
 (see repo-root README) remains the works-today path until Ironfield

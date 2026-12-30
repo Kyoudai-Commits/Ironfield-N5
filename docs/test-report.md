@@ -735,3 +735,48 @@ Findings:
 PR #5 remains OPEN (main game.json still v1.0.0); merging it brings
 v1.4.0 + all guest work to main. The zip is already on main and
 does not conflict with the PR.
+
+## 2026-12-29 — TTS table-systems parity pass (user: mod lacks Infinity the Game features)
+
+User pointed out the guest had a fraction of the features of their
+TTS mod. Full inventory of `Infinity-The-Game-N5.json` (134 objects,
+125 script-bearing, ~371 KB Lua): token bags (Positive States 21,
+Wounds/Negative Effects 11, Orders 9, Scenario Markers, Deployables
+20, HVTs 28), template/teardrop bags, mats/buildings/scatter bags,
+Map Saver script object, Chess Clock (26 KB script), Multi-Purpose
+Sheet counters, Private Info Cards, Stage spawn helper, 49 faction
+dice, FogOfWarTriggers.
+
+Guest additions mirroring those systems:
+- State-token tray on the selected unit (32 token defs grouped
+  Negative/Positive/Markers, notes from `data/states.json`), persisted
+  per unit and normalised on load; States Phase button clears
+  Stunned/Unloaded; tokens show on counters and in tooltips.
+- Tools row: Move / Measure (click two points, inch readout) /
+  Place (5 template sizes incl. both teardrops with covered-trooper
+  listing, objectives/consoles/antennas/gates/datapacks, HVTs,
+  mines/deployables, hidden/CAMO/decoy/holoecho markers with
+  owner claim, reveal toggle and +1 OP scoring) / free terrain
+  rectangles (building/cover/wall, editable height) merged into the
+  terrain passed to the rules engine for movement and shooting.
+  Pieces render in 2D and 3D; placement is 2D (3D shows them).
+- Map Saver: named layout snapshots (map, units, markers, terrain,
+  score, round, scenario) stored in scoped storage, load/delete.
+- HUD: per-player 20-minute chess clocks (run follows the active
+  side across End Turn, +5m buttons, expiry log), Command Token
+  counters, D20 pools (1/3/5), ITS scenario picker from the bundled
+  `data/scenarios.json` (19 Resilience Operations + Annihilation),
+  and a States & Tokens reference tab.
+
+Not ported (honest gaps): Fog of War triggers (needs per-player
+views; the guest is one screen), the Stage drag-spawn helper and
+Multi-Purpose Sheet (superseded by Models & armies + score/clock
+counters), physical dice physics (pools substitute), and the TTS
+mods' 3D asset libraries (bound local OBJs remain the model path).
+
+Verification: `node --check` OK; build guest 885,192 B, data
+unchanged 1,580,632 B; validator PASS (unsigned warning only);
+tests 40/40 (new `tests/table-features.test.mjs`, 9 tests: token
+catalogue/toggling, marker defs, circle/teardrop coverage geometry,
+measure/clock helpers, scenario fallback, default tools state).
+Harness HTTP 200. Still unsigned (Ironfield approval pending).

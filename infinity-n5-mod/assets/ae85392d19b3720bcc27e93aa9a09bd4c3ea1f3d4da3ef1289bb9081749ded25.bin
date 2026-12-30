@@ -14485,7 +14485,7 @@ class GameStateBridge {
       irregularTroop: false, impetuous: false, regularOrderCount: 0, lieutenantOrderCount: 0,
       modelBinding: null,
       states: { prone: false, camo: false, unconscious: false, dead: false },
-      effects: [], traits: {},
+      effects: [], tokens: [], traits: {},
     };
   }
   function defaultState() {
@@ -14502,6 +14502,10 @@ class GameStateBridge {
       mapControls: { dz: 'off', grid: false, midline: false, quadrants: false, terrain: true, bg: 'night' },
       units: units,
       selectedId: units[0] ? units[0].id : null,
+      markers: [], customTerrain: [], scenarioId: '',
+      commandTokens: { '1': 1, '2': 1 },
+      clock: { p1: 1200, p2: 1200, running: 0 },
+      saves: {}, measure: null, lastD20: [],
       lastDice: [],
       log: ['Table ready. Click a token to select it, then click the board to move it.'],
     };
@@ -14594,6 +14598,8 @@ class GameStateBridge {
       var st = u.states || {};
       base.states = { prone: !!st.prone, camo: !!st.camo,
                       unconscious: !!st.unconscious, dead: !!st.dead };
+      base.tokens = Array.isArray(u.tokens)
+        ? u.tokens.map(String).filter(function (t) { return tokenDef(t); }).slice(0, 24) : [];
       base.effects = Array.isArray(u.effects) ? u.effects.map(String).filter(Boolean).slice(0, 16) : [];
       base.traits = (u.traits && typeof u.traits === 'object' && !Array.isArray(u.traits)) ? u.traits : {};
       // Rules health ladder: 0 hp = Unconscious, -1 hp = Dead. Manual
@@ -14605,6 +14611,44 @@ class GameStateBridge {
     s.selectedId = s.units.some(function (u) { return u.id === s.selectedId; })
       ? s.selectedId : s.units[0].id;
     s.lastDice = Array.isArray(s.lastDice) ? s.lastDice : [];
+    var mkDefIds = {};
+    MARKER_DEFS.forEach(function (d) { mkDefIds[d.kind] = true; });
+    s.markers = (Array.isArray(s.markers) ? s.markers : []).filter(function (m) {
+      return m && mkDefIds[m.kind] && isFinite(Number(m.x)) && isFinite(Number(m.y));
+    }).map(function (m) {
+      var d = markerDef(m.kind);
+      return { id: String(m.id || nextMarkerId()), kind: m.kind, label: d.label,
+        x: r1(clamp(num(m.x, 24), 0, 48)), y: r1(clamp(num(m.y, 24), 0, 48)),
+        r: num(m.r, d.r || 0), len: num(m.len, d.len || 0),
+        angle: num(m.angle, 90), owner: [0, 1, 2].indexOf(m.owner) >= 0 ? m.owner : 0,
+        revealed: !!m.revealed };
+    }).slice(0, 80);
+    s.customTerrain = (Array.isArray(s.customTerrain) ? s.customTerrain : []).filter(function (t) {
+      return t && ['building', 'cover', 'wall'].indexOf(t.kind) >= 0 &&
+        isFinite(Number(t.x)) && isFinite(Number(t.y)) &&
+        Number(t.w) > 0 && Number(t.h) > 0;
+    }).map(function (t) {
+      return { id: String(t.id || nextMarkerId()), kind: t.kind,
+        x: r1(num(t.x, 24)), y: r1(num(t.y, 24)),
+        w: r1(clamp(num(t.w, 4), 0.5, 48)), h: r1(clamp(num(t.h, 4), 0.5, 48)),
+        height: r1(clamp(num(t.height, 4), 0.5, 12)) };
+    }).slice(0, 60);
+    s.scenarioId = (s.scenarioId && getScenarios().some(function (x) { return x.id === s.scenarioId; }))
+      ? s.scenarioId : '';
+    var ct = (s.commandTokens && typeof s.commandTokens === 'object') ? s.commandTokens : {};
+    s.commandTokens = { '1': clamp(Math.round(num(ct['1'], 1)), 0, 3),
+                        '2': clamp(Math.round(num(ct['2'], 1)), 0, 3) };
+    var ck = (s.clock && typeof s.clock === 'object') ? s.clock : {};
+    s.clock = { p1: clamp(Math.round(num(ck.p1, 1200)), 0, 4 * 3600),
+                p2: clamp(Math.round(num(ck.p2, 1200)), 0, 4 * 3600),
+                running: ck.running === 2 ? 2 : (ck.running === 1 ? 1 : 0) };
+    s.saves = (s.saves && typeof s.saves === 'object' && !Array.isArray(s.saves)) ? s.saves : {};
+    s.measure = (s.measure && isFinite(Number(s.measure.x1)) && isFinite(Number(s.measure.y1)) &&
+      isFinite(Number(s.measure.x2)) && isFinite(Number(s.measure.y2)))
+      ? { x1: num(s.measure.x1, 0), y1: num(s.measure.y1, 0),
+          x2: num(s.measure.x2, 0), y2: num(s.measure.y2, 0) } : null;
+    s.lastD20 = Array.isArray(s.lastD20) ? s.lastD20.map(function (v) {
+      return clamp(Math.round(num(v, 0)), 1, 20); }).slice(0, 5) : [];
     s.log = Array.isArray(s.log) ? s.log.slice(0, 30) : [];
     s.mapControls = (s.mapControls && typeof s.mapControls === 'object') ? s.mapControls : mcDefaults();
     var mcIn = s.mapControls;
@@ -14684,6 +14728,10 @@ class GameStateBridge {
   // hex quick-menu, and Booty / MetaChemistry / Speedball reference popups.
   // Booty & MetaChemistry charts transcribed from N5 V5.3 Official Rules
   // PDF in the repo root (Booty Chart p.87, MetaChemistry Chart p.102).
+  var tool = 'move'; // 'move' | 'measure' | 'place' | 'terrain'
+  var measureA = null, terrCorner = null;
+  var selectedMarkerId = null, selectedTerrId = null;
+  var clockTimer = null;
   var refPanel = null; // null | 'booty' | 'meta' | 'speedball' | 'help'
   var refRoll = null;  // { die, label } for the open chart
 
@@ -14717,6 +14765,459 @@ class GameStateBridge {
     ['Overkill', 'BS Attack +1 B, or Reload'],
     ['NanoShield', 'automatic protection when picked up'],
   ];
+
+
+  // ---- TTS table systems (token bags, templates, markers, clock) ----
+  // Catalogues mirror the physical pieces in the user's TTS Infinity
+  // save: Positive States / Wounds & Negative Effects / Orders and
+  // Related / Scenario Markers / Deployables / HVT token bags.
+  var TOKEN_DEFS = [
+    { id: 'wound', label: 'Wound', grp: 'neg', note: 'Wound token; SHOCK prevents loss of consciousness from the first wound.' },
+    { id: 'targeted', label: 'Targeted', grp: 'neg', note: 'Targeted State: BS Attacks against this trooper gain +3 MOD.' },
+    { id: 'stunned', label: 'Stunned', grp: 'neg', phase: true, note: 'Stunned State from E/M ammunition; may only Reset. Cleared in the States Phase.' },
+    { id: 'isolated', label: 'Isolated', grp: 'neg', note: 'Isolated State: gains no benefits from friendly-REPEATER/Coordinator effects.' },
+    { id: 'immobilized', label: 'Immobilized', grp: 'neg', note: 'Immobilized-B State on HI/TAG/REM/Vehicle from E/M ammunition.' },
+    { id: 'disconnected', label: 'Disconnected', grp: 'neg', note: 'Disconnected State: G: Servant/REMOTE-linked equipment offline.' },
+    { id: 'possessed', label: 'Possessed', grp: 'neg', note: 'Possessed State (Shasvastii).' },
+    { id: 'sepsitorized', label: 'Sepsitorized', grp: 'neg', note: 'Sepsitorized State (Shasvastii).' },
+    { id: 'unloaded', label: 'Unloaded', grp: 'neg', phase: true, note: 'Unloaded: disposable weapon expended. Cancelled by Reload or in the States Phase.' },
+    { id: 'retreat', label: 'Retreat!', grp: 'neg', note: 'Retreat! State (Loss of Lieutenant); Courage ignores Retreat!.' },
+    { id: 'suppression-fire', label: 'Suppression Fire', grp: 'pos', note: 'Suppression Fire State: +3 BS, -3 to be hit; cancelled on moving or joining a Fireteam.' },
+    { id: 'nanoscreen', label: 'Nanoscreen', grp: 'pos', note: 'Nanoscreen: ARM +3 against BS Attacks with the BS Weapon label.' },
+    { id: 'tinbot', label: 'Tinbot', grp: 'pos', note: 'TinBot device active.' },
+    { id: 'symbiomate', label: 'SymbioMate', grp: 'pos', note: 'SymbioMate grants Immunity (ARM/BTS as applicable) until destroyed.' },
+    { id: 'symbiobomb', label: 'SymbioBomb', grp: 'pos', note: 'SymbioBomb armed.' },
+    { id: 'seed-embryo', label: 'Seed-Embryo', grp: 'pos', note: 'Seed-Embryo token (Shasvastii).' },
+    { id: 'transmuted', label: 'Transmuted', grp: 'pos', note: 'Transmuted State.' },
+    { id: 'regenerate', label: 'Regenerate', grp: 'pos', note: 'Regeneration available (States Phase roll, PH-3).' },
+    { id: 'power-up', label: 'Power-Up', grp: 'pos', note: 'Power-Up State (e.g. after reboot).' },
+    { id: 'nwi', label: 'No Wound Incapacitation', grp: 'pos', note: 'NWI token: 0 HP does not cause Unconscious.' },
+    { id: 'dogged', label: 'Dogged', grp: 'pos', note: 'Dogged token replaces Unconscious until the end of your turn.' },
+    { id: 'berserk', label: 'Berserk', grp: 'pos', note: 'Berserk State: must declare Berserk or Idle in a Fireteam Order.' },
+    { id: 'holomask', label: 'Holomask', grp: 'mark', note: 'Holomask marker (Deployment skill): counts as the declared trooper profile.' },
+    { id: 'holoecho', label: 'Holoecho', grp: 'mark', note: 'Holoecho marker: fake target, null state for ZO domination.' },
+    { id: 'decoy', label: 'Decoy', grp: 'mark', note: 'Decoy State: static replica deployed to deceive.' },
+    { id: 'impersonation', label: 'Impersonation', grp: 'mark', note: 'IMP marker: disguised as another trooper (WIP-3 Discover).' },
+    { id: 'chain-of-command', label: 'Chain of Command', grp: 'mark', note: 'Chain of Command marker.' },
+    { id: 'lt-token', label: 'Lieutenant Token', grp: 'mark', note: 'Lieutenant token (hidden identity until revealed).' },
+    { id: 'hidden-deployment', label: 'Hidden Deployment', grp: 'mark', note: 'Hidden Deployment marker: placed face-down, revealed on first use.' },
+    { id: 'airborne', label: 'Airborne Deployment', grp: 'mark', note: 'Airborne Deployment marker: held off-table until arrival roll.' },
+    { id: 'repeater', label: 'Repeater', grp: 'mark', note: 'REPEATER device token.' },
+    { id: 'antenna-token', label: 'Antenna Token', grp: 'mark', note: 'Antenna device token.' },
+  ];
+  var PHASE_CLEAR_TOKENS = ['stunned', 'unloaded'];
+  var MARKER_DEFS = [
+    { kind: 'template-circle', label: 'Circular Template Ø1″', r: 0.5, color: '#f97316' },
+    { kind: 'template-circle2', label: 'Circular Template Ø2″', r: 1.0, color: '#f97316' },
+    { kind: 'template-circle3', label: 'Circular Template Ø3″', r: 1.5, color: '#f97316' },
+    { kind: 'teardrop-small', label: 'Small Teardrop', r: 0.9, len: 3.2, color: '#eab308' },
+    { kind: 'teardrop-large', label: 'Large Teardrop', r: 1.8, len: 6.4, color: '#eab308' },
+    { kind: 'objective', label: 'Objective', color: '#22c55e', objective: true },
+    { kind: 'console', label: 'Console', color: '#22c55e', objective: true },
+    { kind: 'antenna', label: 'Antenna Objective', color: '#22c55e', objective: true },
+    { kind: 'supply-pod', label: 'Supply Pod', color: '#a3e635' },
+    { kind: 'gate-wide', label: 'Wide Gate', color: '#22c55e', objective: true },
+    { kind: 'gate-narrow', label: 'Narrow Gate', color: '#22c55e', objective: true },
+    { kind: 'liaison', label: 'Liaison Officer', color: '#22c55e', objective: true },
+    { kind: 'datapack', label: 'Datapack', color: '#22c55e', objective: true },
+    { kind: 'hvt', label: 'HVT', color: '#f472b6', objective: true },
+    { kind: 'classified', label: 'Classified Objective', color: '#c084fc', objective: true },
+    { kind: 'mine', label: 'Mine', color: '#ef4444', mine: true },
+    { kind: 'shock-mine', label: 'Shock Mine', color: '#ef4444', mine: true },
+    { kind: 'deployable', label: 'Deployable', color: '#fb923c', mine: true },
+    { kind: 'hidden-marker', label: 'Hidden Deployment', color: '#94a3b8', mine: true, hidden: true },
+    { kind: 'camo-marker', label: 'CAMO Marker', color: '#64748b', mine: true, hidden: true },
+    { kind: 'decoy-marker', label: 'Decoy', color: '#64748b', mine: true, hidden: true },
+    { kind: 'holoecho-marker', label: 'Holoecho', color: '#64748b', mine: true, hidden: true },
+    { kind: 'seed-embryo-marker', label: 'Seed-Embryo', color: '#818cf8' },
+    { kind: 'repeater-marker', label: 'REPEATER', color: '#38bdf8' },
+  ];
+  var markerSerial = 0;
+  function nextMarkerId() {
+    markerSerial += 1;
+    return 'm' + markerSerial + '-' + Date.now().toString(36);
+  }
+  function tokenDef(id) {
+    for (var i = 0; i < TOKEN_DEFS.length; i++) if (TOKEN_DEFS[i].id === id) return TOKEN_DEFS[i];
+    return null;
+  }
+  function markerDef(kind) {
+    for (var i = 0; i < MARKER_DEFS.length; i++) if (MARKER_DEFS[i].kind === kind) return MARKER_DEFS[i];
+    return { kind: kind, label: kind, color: '#e2e8f0', r: 0, len: 0 };
+  }
+  function toggleToken(u, id) {
+    if (!u || !tokenDef(id)) return false;
+    u.tokens = Array.isArray(u.tokens) ? u.tokens : [];
+    var i = u.tokens.indexOf(id);
+    if (i >= 0) u.tokens.splice(i, 1); else u.tokens.push(id);
+    return true;
+  }
+  function hasToken(u, id) { return !!u && Array.isArray(u.tokens) && u.tokens.indexOf(id) >= 0; }
+  function statesPhase() {
+    var cleared = 0;
+    (state ? state.units : []).forEach(function (u) {
+      var before = (u.tokens || []).length;
+      u.tokens = (u.tokens || []).filter(function (t) { return PHASE_CLEAR_TOKENS.indexOf(t) < 0; });
+      cleared += before - u.tokens.length;
+    });
+    return cleared;
+  }
+  function getStatesData() { return payloadFiles()['data/states.json'] || null; }
+  function stateNote(id) {
+    var d = getStatesData();
+    var sm = d && d.state_machine && d.state_machine[id];
+    return sm && sm.note ? sm.note : '';
+  }
+  function getScenarios() {
+    var sc = payloadFiles()['data/scenarios.json'];
+    var out = [{ id: '', name: '— none —' }];
+    if (!sc) return out;
+    (sc.resilience_operations || []).forEach(function (x) { out.push({ id: x.id, name: x.name }); });
+    (sc.direct_action || []).forEach(function (x) { out.push({ id: x.id, name: x.name }); });
+    return out;
+  }
+  function scenarioName(id) {
+    var list = getScenarios();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].name;
+    return '';
+  }
+  function allTerrain() {
+    var map = getMap(state.mapId);
+    var base = (map && map.terrain) || [];
+    return base.concat(state.customTerrain || []);
+  }
+  function measureDist(a, b) {
+    if (!a || !b) return 0;
+    return Math.hypot(num(b.x, 0) - num(a.x, 0), num(b.y, 0) - num(a.y, 0));
+  }
+  function unitsInCircle(mk, units) {
+    var out = [];
+    (units || []).forEach(function (u) {
+      var d = Math.hypot(num(u.x, 0) - num(mk.x, 0), num(u.y, 0) - num(mk.y, 0));
+      if (d <= num(mk.r, 0.5) + num(u.s, 2) * 0.25) out.push(u);
+    });
+    return out;
+  }
+  function unitsInTeardrop(mk, units) {
+    var out = [];
+    var rad = (num(mk.angle, 90) * Math.PI) / 180;
+    var dx = Math.cos(rad), dy = Math.sin(rad);
+    var len = num(mk.len, 3.2), r = num(mk.r, 0.9);
+    (units || []).forEach(function (u) {
+      var px = num(u.x, 0) - num(mk.x, 0), py = num(u.y, 0) - num(mk.y, 0);
+      var t = px * dx + py * dy;
+      if (t < 0 || t > len) return;
+      var lat = Math.abs(-px * dy + py * dx);
+      var halfW = r * Math.sqrt(Math.max(0, t / len)) + num(u.s, 2) * 0.25;
+      if (lat <= halfW) out.push(u);
+    });
+    return out;
+  }
+  function unitsInTemplate(mk, units) {
+    if (!mk) return [];
+    if (mk.kind.indexOf('teardrop') === 0) return unitsInTeardrop(mk, units);
+    if (mk.kind.indexOf('template-circle') === 0) return unitsInCircle(mk, units);
+    return [];
+  }
+  function isTemplateKind(kind) {
+    return kind.indexOf('template-circle') === 0 || kind.indexOf('teardrop') === 0;
+  }
+  function fmtClock(sec) {
+    var v = Math.max(0, Math.round(num(sec, 0)));
+    var m = Math.floor(v / 60), s2 = v % 60;
+    return m + ':' + (s2 < 10 ? '0' : '') + s2;
+  }
+  function selectedMarker() {
+    if (!state) return null;
+    for (var i = 0; i < (state.markers || []).length; i++) {
+      if (state.markers[i].id === selectedMarkerId) return state.markers[i];
+    }
+    return null;
+  }
+  function selectedTerr() {
+    if (!state) return null;
+    for (var i = 0; i < (state.customTerrain || []).length; i++) {
+      if (state.customTerrain[i].id === selectedTerrId) return state.customTerrain[i];
+    }
+    return null;
+  }
+  function snapshotLayout() {
+    return JSON.parse(JSON.stringify({
+      mapId: state.mapId, units: state.units, markers: state.markers,
+      customTerrain: state.customTerrain, mapControls: state.mapControls,
+      scenarioId: state.scenarioId, round: state.round, score: state.score,
+    }));
+  }
+  function loadLayout(snap) {
+    var merged = JSON.parse(JSON.stringify(state));
+    for (var k in snap) merged[k] = JSON.parse(JSON.stringify(snap[k]));
+    merged.version = 1;
+    state = normalizeState(merged);
+    selectedMarkerId = null; selectedTerrId = null; measureA = null; terrCorner = null;
+  }
+  function statesPanelBody() {
+    var groups = [['neg', 'Wounds & Negative Effects'], ['pos', 'Positive States'], ['mark', 'Markers (Deployment)']];
+    var html = '<div style="color:#94a3b8;font-size:12px;margin:6px 0">State tokens placed next to the trooper (N5 States module). ' +
+      'Toggle them from the token tray on the selected unit. The States Phase clears Stunned and Unloaded tokens.</div>';
+    groups.forEach(function (g) {
+      html += '<div style="font-weight:700;color:#e2e8f0;margin-top:8px">' + g[1] + '</div>';
+      TOKEN_DEFS.filter(function (d) { return d.grp === g[0]; }).forEach(function (d) {
+        var note = stateNote(d.id) || d.note || '';
+        html += '<div style="font-size:13px;color:#cbd5e1;padding:3px 0;border-bottom:1px solid #1e293b">' +
+          '<strong>' + esc(d.label) + '</strong>' + (d.phase ? ' <span style="color:#facc15">[cleared in States Phase]</span>' : '') +
+          (note ? ' — <span style="color:#94a3b8">' + esc(note) + '</span>' : '') + '</div>';
+      });
+    });
+    return html;
+  }
+  function tokensHtml(sel) {
+    var groups = [['neg', 'Negative'], ['pos', 'Positive'], ['mark', 'Markers']];
+    var out = '<br><span style="color:#94a3b8;font-size:12px">State tokens (TTS token bags):</span>';
+    groups.forEach(function (g) {
+      out += '<div style="margin-top:2px"><span style="color:#64748b;font-size:11px">' + g[1] + ':</span> ' +
+        TOKEN_DEFS.filter(function (d) { return d.grp === g[0]; }).map(function (d) {
+          var on = hasToken(sel, d.id);
+          return '<button type="button" data-action="token:' + d.id + '" title="' + esc(stateNote(d.id) || d.note) +
+            '" style="margin:1px;border:1px solid ' + (on ? '#facc15' : '#475569') + ';border-radius:9999px;padding:1px 7px;font-size:11px;' +
+            (on ? 'background:#713f12;color:#fff;font-weight:700' : 'background:#1e293b;color:#cbd5e1') + '">' +
+            esc(d.label) + (on ? ' ✓' : '') + '</button>';
+        }).join('') + '</div>';
+    });
+    return out;
+  }
+  function clockCmdHtml() {
+    var ck = state.clock || { p1: 1200, p2: 1200, running: 0 };
+    var ct = state.commandTokens || { '1': 1, '2': 1 };
+    var runLabel = ck.running ? 'Pause clocks' : 'Run active clock';
+    return '<div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:#94a3b8;' +
+      'border-top:1px solid #334155;padding-top:6px">' +
+      '<span>⏱ P1 <strong id="n5-clock-1" style="color:#e2e8f0">' + fmtClock(ck.p1) + '</strong></span>' +
+      '<span>P2 <strong id="n5-clock-2" style="color:#e2e8f0">' + fmtClock(ck.p2) + '</strong></span>' +
+      '<button type="button" data-action="clock-run" style="border:1px solid #475569;border-radius:6px;padding:2px 8px;cursor:pointer">' + runLabel + '</button>' +
+      '<button type="button" data-action="clock-add:1:300" title="+5 minutes P1" style="border:1px solid #475569;border-radius:6px;padding:2px 8px;cursor:pointer">P1 +5m</button>' +
+      '<button type="button" data-action="clock-add:2:300" title="+5 minutes P2" style="border:1px solid #475569;border-radius:6px;padding:2px 8px;cursor:pointer">P2 +5m</button>' +
+      '<button type="button" data-action="clock-reset" style="border:1px solid #475569;border-radius:6px;padding:2px 8px;cursor:pointer">Reset 20m</button>' +
+      '<span style="margin-left:8px">Command tokens — P1 <strong style="color:#e2e8f0">' + ct['1'] + '</strong> · P2 <strong style="color:#e2e8f0">' + ct['2'] + '</strong></span>' +
+      '<button type="button" data-action="cmd-dec" title="Spend a Command Token (active player)" style="border:1px solid #475569;border-radius:6px;padding:2px 8px;cursor:pointer">−</button>' +
+      '<button type="button" data-action="cmd-inc" title="Gain a Command Token (active player)" style="border:1px solid #475569;border-radius:6px;padding:2px 8px;cursor:pointer">+</button>' +
+      '<span style="color:#64748b">(± applies to active player)</span></div>';
+  }
+  function ensureClockTimer() {
+    if (clockTimer || !state) return;
+    clockTimer = setInterval(function () {
+      if (!state || !state.clock || !state.clock.running) return;
+      var key = state.clock.running === 2 ? 'p2' : 'p1';
+      if (state.clock[key] > 0) state.clock[key] -= 1;
+      var el = document.getElementById(key === 'p1' ? 'n5-clock-1' : 'n5-clock-2');
+      if (el) el.textContent = fmtClock(state.clock[key]);
+      if (state.clock[key] <= 0) {
+        var side = state.clock.running;
+        state.clock.running = 0;
+        commit('Player ' + side + ' clock ran out.');
+      }
+    }, 1000);
+  }
+  function rollD20(n) {
+    var faces = [];
+    for (var i = 0; i < n; i++) faces.push(1 + Math.floor(Math.random() * 20));
+    state.lastD20 = faces;
+    var best = Math.min.apply(null, faces);
+    commit('Rolled D20 ×' + n + ': ' + faces.join(', ') + ' (lowest ' + best + ').');
+  }
+  function markerInitials(label) {
+    return String(label || '?').split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+  }
+  function markersHtml(bw, bh) {
+    var out = '';
+    (state.markers || []).forEach(function (mk) {
+      var d = markerDef(mk.kind);
+      var isSel = mk.id === selectedMarkerId;
+      var outline = isSel ? 'outline:3px solid #facc15;' : '';
+      var title = d.label + ' at (' + mk.x + ', ' + mk.y + ')' +
+        (mk.owner ? ' · Player ' + mk.owner : ' · unclaimed') +
+        (d.hidden && !mk.revealed ? ' · hidden' : '');
+      if (isTemplateKind(mk.kind)) {
+        var inside = unitsInTemplate(mk, state.units).map(function (u) { return u.name; });
+        title += inside.length ? ' · covers: ' + inside.join(', ') : ' · covers: nobody';
+      }
+      if (mk.kind.indexOf('template-circle') === 0) {
+        var r = num(mk.r, 0.5);
+        out += '<div data-marker="' + esc(mk.id) + '" title="' + esc(title) + '" style="position:absolute;' +
+          'left:' + ((mk.x - r) / bw * 100) + '%;top:' + ((mk.y - r) / bh * 100) + '%;' +
+          'width:' + (2 * r / bw * 100) + '%;height:' + (2 * r / bh * 100) + '%;border-radius:50%;' +
+          'border:2px dashed ' + d.color + ';background:rgba(249,115,22,.16);cursor:pointer;' +
+          outline + 'pointer-events:auto"></div>';
+      } else if (mk.kind.indexOf('teardrop') === 0) {
+        out += '<div data-marker="' + esc(mk.id) + '" title="' + esc(title) + '" style="position:absolute;' +
+          'left:' + (mk.x / bw * 100) + '%;top:' + (mk.y / bh * 100) + '%;width:' + (num(mk.len, 3.2) / bw * 100) +
+          '%;height:' + (2 * num(mk.r, 0.9) / bh * 100) + '%;background:rgba(234,179,8,.28);' +
+          'border:1px dashed #eab308;clip-path:polygon(0 50%,55% 8%,100% 22%,100% 78%,55% 92%);' +
+          'transform-origin:0 50%;transform:translateY(-50%) rotate(' + num(mk.angle, 90) + 'deg);cursor:pointer;' +
+          outline + 'pointer-events:auto"></div>';
+      } else {
+        var hiddenNow = d.hidden && !mk.revealed;
+        var bgc = hiddenNow ? '#475569' : (mk.owner === 2 ? '#b91c1c' : mk.owner === 1 ? '#1d4ed8' : '#334155');
+        out += '<button type="button" data-marker="' + esc(mk.id) + '" title="' + esc(title) + '" style="position:absolute;' +
+          'left:' + (mk.x / bw * 100) + '%;top:' + (mk.y / bh * 100) + '%;width:5.2%;aspect-ratio:1;' +
+          'transform:translate(-50%,-50%) rotate(45deg);background:' + bgc + ';border:2px solid ' + d.color +
+          ';color:#fff;font-size:10px;font-weight:700;cursor:pointer;' + outline + '">' +
+          '<span style="display:block;transform:rotate(-45deg)">' + (hiddenNow ? '?' : esc(markerInitials(d.label))) + '</span></button>';
+      }
+    });
+    return out;
+  }
+  function customTerrainHtml(bw, bh) {
+    var out = '';
+    (state.customTerrain || []).forEach(function (t) {
+      var isSel = t.id === selectedTerrId;
+      out += '<div data-terrain="' + esc(t.id) + '" title="' + esc(t.kind) + ' ' + t.w + '×' + t.h +
+        '″ h' + t.height + '″" style="position:absolute;left:' + ((t.x - t.w / 2) / bw * 100) +
+        '%;top:' + ((t.y - t.h / 2) / bh * 100) + '%;width:' + (t.w / bw * 100) + '%;height:' +
+        (t.h / bh * 100) + '%;background:' + terrainColor(t.kind) + ';border:' +
+        (isSel ? '3px solid #facc15' : '2px dashed rgba(255,255,255,.8)') + ';cursor:pointer"></div>';
+    });
+    return out;
+  }
+  function measureHtml(bw, bh) {
+    var m = state.measure;
+    var out = '';
+    var a = m ? { x: m.x1, y: m.y1 } : measureA;
+    if (!a) return '';
+    var btxt = '';
+    if (m) {
+      out += '<svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 ' +
+        bw + ' ' + bh + '" preserveAspectRatio="none">' +
+        '<line x1="' + m.x1 + '" y1="' + m.y1 + '" x2="' + m.x2 + '" y2="' + m.y2 +
+        '" stroke="#facc15" stroke-width="0.25" stroke-dasharray="0.8 0.4"/>' +
+        '<circle cx="' + m.x1 + '" cy="' + m.y1 + '" r="0.45" fill="#facc15"/>' +
+        '<circle cx="' + m.x2 + '" cy="' + m.y2 + '" r="0.45" fill="#facc15"/></svg>';
+      out += '<div style="position:absolute;left:' + (((m.x1 + m.x2) / 2) / bw * 100) +
+        '%;top:' + (((m.y1 + m.y2) / 2) / bh * 100) + '%;transform:translate(-50%,-140%);background:#713f12;' +
+        'color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;pointer-events:none">' +
+        r1(measureDist({ x: m.x1, y: m.y1 }, { x: m.x2, y: m.y2 })) + '″</div>';
+      btxt = '';
+    } else {
+      out += '<div style="position:absolute;left:' + (a.x / bw * 100) + '%;top:' + (a.y / bh * 100) +
+        '%;width:10px;height:10px;border-radius:50%;background:#facc15;transform:translate(-50%,-50%);pointer-events:none"></div>';
+    }
+    return out + btxt;
+  }
+  function toolsHtml() {
+    function tbtn(t, label) {
+      return '<button type="button" data-action="tool:' + t + '" style="border:1px solid #475569;border-radius:6px;padding:3px 10px;cursor:pointer;' +
+        (tool === t ? 'background:#155e75;color:#fff;font-weight:700' : 'background:#1e293b;color:#cbd5e1') + '">' + label + '</button>';
+    }
+    var placeOpts = options(MARKER_DEFS, function (d) { return d.kind; }, function (d) { return d.label; }, 'objective');
+    var terrOpts = options(
+      [{ k: 'building', l: 'Building (h4″)' }, { k: 'cover', l: 'Cover (h2.5″)' }, { k: 'wall', l: 'Wall (h4″)' }],
+      function (d) { return d.k; }, function (d) { return d.l; }, 'building');
+    var hint = '';
+    if (tool === 'measure') hint = 'Measure: click two points on the board.';
+    else if (tool === 'place') hint = 'Place: click the board to drop the selected piece (in 2D view).';
+    else if (tool === 'terrain') hint = 'Terrain: click two opposite corners of the piece.';
+    var out = '<div style="background:rgba(2,6,23,.85);border:1px solid #334155;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:13px;color:#cbd5e1">' +
+      '<strong style="color:#e2e8f0">Tools</strong> ' + tbtn('move', 'Move') + ' ' + tbtn('measure', 'Measure') + ' ' +
+      '<select id="n5-place-kind" title="Piece to place">' + placeOpts + '</select> ' + tbtn('place', 'Place ▸') + ' ' +
+      '<select id="n5-terr-kind" title="Terrain piece kind">' + terrOpts + '</select> ' + tbtn('terrain', 'Terrain ▸') + ' ' +
+      '<button type="button" data-action="states-phase" title="Clear Stunned/Unloaded tokens on all troopers" style="border:1px solid #475569;border-radius:6px;padding:3px 10px;cursor:pointer;background:#1e293b;color:#cbd5e1">States Phase</button>' +
+      (hint ? '<div style="color:#facc15;font-size:12px;margin-top:4px">' + esc(hint) + '</div>' : '');
+    var mk = selectedMarker();
+    if (mk) {
+      var md = markerDef(mk.kind);
+      var insideTxt = '';
+      if (isTemplateKind(mk.kind)) {
+        var inside = unitsInTemplate(mk, state.units);
+        insideTxt = ' Covers: ' + (inside.length
+          ? inside.map(function (u) { return esc(u.name) + ' (P' + u.side + ')'; }).join(', ')
+          : 'nobody') + '.';
+      }
+      out += '<div style="margin-top:6px;border-top:1px solid #334155;padding-top:6px">' +
+        '<strong style="color:#facc15">' + esc(md.label) + '</strong> at (' + mk.x + ', ' + mk.y + ')' + insideTxt + '<br>' +
+        'Owner: <strong>' + (mk.owner ? 'Player ' + mk.owner : 'unclaimed') + '</strong> ' +
+        '<button type="button" data-action="marker-claim:1">Claim P1</button> ' +
+        '<button type="button" data-action="marker-claim:2">Claim P2</button> ' +
+        '<button type="button" data-action="marker-claim:0">Unclaim</button> ' +
+        ((md.hidden || md.mine) ? '<button type="button" data-action="marker-reveal">' + (mk.revealed ? 'Hide again' : 'Reveal') + '</button> ' : '') +
+        (md.objective || mk.owner ? '<button type="button" data-action="marker-op" title="Award 1 Objective Point to the owner">+1 OP to owner</button> ' : '') +
+        (mk.kind.indexOf('teardrop') === 0
+          ? '<button type="button" data-action="marker-rot:-45">⟲ 45°</button> <button type="button" data-action="marker-rot:45">⟳ 45°</button> ' : '') +
+        '<button type="button" data-action="marker-remove" style="color:#fca5a5">Remove piece</button></div>';
+    }
+    var terr = selectedTerr();
+    if (terr) {
+      out += '<div style="margin-top:6px;border-top:1px solid #334155;padding-top:6px">' +
+        '<strong style="color:#facc15">' + esc(terr.kind) + '</strong> ' + terr.w + '×' + terr.h + '″ at (' + terr.x + ', ' + terr.y + ') · height ' +
+        terr.height + '″ ' +
+        '<button type="button" data-action="terr-h:-1">Height −</button> ' +
+        '<button type="button" data-action="terr-h:1">Height +</button> ' +
+        '<button type="button" data-action="terr-remove" style="color:#fca5a5">Remove terrain</button>' +
+        ' <span style="color:#64748b;font-size:11px">(feeds LoF / movement checks)</span></div>';
+    }
+    return out + '</div>';
+  }
+  function mapSaverHtml() {
+    var slots = Object.keys(state.saves || {});
+    var btns = slots.map(function (name) {
+      var enc = encodeURIComponent(name);
+      return '<button type="button" data-action="mapload:' + enc + '" title="Load saved layout" style="border:1px solid #475569;border-radius:6px;padding:2px 8px;cursor:pointer;margin:1px">⤓ ' +
+        esc(name) + '</button><button type="button" data-action="mapclear:' + enc + '" title="Delete saved layout" style="border:1px solid #475569;border-radius:6px;padding:2px 8px;cursor:pointer;margin:1px;color:#fca5a5">×</button>';
+    }).join('');
+    return '<span style="color:#94a3b8;font-size:12px">Map Saver:</span> ' +
+      '<input id="n5-mapsave-name" placeholder="Layout name" style="width:130px"> ' +
+      '<button type="button" data-action="mapsaver-save" style="border:1px solid #475569;border-radius:6px;padding:2px 10px;cursor:pointer">Save layout</button> ' +
+      btns + ' ';
+  }
+  function boardToolClick(toX, toY) {
+    if (tool === 'measure') {
+      if (!measureA) { measureA = { x: toX, y: toY }; render(); return; }
+      state.measure = { x1: measureA.x, y1: measureA.y, x2: toX, y2: toY };
+      var d = measureDist(measureA, { x: toX, y: toY });
+      measureA = null;
+      commit('Measured ' + r1(d) + '″.');
+      return;
+    }
+    if (tool === 'place') {
+      var selEl = document.getElementById('n5-place-kind');
+      var kind = selEl ? String(selEl.value || 'objective') : 'objective';
+      var def = markerDef(kind);
+      var sel = selectedUnit();
+      var mk = {
+        id: nextMarkerId(), kind: kind, label: def.label, x: toX, y: toY,
+        r: num(def.r, 0), len: num(def.len, 0),
+        angle: sel ? num(sel.facing, 90) : 90,
+        owner: (def.mine || isTemplateKind(kind)) ? state.activeSide : 0,
+        revealed: false,
+      };
+      state.markers.push(mk);
+      selectedMarkerId = mk.id; selectedTerrId = null;
+      tool = 'move';
+      commit('Placed ' + def.label + ' at (' + toX + ', ' + toY + ')' +
+        (isTemplateKind(kind)
+          ? ' — covers ' + unitsInTemplate(mk, state.units).map(function (u) { return u.name; }).join(', ') + '.'
+          : '.'));
+      return;
+    }
+    if (tool === 'terrain') {
+      if (!terrCorner) { terrCorner = { x: toX, y: toY }; render(); return; }
+      var kEl = document.getElementById('n5-terr-kind');
+      var tkind = kEl ? String(kEl.value || 'building') : 'building';
+      var heights = { building: 4, cover: 2.5, wall: 4 };
+      var t = {
+        id: nextMarkerId(), kind: tkind,
+        x: r1((terrCorner.x + toX) / 2), y: r1((terrCorner.y + toY) / 2),
+        w: r1(Math.max(0.5, Math.abs(toX - terrCorner.x))),
+        h: r1(Math.max(0.5, Math.abs(toY - terrCorner.y))),
+        height: heights[tkind] || 4,
+      };
+      terrCorner = null;
+      state.customTerrain.push(t);
+      selectedTerrId = t.id; selectedMarkerId = null;
+      tool = 'move';
+      commit('Terrain ' + tkind + ' ' + t.w + '×' + t.h + '″ (h' + t.height + '″) placed at (' + t.x + ', ' + t.y + ').');
+      return;
+    }
+    if (state.selectedId) tryMoveSelected(toX, toY);
+  }
 
   function tableRowFor(table, die) {
     for (var i = 0; i < table.length; i++) {
@@ -14805,7 +15306,7 @@ class GameStateBridge {
       '<tr style="border-top:1px solid #334155"><td style="padding:2px 8px;color:#cbd5e1">Total</td>' +
       '<td' + td + '>' + bd.total.impetuous + '</td><td' + td + '>' + bd.total.tacAware + '</td>' +
       '<td' + td + '>' + bd.total.regular + '</td><td' + td + '>' + bd.total.irregular + '</td>' +
-      '<td' + td + '>' + bd.total.lt + '</td></tr></table></div>';
+      '<td' + td + '>' + bd.total.lt + '</td></tr></table>' + clockCmdHtml() + '</div>';
   }
 
   function mapControlsHtml() {
@@ -14845,7 +15346,8 @@ class GameStateBridge {
       '<div style="display:flex;gap:4px;margin:3px 0">' +
       segBtn('ref-open:booty', 'Booty', false) +
       segBtn('ref-open:meta', 'Metachemistry', false) +
-      segBtn('ref-open:speedball', 'Speedball', false) + '</div></div>';
+      segBtn('ref-open:speedball', 'Speedball', false) +
+      segBtn('ref-open:states', 'States & Tokens', false) + '</div></div>';
   }
 
   function hexMenuHtml() {
@@ -14898,7 +15400,7 @@ class GameStateBridge {
 
   function refPanelHtml() {
     if (!refPanel) return '';
-    var tabs = [['booty', 'Booty'], ['meta', 'Metachemistry'], ['speedball', 'Speedball'], ['help', 'Help']];
+    var tabs = [['booty', 'Booty'], ['meta', 'Metachemistry'], ['states', 'States & Tokens'], ['speedball', 'Speedball'], ['help', 'Help']];
     var tabHtml = tabs.map(function (t) {
       return '<button type="button" data-action="ref-open:' + t[0] + '" style="border:1px solid #475569;border-radius:6px;padding:3px 10px;cursor:pointer;' +
         (refPanel === t[0] ? 'background:#155e75;color:#fff' : 'background:#1e293b;color:#cbd5e1') + '">' + t[1] + '</button>';
@@ -14922,6 +15424,8 @@ class GameStateBridge {
             '<td style="padding:2px 8px;border-bottom:1px solid #1e293b">' + esc(r[2]) + '</td></tr>';
         }).join('') + '</table>' +
         '<div style="color:#64748b;font-size:11px;margin-top:6px">' + title + ' · N5 V5.3 Official Rules</div>';
+    } else if (refPanel === 'states') {
+      body = statesPanelBody();
     } else if (refPanel === 'speedball') {
       body = '<div style="color:#94a3b8;font-size:12px;margin:6px 0">Advanced Tool (A18): spend 2 Speedball tokens between ' +
         'your Active Turns to drop 2 supply pods (first pod is a VitaPack). Pod lands on D20 ≤ 15, else scatter. ' +
@@ -14937,7 +15441,8 @@ class GameStateBridge {
         '<p><strong>Shoot:</strong> select a unit, choose a target, press <em>Shoot (rules)</em> — declaration happens before any measuring, per the rules.</p>' +
         '<p><strong>Armies:</strong> paste an official Army code to import catalog-accurate troopers.</p>' +
         '<p><strong>Models:</strong> open the MODELS hex → link your local OBJ library and bind sculpts in Review models.</p>' +
-        '<p><strong>Map Controls:</strong> deployment-zone overlays, grid/midline/quadrants, terrain visibility, Day/Night backdrop. They are visual aids only.</p></div>';
+        '<p><strong>Map Controls:</strong> deployment-zone overlays, grid/midline/quadrants, terrain visibility, Day/Night backdrop. They are visual aids only.</p>' +
+        '<p><strong>Tools:</strong> Measure (click two points), Place pieces — templates, objectives, mines, HVTs, hidden markers (2D board; click a piece to claim/score/remove it), and free terrain rectangles that feed the rules checks. <strong>State tokens:</strong> toggle TTS-style tokens on the selected trooper; States Phase clears Stunned/Unloaded. <strong>Map Saver:</strong> store named layouts and reload them. <strong>Clock/command tokens:</strong> in the turn HUD.</p></div>';
     }
     return '<div style="position:fixed;inset:0;background:rgba(2,6,23,.72);z-index:60;display:flex;justify-content:center;align-items:flex-start;overflow:auto">' +
       '<div style="background:#0f172a;border:1px solid #475569;border-radius:10px;padding:14px 16px;margin:36px 12px;max-width:580px;width:100%">' +
@@ -14975,9 +15480,9 @@ class GameStateBridge {
       var outline = u.id === state.selectedId ? 'outline:3px solid #facc15;' : '';
       var dim = u.states.dead ? 'opacity:.35;' : '';
       var prone = u.states.prone ? 'transform:translate(-50%,-50%) rotate(90deg);' : 'transform:translate(-50%,-50%);';
-      var fxCount = (u.effects || []).length;
+      var fxCount = (u.effects || []).length + (u.tokens || []).length;
       var titleText = u.name + (u.states.camo ? ' · Camo' : '') + (u.states.unconscious ? ' · Unconscious' : '') +
-        (fxCount ? ' · ' + (u.effects || []).join(', ') : '');
+        (fxCount ? ' · ' + (u.effects || []).join(', ') + ((u.tokens || []).length ? ' · ' + (u.tokens || []).join(', ') : '') : '');
       return '<button type="button" data-unit="' + esc(u.id) + '" title="' + esc(titleText) + '" style="position:absolute;left:' +
         left + '%;top:' + top + '%;width:6%;aspect-ratio:1;border-radius:50%;border:2px solid #fff;color:#fff;font-weight:700;font-size:11px;cursor:pointer;' +
         outline + dim + prone + 'background:' + bg + '">' + esc(initials(u.name)) +
@@ -15083,7 +15588,7 @@ class GameStateBridge {
         'HP: <button type="button" data-action="hp-dec">−</button> <strong>' + sel.hp + '/' + sel.maxHp + '</strong> ' +
         '<button type="button" data-action="hp-inc">+</button><br>' +
         toggleBtn('prone', 'Prone') + toggleBtn('camo', 'Camo') +
-        toggleBtn('unconscious', 'Unconscious') + toggleBtn('dead', 'Dead') + effectsHtml +
+        toggleBtn('unconscious', 'Unconscious') + toggleBtn('dead', 'Dead') + effectsHtml + tokensHtml(sel) + '<br>' +
         ' <button type="button" data-action="remove-unit">Remove</button><br>' +
         'Shoot: <select id="n5-attack-target">' + targetOpts + '</select> ' +
         '<button type="button" data-action="attack" ' +
@@ -15107,13 +15612,14 @@ class GameStateBridge {
       '<button type="button" data-action="view-2d"' + (view === '2d' ? ' style="background:#facc15"' : '') + '>2D table</button>' +
       '<button type="button" data-action="view-models">Models &amp; armies</button>' +
       (collectionIndex ? '<span style="color:#64748b;font-size:12px">library: ' + collectionIndex.models.length + ' models</span>' : '') + '</div>' +
-      hexMenuHtml() +
+      hexMenuHtml() + toolsHtml() +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:6px 0">' +
       mapControlsHtml() + hudHtml() + '</div>' +
       '<div style="margin:6px 0;color:#cbd5e1;font-size:13px">' +
       'Map: <select id="n5-map">' + options(getMaps(), function (m) { return m.id; },
         function (m) { return m.name; }, state.mapId) + '</select> ' +
-      (map ? esc(map.name) + ' · ' + bw + '×' + bh : 'no map data') + '<br>' +
+      (map ? esc(map.name) + ' · ' + bw + '×' + bh : 'no map data') +
+      ' · Scenario: <select id="n5-scenario">' + options(getScenarios(), function (sc) { return sc.id; }, function (sc) { return sc.name; }, state.scenarioId || '') + '</select><br>' +
       'Round <button type="button" data-action="round-dec">−</button> <strong>' + state.round + '</strong> ' +
       '<button type="button" data-action="round-inc">+</button> · Active: <strong>Player ' + state.activeSide + '</strong> ' +
       '<button type="button" data-action="end-turn">End turn</button> · Score P1 ' +
@@ -15127,7 +15633,7 @@ class GameStateBridge {
         : '<div id="n5-board" style="position:relative;width:min(94vw,720px);aspect-ratio:' + bw + '/' + bh +
       ';margin:8px auto;background:' + bgHex(mcNow.bg) + ';background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:' +
       (100 / bw) + '% ' + (100 / bh) + '%;border:2px solid #64748b;cursor:pointer">' +
-      terrainHtml + overlaysHtml + unitsHtml + '</div>') +
+      terrainHtml + customTerrainHtml(bw, bh) + overlaysHtml + markersHtml(bw, bh) + measureHtml(bw, bh) + unitsHtml + '</div>') +
       '<div style="font-size:13px;color:#cbd5e1">Add trooper: ' +
       '<input id="n5-new-name" placeholder="Name" value=""> ' +
       '<select id="n5-new-side"><option value="1">Player 1</option><option value="2">Player 2</option></select> ' +
@@ -15135,7 +15641,10 @@ class GameStateBridge {
       '<button type="button" data-action="add-unit">Add</button> · Dice: ' +
       '<button type="button" data-action="dice1">1D6</button> ' +
       '<button type="button" data-action="dice2">2D6</button> ' +
-      '<button type="button" data-action="dice3">3D6</button> ' + esc(diceHtml) + '</div>' +
+      '<button type="button" data-action="dice3">3D6</button> ' +
+      '<button type="button" data-action="d20:1">1D20</button> ' +
+      '<button type="button" data-action="d20:3">3D20</button> ' +
+      '<button type="button" data-action="d20:5">5D20</button> ' + esc(diceHtml) + '</div>' +
       selHtml +
       '<div style="margin-top:8px;font-size:13px;color:#cbd5e1">' +
       'Import official army: <input id="n5-army-code" placeholder="Army code or infinityuniverse.com link" style="width:42%"> ' +
@@ -15143,12 +15652,13 @@ class GameStateBridge {
       '<button type="button" data-action="import-army">Import</button>' +
       ' <span style="color:#64748b">(build the list in the official Army builder and paste its code)</span></div>' +
       '<div style="margin-top:8px;font-size:12px;color:#94a3b8">' +
-      '<button type="button" data-action="save-now">Save now</button> ' +
+      mapSaverHtml() + '<button type="button" data-action="save-now">Save now</button> ' +
       '<button type="button" data-action="reset">Reset table</button> ' +
       '<button type="button" data-action="back">Back to library</button></div>' +
       '<div style="margin-top:8px;font-size:12px;color:#94a3b8;white-space:pre-line">' +
       state.log.slice(0, 8).map(esc).join('\n') + '</div>' + refPanelHtml() + '</div>';
     if (view === '3d') startBoard3D();
+    ensureClockTimer();
   }
   function stopLoops() {
     if (animHandle) { cancelAnimationFrame(animHandle); animHandle = null; }
@@ -15211,7 +15721,7 @@ class GameStateBridge {
     var map = getMap(state.mapId);
     var out;
     try {
-      out = A.attack(sel, target, state.units, (map && map.terrain) || [], getWeapons(), Math.random, sel.weaponModeId || undefined);
+      out = A.attack(sel, target, state.units, allTerrain(), getWeapons(), Math.random, sel.weaponModeId || undefined);
     } catch (e) {
       commit('Rules engine error: ' + e.message);
       return;
@@ -15295,6 +15805,134 @@ class GameStateBridge {
       sel.effects = (sel.effects || []).filter(function (e) { return e !== ek; });
       if (sel.hp <= 0) syncHealthFromHp(sel);
       commit(sel.name + ' effect cleared manually: ' + ek + '.');
+      return;
+    }
+    if (action.indexOf('token:') === 0 && sel) {
+      var tid = action.slice(6);
+      if (toggleToken(sel, tid)) {
+        var tdef = tokenDef(tid);
+        commit(sel.name + ' ' + (tdef ? tdef.label : tid) + (hasToken(sel, tid) ? ' token placed.' : ' token removed.'));
+      }
+      return;
+    }
+    if (action === 'states-phase') {
+      var clearedN = statesPhase();
+      commit('States Phase: cleared ' + clearedN + ' end-of-turn token(s) (Stunned, Unloaded).');
+      return;
+    }
+    if (action === 'cmd-inc' || action === 'cmd-dec') {
+      var cside = String(state.activeSide);
+      var cur = state.commandTokens[cside] || 0;
+      state.commandTokens[cside] = clamp(cur + (action === 'cmd-inc' ? 1 : -1), 0, 3);
+      commit('Player ' + state.activeSide + ' Command tokens: ' + state.commandTokens[cside] + '.');
+      return;
+    }
+    if (action.indexOf('tool:') === 0) {
+      tool = action.slice(5);
+      measureA = null; terrCorner = null;
+      render();
+      return;
+    }
+    if (action.indexOf('d20:') === 0) {
+      rollD20(clamp(Math.round(num(action.slice(4), 1)), 1, 5));
+      return;
+    }
+    if (action === 'clock-run') {
+      state.clock.running = (state.clock.running === state.activeSide) ? 0 : state.activeSide;
+      ensureClockTimer();
+      commit(state.clock.running ? 'Player ' + state.activeSide + ' clock running.' : 'Clocks paused.');
+      return;
+    }
+    if (action === 'clock-reset') {
+      state.clock = { p1: 1200, p2: 1200, running: 0 };
+      commit('Chess clocks reset to 20:00.');
+      return;
+    }
+    if (action.indexOf('clock-add:') === 0) {
+      var caparts = action.slice(10).split(':');
+      var ckey = caparts[0] === '2' ? 'p2' : 'p1';
+      state.clock[ckey] = clamp((state.clock[ckey] || 0) + Math.round(num(caparts[1], 0)), 0, 4 * 3600);
+      commit('Player ' + caparts[0] + ' clock: ' + fmtClock(state.clock[ckey]) + '.');
+      return;
+    }
+    if (action.indexOf('marker-claim:') === 0) {
+      var mkc = selectedMarker();
+      if (mkc) {
+        mkc.owner = clamp(Math.round(num(action.slice(14), 0)), 0, 2);
+        commit(markerDef(mkc.kind).label + (mkc.owner ? ' claimed by Player ' + mkc.owner + '.' : ' unclaimed.'));
+      }
+      return;
+    }
+    if (action === 'marker-reveal') {
+      var mkr = selectedMarker();
+      if (mkr) { mkr.revealed = !mkr.revealed; commit(markerDef(mkr.kind).label + (mkr.revealed ? ' revealed.' : ' hidden again.')); }
+      return;
+    }
+    if (action === 'marker-op') {
+      var mko = selectedMarker();
+      if (mko && mko.owner) {
+        state.score[String(mko.owner)] += 1;
+        commit('Player ' + mko.owner + ' scores 1 OP (' + markerDef(mko.kind).label + '). Score P1 ' +
+          state.score['1'] + ' — P2 ' + state.score['2'] + '.');
+      } else if (mko) { commit('Claim the piece for a player before scoring it.'); }
+      return;
+    }
+    if (action.indexOf('marker-rot:') === 0) {
+      var mkrot = selectedMarker();
+      if (mkrot) {
+        mkrot.angle = ((num(mkrot.angle, 90) + num(action.slice(11), 45)) % 360 + 360) % 360;
+        var hitNames = unitsInTemplate(mkrot, state.units).map(function (u) { return u.name; });
+        commit(markerDef(mkrot.kind).label + ' rotated to ' + mkrot.angle + '° — covers ' +
+          (hitNames.length ? hitNames.join(', ') : 'nobody') + '.');
+      }
+      return;
+    }
+    if (action === 'marker-remove') {
+      var mkrm = selectedMarker();
+      if (mkrm) {
+        state.markers = state.markers.filter(function (m) { return m.id !== mkrm.id; });
+        selectedMarkerId = null;
+        commit(markerDef(mkrm.kind).label + ' removed.');
+      }
+      return;
+    }
+    if (action.indexOf('terr-h:') === 0) {
+      var th2 = selectedTerr();
+      if (th2) {
+        th2.height = r1(clamp(num(th2.height, 4) + num(action.slice(7), 0), 0.5, 12));
+        commit('Terrain height ' + th2.height + '″.');
+      }
+      return;
+    }
+    if (action === 'terr-remove') {
+      var trm = selectedTerr();
+      if (trm) {
+        state.customTerrain = state.customTerrain.filter(function (t) { return t.id !== trm.id; });
+        selectedTerrId = null;
+        commit('Terrain piece removed.');
+      }
+      return;
+    }
+    if (action === 'mapsaver-save') {
+      var nameEl2 = document.getElementById('n5-mapsave-name');
+      var slotName = nameEl2 ? String(nameEl2.value || '').trim() : '';
+      if (!slotName) { commit('Type a layout name first, then Save layout.'); return; }
+      state.saves[slotName] = snapshotLayout();
+      commit('Layout "' + slotName + '" saved (Map Saver).');
+      return;
+    }
+    if (action.indexOf('mapload:') === 0) {
+      var slot2 = decodeURIComponent(action.slice(8));
+      if (state.saves && state.saves[slot2]) {
+        loadLayout(state.saves[slot2]);
+        commit('Layout "' + slot2 + '" loaded.');
+      }
+      return;
+    }
+    if (action.indexOf('mapclear:') === 0) {
+      var slot3 = decodeURIComponent(action.slice(9));
+      if (state.saves) delete state.saves[slot3];
+      commit('Saved layout "' + slot3 + '" deleted.');
       return;
     }
     if (action.indexOf('mc-dz:') === 0) {
@@ -15386,6 +16024,7 @@ class GameStateBridge {
           state.units.forEach(function (u) { u.orders = u.maxOrders || 0; });
           commit('Player 1 active turn, round ' + state.round + ' — orders refilled.');
         }
+        if (state.clock && state.clock.running) state.clock.running = state.activeSide;
         return;
       case 'score1-inc': state.score['1'] += 1; commit('Score P1 ' + state.score['1'] + '.'); return;
       case 'score1-dec': state.score['1'] = Math.max(0, state.score['1'] - 1); commit('Score P1 ' + state.score['1'] + '.'); return;
@@ -15450,6 +16089,18 @@ class GameStateBridge {
       render();
       return;
     }
+    var markerEl = ev.target.closest('[data-marker]');
+    if (markerEl && view !== 'models') {
+      selectedMarkerId = markerEl.getAttribute('data-marker'); selectedTerrId = null;
+      render();
+      return;
+    }
+    var terrEl = ev.target.closest('[data-terrain]');
+    if (terrEl && view !== 'models') {
+      selectedTerrId = terrEl.getAttribute('data-terrain'); selectedMarkerId = null;
+      render();
+      return;
+    }
     var boardEl = ev.target.closest('#n5-board');
     if (boardEl && state.selectedId) {
       var r = boardEl.getBoundingClientRect && boardEl.getBoundingClientRect();
@@ -15460,7 +16111,7 @@ class GameStateBridge {
         var bh = map ? num(map.tableHeight, 48) : 48;
         var toX = r1(clamp((ev.clientX - r.left) / r.width * bw, 0, bw));
         var toY = r1(clamp((ev.clientY - r.top) / r.height * bh, 0, bh));
-        tryMoveSelected(toX, toY);
+        boardToolClick(toX, toY);
       }
       return;
     }
@@ -15488,6 +16139,9 @@ class GameStateBridge {
       state.mapId = ev.target.value;
       var m = getMap(state.mapId);
       commit('Map loaded: ' + (m ? m.name : state.mapId) + '.');
+    } else if (id === 'n5-scenario') {
+      state.scenarioId = ev.target.value;
+      commit('Scenario set: ' + (scenarioName(state.scenarioId) || 'none') + '.');
     } else if (id === 'n5-sel-name' && sel) {
       sel.name = String(ev.target.value || '').trim() || sel.name;
       commit('Renamed to ' + sel.name + '.');
@@ -16607,6 +17261,39 @@ class GameStateBridge {
         }
       });
     }
+    // custom terrain pieces + placed markers/templates (tools layer)
+    (function () {
+      var GT4 = guestTextures();
+      (state.customTerrain || []).forEach(function (t) {
+        var w4 = Math.max(0.2, num(t.w, 1)), h4 = Math.max(0.2, num(t.h, 1));
+        var th4 = num(t.height, terrainHeight(t.kind));
+        var k4 = t.kind === 'wall' ? 'cover' : t.kind;
+        drawMesh(ctx, terrainMesh(k4, w4, h4, th4), mat4TRS(num(t.x, 0), th4 / 2, num(t.y, 0), 0, 1), vp, { textures: GT4 });
+      });
+      (state.markers || []).forEach(function (mk) {
+        var md4 = markerDef(mk.kind);
+        var sel4 = mk.id === selectedMarkerId;
+        if (mk.kind.indexOf('template-circle') === 0) {
+          var rr = Math.max(0.1, num(mk.r, 0.5));
+          drawMesh(ctx, P.cyl, mat4Mul(mat4TRS(mk.x, 0.06, mk.y, 0, 1),
+            [rr,0,0,0, 0,0.08,0,0, 0,0,rr,0, 0,0,0,1]), vp,
+            { color: [0.98, 0.55, 0.1], alpha: sel4 ? 0.7 : 0.35 });
+        } else if (mk.kind.indexOf('teardrop') === 0) {
+          var ang4 = (num(mk.angle, 90) * Math.PI) / 180;
+          var len4 = num(mk.len, 3.2), wid4 = num(mk.r, 0.9) * 1.4;
+          var cx4 = mk.x + Math.cos(ang4) * len4 / 2, cz4 = mk.y + Math.sin(ang4) * len4 / 2;
+          drawMesh(ctx, P.box, mat4Mul(mat4TRS(cx4, 0.06, cz4, -ang4, 1),
+            [len4,0,0,0, 0,0.08,0,0, 0,0,wid4,0, 0,0,0,1]), vp,
+            { color: [0.92, 0.7, 0.08], alpha: sel4 ? 0.7 : 0.4 });
+        } else {
+          var col4 = (!mk.revealed && md4.hidden) ? [0.4, 0.4, 0.45]
+            : mk.owner === 2 ? [0.85, 0.2, 0.2] : mk.owner === 1 ? [0.25, 0.45, 0.95] : [0.85, 0.7, 0.2];
+          drawMesh(ctx, P.box, mat4Mul(mat4TRS(mk.x, 0.18, mk.y, 0, 1),
+            [0.85,0,0,0, 0,0.35,0,0, 0,0,0.85,0, 0,0,0,1]), vp,
+            { color: col4, alpha: sel4 ? 1 : 0.9 });
+        }
+      });
+    })();
     // units
     state.units.forEach(function (u) {
       var base = silhouetteBase(u.s);
@@ -16667,7 +17354,7 @@ class GameStateBridge {
     var A = rulesAdapter();
     var moveErr = '';
     if (A) {
-      try { moveErr = A.moveError(sel, toX, toY, state.units, (map && map.terrain) || [], getWeapons()); }
+      try { moveErr = A.moveError(sel, toX, toY, state.units, allTerrain(), getWeapons()); }
       catch (e) { moveErr = e.message; }
     }
     if (moveErr) { commit(sel.name + ' cannot move there: ' + moveErr); return; }
@@ -16842,5 +17529,19 @@ class GameStateBridge {
     guestTextures: guestTextures,
     panelMesh: panelMesh,
     genHexTile: genHexTile,
+    TOKEN_DEFS: TOKEN_DEFS,
+    MARKER_DEFS: MARKER_DEFS,
+    tokenDef: tokenDef,
+    markerDef: markerDef,
+    toggleToken: toggleToken,
+    hasToken: hasToken,
+    unitsInCircle: unitsInCircle,
+    unitsInTeardrop: unitsInTeardrop,
+    unitsInTemplate: unitsInTemplate,
+    isTemplateKind: isTemplateKind,
+    measureDist: measureDist,
+    fmtClock: fmtClock,
+    getScenarios: getScenarios,
+    scenarioName: scenarioName,
   };
 })();
