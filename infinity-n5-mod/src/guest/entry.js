@@ -1157,7 +1157,7 @@
   var reviewQuery = '';
   var previewSel = null;
   var modelMeshCache = {};
-  var cam3d = { yaw: 0.65, pitch: 0.85, dist: 68, tx: 24, ty: 24 };
+  var cam3d = { yaw: 0.65, pitch: 0.95, dist: 58, tx: 24, ty: 24 };
   var camPrev = { yaw: 0.65, pitch: 0.7, dist: 6 };
   var animHandle = null;
   var activeGL = null;
@@ -1581,15 +1581,18 @@
   function glProgram(gl) {
     var vs = 'attribute vec3 aPos; attribute vec3 aNor; attribute vec2 aUv;' +
       'uniform mat4 uMVP; uniform mat4 uModel;' +
-      'varying vec3 vNor; varying vec2 vUv;' +
-      'void main(){ vNor = mat3(uModel) * aNor; vUv = aUv; gl_Position = uMVP * vec4(aPos,1.0); }';
+      'varying vec3 vNor; varying vec2 vUv; varying vec3 vWp;' +
+      'void main(){ vNor = mat3(uModel) * aNor; vUv = aUv; vec4 wp = uModel * vec4(aPos,1.0); vWp = wp.xyz; gl_Position = uMVP * vec4(aPos,1.0); }';
     var fs = 'precision mediump float;' +
-      'varying vec3 vNor; varying vec2 vUv;' +
+      'varying vec3 vNor; varying vec2 vUv; varying vec3 vWp;' +
       'uniform vec3 uColor; uniform float uAlpha; uniform sampler2D uTex; uniform float uUseTex; uniform float uAmbient;' +
+      'uniform vec3 uFogColor; uniform float uFogAmt; uniform vec3 uCamPos;' +
       'void main(){ vec3 n = normalize(vNor); vec3 l = normalize(vec3(0.45,0.8,0.55));' +
       'float d = max(dot(n,l),0.0); vec3 base = uColor;' +
       'if(uUseTex > 0.5){ base *= texture2D(uTex, vUv).rgb * 2.2; }' +
-      'gl_FragColor = vec4(base * (uAmbient + (1.0 - uAmbient) * d), uAlpha); }';
+      'vec3 lit = base * (uAmbient + (1.0 - uAmbient) * d);' +
+      'float fd = distance(vWp, uCamPos); float ff = smoothstep(45.0, 150.0, fd) * uFogAmt;' +
+      'gl_FragColor = vec4(mix(lit, uFogColor, ff), uAlpha); }';
     function sh(type, src) {
       var s = gl.createShader(type);
       gl.shaderSource(s, src); gl.compileShader(s);
@@ -1625,6 +1628,9 @@
         uColor: gl.getUniformLocation(prog, 'uColor'), uAlpha: gl.getUniformLocation(prog, 'uAlpha'),
         uTex: gl.getUniformLocation(prog, 'uTex'), uUseTex: gl.getUniformLocation(prog, 'uUseTex'),
         uAmbient: gl.getUniformLocation(prog, 'uAmbient'),
+        uFogColor: gl.getUniformLocation(prog, 'uFogColor'),
+        uFogAmt: gl.getUniformLocation(prog, 'uFogAmt'),
+        uCamPos: gl.getUniformLocation(prog, 'uCamPos'),
       },
       buffers: new WeakMap(), textures: {},
     };
@@ -1701,6 +1707,9 @@
       gl.uniform3f(L.uColor, col[0], col[1], col[2]);
       gl.uniform1f(L.uUseTex, useTex);
       if (L.uAmbient) gl.uniform1f(L.uAmbient, opts.ambient != null ? opts.ambient : curAmbient);
+      if (L.uFogColor) gl.uniform3f(L.uFogColor, curFogColor[0], curFogColor[1], curFogColor[2]);
+      if (L.uFogAmt) gl.uniform1f(L.uFogAmt, opts.fogAmt != null ? opts.fogAmt : curFogAmt);
+      if (L.uCamPos) gl.uniform3f(L.uCamPos, curCamPos[0], curCamPos[1], curCamPos[2]);
       gl.drawArrays(gl.TRIANGLES, g.start, g.count);
     });
   }
@@ -1765,13 +1774,16 @@
       PRIM.cyl = genCylinder(0.5, 0.5, 1, 20);
       PRIM.cone = genCylinder(0.06, 0.32, 1, 16);
       PRIM.sphere = genSphere(0.5, 8, 12);
-      PRIM.texbox = genBoxUV(1, 1, 1, { kd: [0.5, 0.53, 0.58], map: 'facade' }, { kd: [0.35, 0.38, 0.42], map: 'roof' }, 1);
+      PRIM.texbox = genBoxUV(1, 1, 1, { kd: [0.5, 0.53, 0.58], map: 'facadeA' }, { kd: [0.35, 0.38, 0.42], map: 'roof' }, 1);
     }
     return PRIM;
   }
 
   // ---- procedural canvas textures + UV box geometry (no stretched flat colours) ----
   var curAmbient = 0.42;
+  var curFogColor = [0.05, 0.08, 0.15];
+  var curFogAmt = 0.4;
+  var curCamPos = [0, 30, 60];
   var GUEST_TEX = null;
   function canvasTex(w, h, fn) {
     try {
@@ -1806,24 +1818,35 @@
       g.strokeRect(1, 1, w - 2, h - 2);
       g.globalAlpha = 1;
     });
-    T.facade = canvasTex(256, 256, function (g, w, h) {
-      g.fillStyle = '#767d88'; g.fillRect(0, 0, w, h);
-      speckle(g, w, h, 900, ['#858c96', '#666d78', '#7d838d'], 2);
-      g.strokeStyle = 'rgba(30,34,40,.55)'; g.lineWidth = 2;
-      for (var x = 0; x <= w; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
-      for (var y = 0; y <= h; y += 52) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-      for (var cx = 0; cx < 4; cx++) for (var cy = 0; cy < 5; cy++) {
-        var lit = Math.random() < 0.34;
-        g.fillStyle = lit ? (Math.random() < 0.7 ? '#f2c169' : '#bcd9f2') : '#222933';
-        g.fillRect(10 + cx * 64, 10 + cy * 52, 44, 32);
-        g.fillStyle = 'rgba(255,255,255,.14)';
-        g.fillRect(10 + cx * 64, 10 + cy * 52, 44, 5);
-      }
-      var grad = g.createLinearGradient(0, h - 40, 0, h);
-      grad.addColorStop(0, 'rgba(20,22,26,0)');
-      grad.addColorStop(1, 'rgba(20,22,26,.45)');
-      g.fillStyle = grad; g.fillRect(0, h - 40, w, 40);
-    });
+    function facadeTex(base, litRatio, neon, neonX) {
+      return canvasTex(256, 256, function (g, w, h) {
+        g.fillStyle = base; g.fillRect(0, 0, w, h);
+        speckle(g, w, h, 900, ['rgba(255,255,255,.5)', 'rgba(20,24,30,.5)', 'rgba(160,170,182,.5)'], 2);
+        g.strokeStyle = 'rgba(30,34,40,.55)'; g.lineWidth = 2;
+        for (var x = 0; x <= w; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+        for (var y = 0; y <= h; y += 52) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+        for (var cx = 0; cx < 4; cx++) for (var cy = 0; cy < 5; cy++) {
+          var lit = Math.random() < litRatio;
+          g.fillStyle = lit ? (Math.random() < 0.7 ? '#f2c169' : '#bcd9f2') : '#222933';
+          g.fillRect(10 + cx * 64, 10 + cy * 52, 44, 32);
+          g.fillStyle = 'rgba(255,255,255,.14)';
+          g.fillRect(10 + cx * 64, 10 + cy * 52, 44, 5);
+        }
+        if (neon) {
+          g.fillStyle = neon;
+          for (var ny = 6; ny < h - 10; ny += 26) g.fillRect(neonX, ny, 16, 18);
+          g.fillStyle = 'rgba(255,255,255,.35)';
+          for (var ny2 = 6; ny2 < h - 10; ny2 += 26) g.fillRect(neonX + 3, ny2 + 3, 10, 4);
+        }
+        var grad = g.createLinearGradient(0, h - 40, 0, h);
+        grad.addColorStop(0, 'rgba(20,22,26,0)');
+        grad.addColorStop(1, 'rgba(20,22,26,.45)');
+        g.fillStyle = grad; g.fillRect(0, h - 40, w, 40);
+      });
+    }
+    T.facadeA = facadeTex('#767d88', 0.34, null, 0);
+    T.facadeB = facadeTex('#5f6a76', 0.22, '#37e0ff', 202);
+    T.facadeC = facadeTex('#7d6a5c', 0.45, '#ff9a3c', 28);
     T.roof = canvasTex(256, 256, function (g, w, h) {
       g.fillStyle = '#39404a'; g.fillRect(0, 0, w, h);
       speckle(g, w, h, 1600, ['#454c57', '#2e343d', '#4c545f'], 2);
@@ -1873,6 +1896,58 @@
       }
       speckle(g, w, h, 700, ['#94897c', '#766c60', '#6b6257'], 3);
     });
+    T.wood = canvasTex(256, 256, function (g, w, h) {
+      g.fillStyle = '#6e4f33'; g.fillRect(0, 0, w, h);
+      for (var y = 0; y < h; y += 42) {
+        g.fillStyle = 'rgba(30,20,12,.55)'; g.fillRect(0, y, w, 3);
+        g.fillStyle = 'rgba(255,220,170,.08)'; g.fillRect(0, y + 3, w, 3);
+      }
+      for (var i = 0; i < 220; i++) {
+        g.strokeStyle = Math.random() < 0.5 ? 'rgba(46,32,18,.16)' : 'rgba(214,178,128,.14)';
+        g.lineWidth = 1 + Math.random() * 1.5;
+        var yy = Math.random() * h;
+        g.beginPath(); g.moveTo(0, yy);
+        g.bezierCurveTo(w * 0.3, yy + (Math.random() * 6 - 3), w * 0.7, yy + (Math.random() * 6 - 3), w, yy);
+        g.stroke();
+      }
+      g.fillStyle = 'rgba(40,26,14,.5)';
+      for (var k = 0; k < 5; k++) {
+        g.beginPath();
+        g.ellipse(Math.random() * w, Math.random() * h, 4 + Math.random() * 5, 2.5 + Math.random() * 3, 0, 0, 7);
+        g.fill();
+      }
+    });
+    T.skyline = canvasTex(512, 256, function (g, w, h) {
+      var grad = g.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#0a1224');
+      grad.addColorStop(0.55, '#182a47');
+      grad.addColorStop(0.8, '#24365a');
+      grad.addColorStop(1, '#101a2e');
+      g.fillStyle = grad; g.fillRect(0, 0, w, h);
+      g.fillStyle = 'rgba(200,220,255,.5)';
+      for (var s2 = 0; s2 < 130; s2++) g.fillRect(Math.random() * w, Math.random() * h * 0.4, 1.4, 1.4);
+      var bx = -10;
+      while (bx < w) {
+        var bw2 = 22 + Math.random() * 46;
+        var bh2 = h * (0.35 + Math.random() * 0.5);
+        var by = h - bh2;
+        g.fillStyle = Math.random() < 0.5 ? '#0b1120' : '#0e1626';
+        g.fillRect(bx, by, bw2, bh2);
+        for (var wy = by + 6; wy < h - 8; wy += 9) {
+          for (var wx = bx + 4; wx < bx + bw2 - 5; wx += 8) {
+            if (Math.random() < 0.32) {
+              g.fillStyle = Math.random() < 0.72 ? 'rgba(242,193,105,.9)' : 'rgba(188,217,242,.9)';
+              g.fillRect(wx, wy, 3.4, 4.6);
+            }
+          }
+        }
+        bx += bw2 + 2 + Math.random() * 6;
+      }
+      var haze = g.createLinearGradient(0, h - 60, 0, h);
+      haze.addColorStop(0, 'rgba(120,150,190,0)');
+      haze.addColorStop(1, 'rgba(120,150,190,.22)');
+      g.fillStyle = haze; g.fillRect(0, h - 60, w, 60);
+    });
     GUEST_TEX = T;
     return T;
   }
@@ -1907,7 +1982,8 @@
     if (TERRAIN_CACHE[key]) return TERRAIN_CACHE[key];
     var m;
     if (kind === 'building') {
-      m = genBoxUV(w, th, h, { kd: [0.5, 0.53, 0.58], map: 'facade' }, { kd: [0.35, 0.38, 0.42], map: 'roof' }, 1);
+      var fname = ['facadeA', 'facadeB', 'facadeC'][(((w * 7 + h * 13) | 0) % 3 + 3) % 3];
+      m = genBoxUV(w, th, h, { kd: [0.5, 0.53, 0.58], map: fname }, { kd: [0.35, 0.38, 0.42], map: 'roof' }, 1);
     } else if (kind === 'cover') {
       var names = ['containerRed', 'containerBlue', 'containerOlive'];
       var pick = names[(((w * 7 + h * 13) | 0) % 3 + 3) % 3];
@@ -1928,6 +2004,30 @@
     var m = genBoxUV(bw, 0.12, bh,
       { kd: [0.16, 0.18, 0.22], map: 'asphalt' }, { kd: [0.3, 0.32, 0.36], map: 'asphalt' }, rep);
     GROUND_CACHE[key] = m;
+    return m;
+  }
+  var BOX_CACHE = {};
+  var PANEL_CACHE = {};
+  function boxMeshCached(key, w, h, d, side, top, rep) {
+    if (BOX_CACHE[key]) return BOX_CACHE[key];
+    var m = genBoxUV(w, h, d, side, top, rep);
+    BOX_CACHE[key] = m;
+    return m;
+  }
+  function panelMesh(w, h, mapName, kd) {
+    var key = mapName + '|' + w + '|' + h;
+    if (PANEL_CACHE[key]) return PANEL_CACHE[key];
+    var m = { pos: [], nor: [], uv: [], groups: [{ mat: 0, start: 0, count: 6 }],
+              materials: [{ kd: kd || [0.3, 0.34, 0.44], map: mapName }] };
+    var x = w / 2, y = h / 2;
+    var pts = [[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, -y, 0], [x, y, 0], [-x, y, 0]];
+    var uvs = [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]];
+    pts.forEach(function (p, i) {
+      m.pos.push(p[0], p[1], p[2]);
+      m.nor.push(0, 0, 1);
+      m.uv.push(uvs[i][0], uvs[i][1]);
+    });
+    PANEL_CACHE[key] = m;
     return m;
   }
   function mat4RotX(a) {
@@ -1981,13 +2081,34 @@
     var bkc = bgClear((state.mapControls || {}).bg);
     gl.clearColor(bkc[0], bkc[1], bkc[2], 1);
     curAmbient = (state.mapControls || {}).bg === 'day' ? 0.58 : (state.mapControls || {}).bg === 'off' ? 0.46 : 0.36;
+    curFogColor = bkc; curFogAmt = (state.mapControls || {}).bg === 'day' ? 0.22 : 0.45;
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     var orb = orbitEye(cam3d, bw, bh);
+    curCamPos = orb.eye;
     var proj = mat4Perspective(0.7, canvas.width / canvas.height, 0.1, 600);
     var viewM = mat4LookAt(orb.eye, orb.center, [0, 1, 0]);
     var vp = mat4Mul(proj, viewM);
     // ground (textured asphalt slab sized to the table)
     drawMesh(ctx, groundMesh(bw, bh), mat4TRS(bw / 2, -0.06, bh / 2, 0, 1), vp, { textures: guestTextures() });
+    // room dressing: wooden table frame + night-skyline backdrop (VTT feel)
+    (function () {
+      var GT3 = guestTextures();
+      var woodSide = { kd: [0.42, 0.31, 0.2], map: 'wood' };
+      var frLong = boxMeshCached('frL' + bw, bw + 3, 0.55, 1.5, woodSide, woodSide, 3);
+      var frShort = boxMeshCached('frS' + bh, 1.5, 0.55, bh, woodSide, woodSide, 1);
+      drawMesh(ctx, frLong, mat4TRS(bw / 2, 0.22, -0.75, 0, 1), vp, { textures: GT3 });
+      drawMesh(ctx, frLong, mat4TRS(bw / 2, 0.22, bh + 0.75, 0, 1), vp, { textures: GT3 });
+      drawMesh(ctx, frShort, mat4TRS(-0.75, 0.22, bh / 2, 0, 1), vp, { textures: GT3 });
+      drawMesh(ctx, frShort, mat4TRS(bw + 0.75, 0.22, bh / 2, 0, 1), vp, { textures: GT3 });
+      if ((state.mapControls || {}).bg !== 'day') {
+        var R = Math.max(bw, bh) * 1.9, PH = R * 0.8;
+        var panel = panelMesh(R * 2.4, PH, 'skyline', [0.16, 0.2, 0.3]);
+        drawMesh(ctx, panel, mat4TRS(bw / 2, PH / 2 - 3, -R, 0, 1), vp, { textures: GT3 });
+        drawMesh(ctx, panel, mat4TRS(bw / 2, PH / 2 - 3, bh + R, Math.PI, 1), vp, { textures: GT3 });
+        drawMesh(ctx, panel, mat4TRS(-R, PH / 2 - 3, bh / 2, Math.PI / 2, 1), vp, { textures: GT3 });
+        drawMesh(ctx, panel, mat4TRS(bw + R, PH / 2 - 3, bh / 2, -Math.PI / 2, 1), vp, { textures: GT3 });
+      }
+    })();
     // grid lines every 4 inches as thin boxes
     for (var gx = 4; gx < bw; gx += 4) {
       drawMesh(ctx, P.box, mat4Mul(mat4TRS(gx, 0.012, bh / 2, 0, 1), [0.05,0,0,0, 0,0.02,0,0, 0,0,bh,0, 0,0,0,1]), vp, { color: [0.45, 0.52, 0.65], alpha: 0.5 });
@@ -2167,6 +2288,7 @@
     var ctx = getGL(canvas);
     if (!ctx || !previewSel || !previewSel.model) return false;
     curAmbient = 0.5;
+    curFogAmt = 0.1; curFogColor = [0.05, 0.08, 0.15];
     var gl = ctx.gl;
     var P = prims();
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -2180,6 +2302,7 @@
     var dist = Math.max(4, camPrev.dist * base * 0.55);
     var eye = [dist * Math.cos(camPrev.pitch) * Math.sin(camPrev.yaw), dist * Math.sin(camPrev.pitch) + height * 0.4,
                dist * Math.cos(camPrev.pitch) * Math.cos(camPrev.yaw)];
+    curCamPos = eye;
     var proj = mat4Perspective(0.7, canvas.width / canvas.height, 0.05, 300);
     var vp = mat4Mul(proj, mat4LookAt(eye, [0, height * 0.45, 0], [0, 1, 0]));
     drawMesh(ctx, P.cyl, mat4Mul(mat4TRS(0, 0.03, 0, 0, 1), [base, 0, 0, 0, 0, 0.06, 0, 0, 0, 0, base, 0, 0, 0, 0, 1]), vp, { color: [0.16, 0.18, 0.22] });
@@ -2266,5 +2389,6 @@
     genBoxUV: genBoxUV,
     terrainMesh: terrainMesh,
     guestTextures: guestTextures,
+    panelMesh: panelMesh,
   };
 })();

@@ -650,3 +650,27 @@ dressing invisible from above. Rebuilt the layout:
 Honest limit (told to user): the community-table format is a
 top-down parts diagram — it cannot be a TTS-style environment. The
 guest WebGL view is the VTT surface; see next entry.
+
+## 2026-12-29 — Guest as virtual tabletop environment (room, frame, fog)
+
+User clarification: "The game is meant to be a virtual tabletop
+environment like Tabletop Simulator." The root community table
+cannot be that (flat-colour parts, top-down camera, no textures);
+the signed guest's WebGL view is the VTT surface. Environment pass:
+
+- Wooden table frame (procedural plank texture) around the play
+  surface, echoing the TTS table border in the user's screenshots.
+- Night skyline backdrop panels on four sides (procedural canvas:
+  gradient sky, lit building silhouettes, ground haze), skipped in
+  Day backdrop mode.
+- Distance fog in the shader (world-pos based, density by
+  Day/Night/Off backdrop) for depth; preview gets a light fog too.
+- Three facade variants (grey, slate+cyan neon, brick+amber neon)
+  picked per building; default 3D camera closer/lower
+  (dist 58, pitch 0.95).
+
+Verification: panel/texture-set smoke tests — suite 29/29 pass.
+Build: guest 840,579 B, validator PASS (unsigned warning only).
+Still honest limits vs TTS: no physics/object spawning, procedural
+(not authored) textures, minis look right only when the user's
+library OBJs are bound. Dev harness serves the new build (200).

@@ -162,12 +162,29 @@ describe('textured terrain geometry', () => {
   });
   test('terrainMesh picks textures by kind and caches by size', () => {
     const b = guest.terrainMesh('building', 8, 6, 5);
-    assert.equal(b.materials[0].map, 'facade');
+    assert.ok(b.materials[0].map.startsWith('facade'));
     assert.equal(b.materials[1].map, 'roof');
     assert.equal(guest.terrainMesh('building', 8, 6, 5), b);
     const c = guest.terrainMesh('cover', 10, 4, 1.8);
     assert.ok(c.materials[0].map.startsWith('container'));
     const s = guest.terrainMesh('cover', 2, 2, 1.8);
     assert.equal(s.materials[0].map, 'barrier');
+  });
+});
+
+describe('VTT room dressing geometry', () => {
+  test('panelMesh: single quad, full 0..1 UVs, named texture, cached', () => {
+    const m = guest.panelMesh(100, 60, 'skyline', [0.16, 0.2, 0.3]);
+    assert.equal(m.pos.length, 18);
+    assert.equal(m.uv.length, 12);
+    assert.equal(m.groups[0].count, 6);
+    assert.equal(m.materials[0].map, 'skyline');
+    assert.equal(guest.panelMesh(100, 60, 'skyline'), m);
+  });
+  test('guestTextures exposes environment set (null textures without canvas)', () => {
+    const T = guest.guestTextures();
+    for (const k of ['asphalt', 'facadeA', 'facadeB', 'facadeC', 'roof', 'wood', 'skyline', 'barrier', 'ruin']) {
+      assert.ok(k in T, k);
+    }
   });
 });

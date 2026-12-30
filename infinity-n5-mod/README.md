@@ -82,10 +82,14 @@ renders bound units as textured OBJ meshes (MTL + same-token textures)
 on a WebGL board with terrain blocks, orbit/zoom, and click-to-select /
 click-to-move; the 2D top-down view remains for manual play. Terrain is
 no longer flat-coloured primitives: buildings get procedurally
-generated canvas facade/roof textures (lit windows, rooftop huts),
+generated canvas facade/roof textures (lit windows, rooftop huts,
 large cover becomes shipping containers, small cover concrete
 barriers, and the ground is a textured asphalt slab, with Day/Night
-ambient levels. The table
+ambient levels. Since the root community table is a top-down parts
+diagram (no textures possible), the VTT *environment* lives here:
+wooden table frame, night-skyline room backdrop, distance fog,
+three facade variants (incl. neon-sign buildings), and a closer
+default camera. The table
 view also mirrors the reference TTS setup's HUD: a turn/orders panel
 (RED/BLUE TURN, orders left, per-group Impetuous/TacAware/Regular/
 Irregular/LT counts, refill on new round), Map Controls (deployment
