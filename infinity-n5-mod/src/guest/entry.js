@@ -105,7 +105,7 @@
     return {
       id: 'u' + unitSerial + '-' + Date.now().toString(36),
       side: side, name: name || 'Trooper', x: r1(x), y: r1(y),
-      orders: 0, hp: 1, maxHp: 1, weapon: '',
+      orders: 0, maxOrders: 0, hp: 1, maxHp: 1, weapon: '',
       // Rules profile (read by rules-adapter.js; defaults = line trooper).
       bs: 12, cc: 12, ph: 12, wip: 12, arm: 1, bts: 3, mov: 4, mov2: 4,
       s: 2, facing: side === 2 ? 270 : 90,
@@ -113,6 +113,7 @@
       weaponKey: '', weaponModeId: '', loadout: [], armyWeapons: {}, officialAbilities: [],
       unsupported: [], points: null, swc: null, combatGroup: null,
       lieutenant: false, en: '', trooperType: '', armyRef: null, factionId: null,
+      irregularTroop: false, impetuous: false, regularOrderCount: 0, lieutenantOrderCount: 0,
       modelBinding: null,
       states: { prone: false, camo: false, unconscious: false, dead: false },
       effects: [], traits: {},
@@ -129,6 +130,7 @@
       mapId: maps[0] ? maps[0].id : '',
       round: 1, activeSide: 1,
       score: { '1': 0, '2': 0 },
+      mapControls: { dz: 'off', grid: false, midline: false, quadrants: false, terrain: true, bg: 'night' },
       units: units,
       selectedId: units[0] ? units[0].id : null,
       lastDice: [],
@@ -179,6 +181,12 @@
       var base = makeUnit(u.side === 2 ? 2 : 1, u.name, num(u.x, 24), num(u.y, 24));
       base.id = String(u.id || base.id);
       base.orders = Math.max(0, Math.round(num(u.orders, 0)));
+      base.maxOrders = isFinite(Number(u.maxOrders))
+        ? Math.max(0, Math.round(Number(u.maxOrders))) : base.orders;
+      base.irregularTroop = !!u.irregularTroop;
+      base.impetuous = !!u.impetuous;
+      base.regularOrderCount = Math.max(0, Math.round(num(u.regularOrderCount, 0)));
+      base.lieutenantOrderCount = Math.max(0, Math.round(num(u.lieutenantOrderCount, 0)));
       base.maxHp = Math.max(1, Math.round(num(u.maxHp, 1)));
       base.hp = clamp(Math.round(num(u.hp, 1)), -1, base.maxHp);
       base.weapon = String(u.weapon || '');
@@ -229,6 +237,13 @@
       ? s.selectedId : s.units[0].id;
     s.lastDice = Array.isArray(s.lastDice) ? s.lastDice : [];
     s.log = Array.isArray(s.log) ? s.log.slice(0, 30) : [];
+    s.mapControls = (s.mapControls && typeof s.mapControls === 'object') ? s.mapControls : mcDefaults();
+    var mcIn = s.mapControls;
+    s.mapControls = {
+      dz: ['off', 'normal', 'plus4', 'plus8'].indexOf(mcIn.dz) >= 0 ? mcIn.dz : 'off',
+      grid: !!mcIn.grid, midline: !!mcIn.midline, quadrants: !!mcIn.quadrants,
+      terrain: mcIn.terrain !== false, bg: ['day', 'night', 'off'].indexOf(mcIn.bg) >= 0 ? mcIn.bg : 'night',
+    };
     if (!s.mapId) s.mapId = d.mapId;
     return s;
   }
@@ -292,6 +307,276 @@
         '>' + esc(getLabel(item)) + '</option>';
     }).join('');
   }
+
+  // ---- TTS-style table HUD: turn/orders panel, Map Controls, reference tables ----
+  // Layout mirrors the user's Tabletop Simulator Infinity setup: turn &
+  // orders tracker (active player, per-group order categories), Map
+  // Controls (deployment zones / grid / midline / quadrants / background),
+  // hex quick-menu, and Booty / MetaChemistry / Speedball reference popups.
+  // Booty & MetaChemistry charts transcribed from N5 V5.3 Official Rules
+  // PDF in the repo root (Booty Chart p.87, MetaChemistry Chart p.102).
+  var refPanel = null; // null | 'booty' | 'meta' | 'speedball' | 'help'
+  var refRoll = null;  // { die, label } for the open chart
+
+  var BOOTY_TABLE = [
+    [1, 2, '+1 ARM'], [3, 4, 'Light Flamethrower'], [5, 6, 'Grenades'],
+    [7, 8, 'DA CC Weapon'], [9, 9, 'Multispectral Visor L1'],
+    [10, 10, 'EXP CC Weapon'], [11, 11, 'Adhesive Launcher Rifle'],
+    [12, 12, 'TAG: Immunity (AP) · Other troop types: +2 ARM'],
+    [13, 13, 'Panzerfaust'], [14, 14, 'Monofilament CC Weapon'],
+    [15, 15, 'MOV 8-4'],
+    [16, 16, 'TAG: BS Attack (SHOCK) · Other troop types: Multi Rifle'],
+    [17, 17, 'Multi Sniper Rifle'],
+    [18, 18, 'TAG: Immunity (ARM) · Other troop types: +4 ARM'],
+    [19, 19, 'Mimetism (-6)'],
+    [20, 20, 'TAG: BS Attack (+1 B) · Other troop types: HMG'],
+  ];
+  var META_TABLE = [
+    [1, 3, '+3 PH'], [4, 5, 'Super-Jump'], [6, 7, 'Regeneration'],
+    [8, 10, 'Climbing Plus'], [11, 12, 'MOV 8-4'], [13, 14, '+6 BTS'],
+    [15, 15, 'No Wound Incapacitation'],
+    [16, 16, '+1 ARM + Immunity (ARM)'],
+    [17, 17, 'Dogged + Immunity (Enhanced)'],
+    [18, 18, 'MOV 6-4 + Super-Jump'], [19, 19, 'MOV 8-4 + Climbing Plus'],
+    [20, 20, '+3 PH + Regeneration'],
+  ];
+  var SPEEDBALL_ITEMS = [
+    ['VitaPack', 'short skill: restore 1 HP to an Unconscious VITA trooper'],
+    ['AutoRepairS', 'short skill: repair an Unconscious STR trooper'],
+    ['Switch On', 'short skill: remove Stunned / Targeted / Isolated / Imm-A/B'],
+    ['Jetpack', 'grants Super-Jump + JetPropulsion (S2 only)'],
+    ['Overkill', 'BS Attack +1 B, or Reload'],
+    ['NanoShield', 'automatic protection when picked up'],
+  ];
+
+  function tableRowFor(table, die) {
+    for (var i = 0; i < table.length; i++) {
+      if (die >= table[i][0] && die <= table[i][1]) return table[i];
+    }
+    return null;
+  }
+  function mcDefaults() {
+    return { dz: 'off', grid: false, midline: false, quadrants: false,
+             terrain: true, bg: 'night' };
+  }
+  function bgHex(bg) {
+    return bg === 'day' ? '#5b6d84' : bg === 'off' ? '#111827' : '#0d1526';
+  }
+  function bgClear(bg) {
+    return bg === 'day' ? [0.36, 0.43, 0.52] : bg === 'off' ? [0.07, 0.09, 0.15] : [0.05, 0.08, 0.15];
+  }
+  function dzDepth(mc, bh) {
+    if (!mc || mc.dz === 'off') return 0;
+    var base = bh * 0.25;
+    if (mc.dz === 'plus4') base += 4;
+    else if (mc.dz === 'plus8') base += 8;
+    return Math.min(base, bh * 0.45);
+  }
+  function hasTacAware(u) {
+    var abs = (u && u.officialAbilities) || [];
+    for (var i = 0; i < abs.length; i++) {
+      if (/tactical awareness/i.test(String(abs[i]))) return true;
+    }
+    return false;
+  }
+  // Remaining orders of one side, bucketed screenshot-style:
+  // Impetuous / TacAware / Regular / Irregular / LT, split by combat group.
+  function orderBreakdown(units, side) {
+    var byGroup = {};
+    (units || []).forEach(function (u) {
+      if (u.side !== side || u.states.dead) return;
+      var g = u.combatGroup != null ? String(u.combatGroup) : '1';
+      var row = byGroup[g] || { group: g, impetuous: 0, tacAware: 0, regular: 0, irregular: 0, lt: 0, total: 0 };
+      var ord = Math.max(0, Math.round(num(u.orders, 0)));
+      if (ord > 0) {
+        if (u.lieutenant) row.lt += ord;
+        else if (u.irregularTroop) row.irregular += ord;
+        else if (u.impetuous) row.impetuous += ord;
+        else row.regular += ord;
+        row.total += ord;
+        if (hasTacAware(u)) row.tacAware += 1;
+      }
+      byGroup[g] = row;
+    });
+    var groups = Object.keys(byGroup).map(function (k) { return byGroup[k]; })
+      .sort(function (a, b) { return Number(a.group) - Number(b.group); });
+    var total = { impetuous: 0, tacAware: 0, regular: 0, irregular: 0, lt: 0, total: 0 };
+    groups.forEach(function (r) {
+      total.impetuous += r.impetuous; total.tacAware += r.tacAware;
+      total.regular += r.regular; total.irregular += r.irregular;
+      total.lt += r.lt; total.total += r.total;
+    });
+    return { groups: groups, total: total };
+  }
+
+  function hudHtml() {
+    var side = state.activeSide;
+    var bd = orderBreakdown(state.units, side);
+    var title = side === 2 ? 'RED TURN' : 'BLUE TURN';
+    var color = side === 2 ? '#f87171' : '#60a5fa';
+    var th = 'style="padding:2px 8px;text-align:right;color:#94a3b8;font-weight:400"';
+    var td = 'style="padding:2px 8px;text-align:right"';
+    var rows = bd.groups.map(function (r) {
+      return '<tr><td style="padding:2px 8px;color:#cbd5e1">Group ' + esc(r.group) + '</td>' +
+        '<td' + td + '>' + r.impetuous + '</td><td' + td + '>' + r.tacAware + '</td>' +
+        '<td' + td + '>' + r.regular + '</td><td' + td + '>' + r.irregular + '</td>' +
+        '<td' + td + '>' + r.lt + '</td></tr>';
+    }).join('');
+    if (!rows) rows = '<tr><td colspan="6" style="padding:2px 8px;color:#64748b">No troops yet</td></tr>';
+    return '<div style="background:rgba(2,6,23,.85);border:1px solid #334155;border-radius:8px;padding:8px 10px;min-width:280px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+      '<strong style="color:' + color + '">' + title + '</strong>' +
+      '<span style="color:#94a3b8;font-size:12px">Round ' + state.round + ' · ' +
+      '<strong style="color:#e2e8f0">' + bd.total.total + ' orders left</strong></span>' +
+      '<button type="button" data-action="end-turn" style="background:#1e3a5f;color:#dbeafe;border:1px solid #3b82f6;border-radius:6px;padding:2px 10px;cursor:pointer">End turn</button></div>' +
+      '<table style="border-collapse:collapse;font-size:13px;margin-top:4px;width:100%">' +
+      '<tr><th' + th + '></th><th' + th + '>Impetuous</th><th' + th + '>TacAware</th>' +
+      '<th' + th + '>Regular</th><th' + th + '>Irregular</th><th' + th + '>LT</th></tr>' +
+      rows +
+      '<tr style="border-top:1px solid #334155"><td style="padding:2px 8px;color:#cbd5e1">Total</td>' +
+      '<td' + td + '>' + bd.total.impetuous + '</td><td' + td + '>' + bd.total.tacAware + '</td>' +
+      '<td' + td + '>' + bd.total.regular + '</td><td' + td + '>' + bd.total.irregular + '</td>' +
+      '<td' + td + '>' + bd.total.lt + '</td></tr></table></div>';
+  }
+
+  function mapControlsHtml() {
+    var mc = state.mapControls || mcDefaults();
+    function segBtn(action, label, active) {
+      return '<button type="button" data-action="' + action + '" style="border:1px solid #475569;border-radius:6px;padding:3px 10px;cursor:pointer;' +
+        (active ? 'background:#155e75;color:#fff' : 'background:#1e293b;color:#cbd5e1') + '">' + label + '</button>';
+    }
+    function toggleRow(label, action, on) {
+      return '<div style="display:flex;justify-content:space-between;align-items:center;margin:3px 0">' +
+        '<span style="color:#cbd5e1;font-size:13px">' + label + '</span>' +
+        '<button type="button" data-action="' + action + '" style="border:1px solid #475569;border-radius:6px;padding:2px 12px;cursor:pointer;' +
+        (on ? 'background:#155e75;color:#fff' : 'background:#1e293b;color:#94a3b8') + '">' + (on ? 'On' : 'Off') + '</button></div>';
+    }
+    return '<div style="background:rgba(2,6,23,.85);border:1px solid #334155;border-radius:8px;padding:8px 12px;min-width:250px">' +
+      '<div style="font-weight:700;color:#e2e8f0;margin-bottom:4px">Map Controls</div>' +
+      '<div style="display:flex;gap:6px;margin:4px 0">' +
+      '<button type="button" data-action="ref-open:help" style="flex:1;background:#164e63;color:#fff;border:1px solid #0e7490;border-radius:6px;padding:4px;cursor:pointer">Mission &amp; Help</button>' +
+      '<button type="button" data-action="turn180" style="flex:1;background:#164e63;color:#fff;border:1px solid #0e7490;border-radius:6px;padding:4px;cursor:pointer">Turn 180°</button></div>' +
+      '<div style="color:#cbd5e1;font-size:13px;margin-top:6px">Deployment Zones</div>' +
+      '<div style="display:flex;gap:4px;margin:3px 0;flex-wrap:wrap">' +
+      segBtn('mc-dz:off', 'Off', mc.dz === 'off') +
+      segBtn('mc-dz:normal', 'Normal', mc.dz === 'normal') +
+      segBtn('mc-dz:plus4', '+4 in', mc.dz === 'plus4') +
+      segBtn('mc-dz:plus8', '+8 in', mc.dz === 'plus8') + '</div>' +
+      '<div style="font-size:11px;color:#94a3b8">DZ span: P1 top (blue) · P2 bottom (red) · Exclusion Zone: N/A</div>' +
+      toggleRow('Grid', 'mc-t:grid', mc.grid) +
+      toggleRow('Midline', 'mc-t:midline', mc.midline) +
+      toggleRow('Quadrants', 'mc-t:quadrants', mc.quadrants) +
+      toggleRow('Terrain', 'mc-t:terrain', mc.terrain) +
+      '<div style="color:#cbd5e1;font-size:13px;margin-top:6px">Background</div>' +
+      '<div style="display:flex;gap:4px;margin:3px 0">' +
+      segBtn('mc-bg:day', 'Day', mc.bg === 'day') +
+      segBtn('mc-bg:night', 'Night', mc.bg === 'night') +
+      segBtn('mc-bg:off', 'Off', mc.bg === 'off') + '</div>' +
+      '<div style="color:#cbd5e1;font-size:13px;margin-top:6px">Reference Tables</div>' +
+      '<div style="display:flex;gap:4px;margin:3px 0">' +
+      segBtn('ref-open:booty', 'Booty', false) +
+      segBtn('ref-open:meta', 'Metachemistry', false) +
+      segBtn('ref-open:speedball', 'Speedball', false) + '</div></div>';
+  }
+
+  function hexMenuHtml() {
+    var mc = state.mapControls || mcDefaults();
+    function hex(action, label, title) {
+      return '<button type="button" data-action="' + action + '" title="' + esc(title) + '" style="width:86px;height:52px;margin:2px;cursor:pointer;' +
+        'background:#0f172a;color:#e2e8f0;border:1px solid #facc15;font-size:11px;font-weight:700;' +
+        'clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)">' + label + '</button>';
+    }
+    return '<div style="display:flex;justify-content:center;flex-wrap:wrap;margin:6px 0">' +
+      hex('ref-open:help', 'HELP', 'How to play this table') +
+      hex('hex-maps', 'MAPS', 'Jump to the map picker') +
+      hex('view-models', 'MODELS', 'Model library & armies') +
+      hex('ref-open:booty', 'REFERENCE', 'Booty / Metachemistry / Speedball') +
+      hex('mc-t:terrain', mc.terrain ? 'TERRAIN ✓' : 'TERRAIN', 'Show/hide terrain') +
+      '</div>';
+  }
+
+  function overlays2dHtml(bw, bh) {
+    var mc = state.mapControls || mcDefaults();
+    var out = '';
+    var depth = dzDepth(mc, bh);
+    if (depth > 0) {
+      out += '<div style="position:absolute;left:0;top:0;width:100%;height:' + (depth / bh * 100) +
+        '%;background:rgba(37,99,235,.25);border-bottom:2px dashed rgba(37,99,235,.9);pointer-events:none">' +
+        '<span style="font-size:11px;font-weight:700;color:#bfdbfe;padding:2px 6px">P1 DZ ' + r1(depth) + '″</span></div>';
+      out += '<div style="position:absolute;left:0;bottom:0;width:100%;height:' + (depth / bh * 100) +
+        '%;background:rgba(220,38,38,.25);border-top:2px dashed rgba(220,38,38,.9);pointer-events:none">' +
+        '<span style="font-size:11px;font-weight:700;color:#fecaca;padding:2px 6px">P2 DZ ' + r1(depth) + '″</span></div>';
+    }
+    if (mc.quadrants) {
+      var quads = [['0', '0', 'NW'], ['50%', '0', 'NE'], ['0', '50%', 'SW'], ['50%', '50%', 'SE']];
+      quads.forEach(function (q, i) {
+        out += '<div style="position:absolute;left:' + q[0] + ';top:' + q[1] + ';width:50%;height:50%;' +
+          'background:' + (i % 2 ? 'rgba(255,255,255,.07)' : 'rgba(255,255,255,.02)') + ';pointer-events:none">' +
+          '<span style="font-size:11px;font-weight:700;color:rgba(226,232,240,.85);padding:2px 6px">' + q[2] + '</span></div>';
+      });
+    }
+    if (mc.grid) {
+      [25, 50, 75].forEach(function (p) {
+        out += '<div style="position:absolute;left:' + p + '%;top:0;width:2px;height:100%;background:rgba(255,255,255,.4);pointer-events:none"></div>';
+        out += '<div style="position:absolute;left:0;top:' + p + '%;width:100%;height:2px;background:rgba(255,255,255,.4);pointer-events:none"></div>';
+      });
+    }
+    if (mc.midline) {
+      out += '<div style="position:absolute;left:0;top:calc(50% - 1px);width:100%;height:3px;background:#facc15;pointer-events:none"></div>';
+    }
+    return out;
+  }
+
+  function refPanelHtml() {
+    if (!refPanel) return '';
+    var tabs = [['booty', 'Booty'], ['meta', 'Metachemistry'], ['speedball', 'Speedball'], ['help', 'Help']];
+    var tabHtml = tabs.map(function (t) {
+      return '<button type="button" data-action="ref-open:' + t[0] + '" style="border:1px solid #475569;border-radius:6px;padding:3px 10px;cursor:pointer;' +
+        (refPanel === t[0] ? 'background:#155e75;color:#fff' : 'background:#1e293b;color:#cbd5e1') + '">' + t[1] + '</button>';
+    }).join(' ');
+    var body = '';
+    if (refPanel === 'booty' || refPanel === 'meta') {
+      var table = refPanel === 'booty' ? BOOTY_TABLE : META_TABLE;
+      var title = refPanel === 'booty' ? 'Booty Chart' : 'MetaChemistry Chart';
+      var when = refPanel === 'booty'
+        ? 'Roll once after placing the Booty trooper in Model form (Deployment). The item is added to their gear.'
+        : 'Roll once immediately after placing the MetaChemistry trooper (Deployment). The MOD/Special Skill is added.';
+      body = '<div style="color:#94a3b8;font-size:12px;margin:6px 0">' + when + '</div>' +
+        '<button type="button" data-action="ref-roll" style="background:#7c2d12;color:#fff;border:1px solid #ea580c;border-radius:6px;padding:4px 14px;cursor:pointer">Roll D20</button> ' +
+        (refRoll ? '<strong style="color:#facc15">Rolled ' + refRoll.die + ' — ' + esc(refRoll.label) + '</strong>' : '<span style="color:#64748b">No roll yet.</span>') +
+        '<table style="border-collapse:collapse;font-size:13px;margin-top:8px;width:100%">' +
+        table.map(function (r) {
+          var hit = refRoll && refRoll.die >= r[0] && refRoll.die <= r[1];
+          return '<tr style="' + (hit ? 'background:#713f12;color:#fff;font-weight:700' : 'color:#cbd5e1') + '">' +
+            '<td style="padding:2px 8px;border-bottom:1px solid #1e293b;white-space:nowrap">' +
+            (r[0] === r[1] ? r[0] : r[0] + '–' + r[1]) + '</td>' +
+            '<td style="padding:2px 8px;border-bottom:1px solid #1e293b">' + esc(r[2]) + '</td></tr>';
+        }).join('') + '</table>' +
+        '<div style="color:#64748b;font-size:11px;margin-top:6px">' + title + ' · N5 V5.3 Official Rules</div>';
+    } else if (refPanel === 'speedball') {
+      body = '<div style="color:#94a3b8;font-size:12px;margin:6px 0">Advanced Tool (A18): spend 2 Speedball tokens between ' +
+        'your Active Turns to drop 2 supply pods (first pod is a VitaPack). Pod lands on D20 ≤ 15, else scatter. ' +
+        'Items can be picked up by walking over the pod. Full drop/pickup adjudication lives in the bundled rules engine.</div>' +
+        SPEEDBALL_ITEMS.map(function (it) {
+          return '<div style="font-size:13px;color:#cbd5e1;padding:3px 0;border-bottom:1px solid #1e293b"><strong>' +
+            esc(it[0]) + '</strong> — ' + esc(it[1]) + '</div>';
+        }).join('');
+    } else {
+      body = '<div style="font-size:13px;color:#cbd5e1;line-height:1.55;margin-top:8px">' +
+        '<p><strong>Table:</strong> pick a map above; 2D view for measuring, 3D view for orbit/zoom. Click a token to select, click the board to move (rules-checked).</p>' +
+        '<p><strong>Turns:</strong> the HUD (top right) tracks live orders by group and type. <em>End turn</em> passes to the other player; starting Player 1\'s turn begins a new round and refills orders.</p>' +
+        '<p><strong>Shoot:</strong> select a unit, choose a target, press <em>Shoot (rules)</em> — declaration happens before any measuring, per the rules.</p>' +
+        '<p><strong>Armies:</strong> paste an official Army code to import catalog-accurate troopers.</p>' +
+        '<p><strong>Models:</strong> open the MODELS hex → link your local OBJ library and bind sculpts in Review models.</p>' +
+        '<p><strong>Map Controls:</strong> deployment-zone overlays, grid/midline/quadrants, terrain visibility, Day/Night backdrop. They are visual aids only.</p></div>';
+    }
+    return '<div style="position:fixed;inset:0;background:rgba(2,6,23,.72);z-index:60;display:flex;justify-content:center;align-items:flex-start;overflow:auto">' +
+      '<div style="background:#0f172a;border:1px solid #475569;border-radius:10px;padding:14px 16px;margin:36px 12px;max-width:580px;width:100%">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+      '<strong style="color:#e2e8f0">Reference</strong><span>' + tabHtml + '</span>' +
+      '<button type="button" data-action="ref-close" style="background:#334155;color:#fff;border:1px solid #64748b;border-radius:6px;padding:3px 10px;cursor:pointer">Close</button></div>' +
+      body + '</div></div>';
+  }
   function render() {
     if (!mount || !state) return;
     stopLoops();
@@ -302,8 +587,9 @@
     var weapons = getWeapons();
     var sel = selectedUnit();
 
+    var mcNow = state.mapControls || mcDefaults();
     var terrainHtml = '';
-    if (map && map.terrain) {
+    if (map && map.terrain && mcNow.terrain) {
       terrainHtml = map.terrain.map(function (t) {
         var w = Math.max(0.2, num(t.w, 1)), h = Math.max(0.2, num(t.h, 1));
         var left = clamp((num(t.x, 0) - w / 2) / bw * 100, 0, 100);
@@ -313,6 +599,7 @@
           '%;background:' + terrainColor(t.kind) + ';border:1px solid rgba(0,0,0,.35)"></div>';
       }).join('');
     }
+    var overlaysHtml = overlays2dHtml(bw, bh);
     var unitsHtml = state.units.map(function (u) {
       var left = clamp(u.x / bw * 100, 0, 100), top = clamp(u.y / bh * 100, 0, 100);
       var bg = u.side === 2 ? '#dc2626' : '#2563eb';
@@ -442,7 +729,7 @@
       ? 'Last roll: <strong>' + state.lastDice.join(', ') + '</strong>' : 'No dice rolled yet.';
 
     mount.innerHTML =
-      '<div style="font-family:sans-serif;color:#e2e8f0;padding:12px;max-width:980px;margin:0 auto">' +
+      '<div style="font-family:sans-serif;color:#e2e8f0;padding:12px;max-width:980px;margin:0 auto;background:' + bgHex(mcNow.bg) + ';border-radius:12px">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
       '<h1 style="margin:4px 0;font-size:20px">Ironfield N5 — table</h1>' +
       '<span id="n5-save-status" style="color:#94a3b8;font-size:12px">' + esc(dataError ? 'Data part: ' + dataError : 'Ready.') + '</span></div>' +
@@ -451,6 +738,9 @@
       '<button type="button" data-action="view-2d"' + (view === '2d' ? ' style="background:#facc15"' : '') + '>2D table</button>' +
       '<button type="button" data-action="view-models">Models &amp; armies</button>' +
       (collectionIndex ? '<span style="color:#64748b;font-size:12px">library: ' + collectionIndex.models.length + ' models</span>' : '') + '</div>' +
+      hexMenuHtml() +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:6px 0">' +
+      mapControlsHtml() + hudHtml() + '</div>' +
       '<div style="margin:6px 0;color:#cbd5e1;font-size:13px">' +
       'Map: <select id="n5-map">' + options(getMaps(), function (m) { return m.id; },
         function (m) { return m.name; }, state.mapId) + '</select> ' +
@@ -468,7 +758,7 @@
         : '<div id="n5-board" style="position:relative;width:min(94vw,720px);aspect-ratio:' + bw + '/' + bh +
       ';margin:8px auto;background:#334155;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:' +
       (100 / bw) + '% ' + (100 / bh) + '%;border:2px solid #64748b;cursor:pointer">' +
-      terrainHtml + unitsHtml + '</div>') +
+      terrainHtml + overlaysHtml + unitsHtml + '</div>') +
       '<div style="font-size:13px;color:#cbd5e1">Add trooper: ' +
       '<input id="n5-new-name" placeholder="Name" value=""> ' +
       '<select id="n5-new-side"><option value="1">Player 1</option><option value="2">Player 2</option></select> ' +
@@ -488,7 +778,7 @@
       '<button type="button" data-action="reset">Reset table</button> ' +
       '<button type="button" data-action="back">Back to library</button></div>' +
       '<div style="margin-top:8px;font-size:12px;color:#94a3b8;white-space:pre-line">' +
-      state.log.slice(0, 8).map(esc).join('\n') + '</div></div>';
+      state.log.slice(0, 8).map(esc).join('\n') + '</div>' + refPanelHtml() + '</div>';
     if (view === '3d') startBoard3D();
   }
   function stopLoops() {
@@ -615,6 +905,7 @@
         var y = side === 2 ? r1(clamp(45 - row * 3, 1, 47)) : r1(clamp(3 + row * 3, 1, 47));
         var u = makeUnit(side, prof.name, x, y);
         for (var k in prof) u[k] = prof[k];
+        u.maxOrders = u.orders || 0;
         state.units.push(u);
         if (!firstId) firstId = u.id;
       });
@@ -635,6 +926,27 @@
       sel.effects = (sel.effects || []).filter(function (e) { return e !== ek; });
       if (sel.hp <= 0) syncHealthFromHp(sel);
       commit(sel.name + ' effect cleared manually: ' + ek + '.');
+      return;
+    }
+    if (action.indexOf('mc-dz:') === 0) {
+      state.mapControls.dz = action.slice(7);
+      commit('Deployment zones: ' + state.mapControls.dz + '.');
+      return;
+    }
+    if (action.indexOf('mc-bg:') === 0) {
+      state.mapControls.bg = action.slice(7);
+      commit('Background: ' + state.mapControls.bg + '.');
+      return;
+    }
+    if (action.indexOf('mc-t:') === 0) {
+      var tk = action.slice(7);
+      state.mapControls[tk] = !state.mapControls[tk];
+      commit(tk + ' ' + (state.mapControls[tk] ? 'on' : 'off') + '.');
+      return;
+    }
+    if (action.indexOf('ref-open:') === 0) {
+      refPanel = action.slice(9);
+      render();
       return;
     }
     switch (action) {
@@ -661,6 +973,28 @@
         } else { view = 'models'; render(); }
         return;
       }
+      case 'ref-close': refPanel = null; refRoll = null; render(); return;
+      case 'ref-roll': {
+        var die = 1 + Math.floor(Math.random() * 20);
+        var tbl = refPanel === 'meta' ? META_TABLE : BOOTY_TABLE;
+        var row = tableRowFor(tbl, die);
+        refRoll = { die: die, label: row ? row[2] : '?' };
+        commit('Reference roll: D20 = ' + die + ' — ' + refRoll.label + '.');
+        return;
+      }
+      case 'hex-maps': {
+        render();
+        setTimeout(function () {
+          var el = document.getElementById('n5-map');
+          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 30);
+        return;
+      }
+      case 'turn180':
+        cam3d.yaw += Math.PI;
+        if (view !== '3d') view = '3d';
+        commit('Camera turned 180°.');
+        return;
       case 'back':
         if (port) port.postMessage({ kind: 'back' });
         return;
@@ -669,11 +1003,20 @@
         state = defaultState();
         commit('Table reset.');
         return;
-      case 'round-inc': state.round += 1; commit('Round ' + state.round + '.'); return;
+      case 'round-inc':
+        state.round += 1;
+        state.units.forEach(function (u) { u.orders = u.maxOrders || 0; });
+        state.activeSide = 1;
+        commit('Round ' + state.round + ' — orders refilled, Player 1 to move.');
+        return;
       case 'round-dec': state.round = Math.max(1, state.round - 1); commit('Round ' + state.round + '.'); return;
       case 'end-turn':
         if (state.activeSide === 1) { state.activeSide = 2; commit('Player 2 active turn.'); }
-        else { state.activeSide = 1; state.round += 1; commit('Player 1 active turn, round ' + state.round + '.'); }
+        else {
+          state.activeSide = 1; state.round += 1;
+          state.units.forEach(function (u) { u.orders = u.maxOrders || 0; });
+          commit('Player 1 active turn, round ' + state.round + ' — orders refilled.');
+        }
         return;
       case 'score1-inc': state.score['1'] += 1; commit('Score P1 ' + state.score['1'] + '.'); return;
       case 'score1-dec': state.score['1'] = Math.max(0, state.score['1'] - 1); commit('Score P1 ' + state.score['1'] + '.'); return;
@@ -702,7 +1045,7 @@
           commit('Removed ' + sel.name + '.');
         }
         return;
-      case 'order-inc': if (sel) { sel.orders += 1; commit(sel.name + ' orders: ' + sel.orders + '.'); } return;
+      case 'order-inc': if (sel) { sel.orders += 1; sel.maxOrders = Math.max(sel.maxOrders || 0, sel.orders); commit(sel.name + ' orders: ' + sel.orders + '.'); } return;
       case 'order-dec': if (sel) { sel.orders = Math.max(0, sel.orders - 1); commit(sel.name + ' orders: ' + sel.orders + '.'); } return;
       case 'hp-inc': if (sel) { sel.hp = clamp(sel.hp + 1, -1, sel.maxHp); syncHealthFromHp(sel); commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
       case 'attack': doAttack(); return;
@@ -1463,7 +1806,8 @@
     var bh = map ? num(map.tableHeight, 48) : 48;
     var P = prims();
     gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.clearColor(0.09, 0.11, 0.15, 1);
+    var bkc = bgClear((state.mapControls || {}).bg);
+    gl.clearColor(bkc[0], bkc[1], bkc[2], 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     var orb = orbitEye(cam3d, bw, bh);
     var proj = mat4Perspective(0.7, canvas.width / canvas.height, 0.1, 600);
@@ -1478,8 +1822,32 @@
     for (var gz = 4; gz < bh; gz += 4) {
       drawMesh(ctx, P.box, mat4Mul(mat4TRS(bw / 2, 0.012, gz, 0, 1), [bw,0,0,0, 0,0.02,0,0, 0,0,0.05,0, 0,0,0,1]), vp, { color: [0.45, 0.52, 0.65], alpha: 0.5 });
     }
+    // Map Controls overlays (DZ strips, quadrants, 12in grid, midline)
+    (function () {
+      var mc = state.mapControls || mcDefaults();
+      var depth = dzDepth(mc, bh);
+      if (depth > 0) {
+        drawMesh(ctx, P.box, mat4Mul(mat4TRS(bw / 2, 0.02, depth / 2, 0, 1), [bw,0,0,0, 0,0.04,0,0, 0,0,depth,0, 0,0,0,1]), vp, { color: [0.23, 0.51, 0.97], alpha: 0.3 });
+        drawMesh(ctx, P.box, mat4Mul(mat4TRS(bw / 2, 0.02, bh - depth / 2, 0, 1), [bw,0,0,0, 0,0.04,0,0, 0,0,depth,0, 0,0,0,1]), vp, { color: [0.86, 0.15, 0.15], alpha: 0.3 });
+      }
+      if (mc.quadrants) {
+        [[0,0],[1,0],[0,1],[1,1]].forEach(function (q, i) {
+          drawMesh(ctx, P.box, mat4Mul(mat4TRS(bw * (0.25 + q[0] * 0.5), 0.015, bh * (0.25 + q[1] * 0.5), 0, 1),
+            [bw / 2,0,0,0, 0,0.03,0,0, 0,0,bh / 2,0, 0,0,0,1]), vp, { color: [1, 1, 1], alpha: i % 2 ? 0.08 : 0.03 });
+        });
+      }
+      if (mc.grid) {
+        [0.25, 0.5, 0.75].forEach(function (f) {
+          drawMesh(ctx, P.box, mat4Mul(mat4TRS(bw * f, 0.03, bh / 2, 0, 1), [0.08,0,0,0, 0,0.05,0,0, 0,0,bh,0, 0,0,0,1]), vp, { color: [1, 1, 1], alpha: 0.5 });
+          drawMesh(ctx, P.box, mat4Mul(mat4TRS(bw / 2, 0.03, bh * f, 0, 1), [bw,0,0,0, 0,0.05,0,0, 0,0,0.08,0, 0,0,0,1]), vp, { color: [1, 1, 1], alpha: 0.5 });
+        });
+      }
+      if (mc.midline) {
+        drawMesh(ctx, P.box, mat4Mul(mat4TRS(bw / 2, 0.04, bh / 2, 0, 1), [bw,0,0,0, 0,0.06,0,0, 0,0,0.14,0, 0,0,0,1]), vp, { color: [0.98, 0.8, 0.1], alpha: 0.85 });
+      }
+    })();
     // terrain
-    if (map && map.terrain) {
+    if (map && map.terrain && (state.mapControls || {}).terrain !== false) {
       map.terrain.forEach(function (t) {
         var w = Math.max(0.2, num(t.w, 1)), h = Math.max(0.2, num(t.h, 1));
         var th = terrainHeight(t.kind);
@@ -1706,5 +2074,10 @@
     getCollectionIndex: function () { return collectionIndex; },
     parseOBJ: parseOBJ,
     buildCollectionIndex: buildCollectionIndex,
+    orderBreakdown: orderBreakdown,
+    tableRowFor: tableRowFor,
+    BOOTY_TABLE: BOOTY_TABLE,
+    META_TABLE: META_TABLE,
+    mcDefaults: mcDefaults,
   };
 })();

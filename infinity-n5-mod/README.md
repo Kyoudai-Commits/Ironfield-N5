@@ -80,7 +80,15 @@ the Review-models screen matches imported loadouts to sculpts with
 percentages, manual overrides, and a 3D preview. The **3D table** view
 renders bound units as textured OBJ meshes (MTL + same-token textures)
 on a WebGL board with terrain blocks, orbit/zoom, and click-to-select /
-click-to-move; the 2D top-down view remains for manual play. Files
+click-to-move; the 2D top-down view remains for manual play. The table
+view also mirrors the reference TTS setup's HUD: a turn/orders panel
+(RED/BLUE TURN, orders left, per-group Impetuous/TacAware/Regular/
+Irregular/LT counts, refill on new round), Map Controls (deployment
+zones Off/Normal/+4/+8 in, grid, midline, quadrants, terrain toggle,
+Day/Night/Off backdrop, 180° turn — overlays drawn in both 2D and 3D),
+a hex quick-menu (HELP/MAPS/MODELS/REFERENCE/TERRAIN), and popups for
+the Booty and MetaChemistry D20 charts (transcribed from the N5 V5.3
+PDF) plus a Speedball summary. Files
 never leave the device — the host asks permission and transfers buffers
 (`read`) only. The root community table's built-in Local collection
 (see repo-root README) remains the works-today path until Ironfield

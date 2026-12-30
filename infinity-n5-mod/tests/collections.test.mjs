@@ -95,3 +95,57 @@ describe('army -> collection matching', () => {
     assert.ok(sug.length >= 1);
   });
 });
+
+describe('turn HUD order breakdown', () => {
+  const U = (o) => ({
+    side: 1, orders: 0, lieutenant: false, irregularTroop: false, impetuous: false,
+    combatGroup: null, officialAbilities: [], states: { dead: false }, ...o,
+  });
+  test('buckets remaining orders by category and combat group', () => {
+    const units = [
+      U({ orders: 2, lieutenant: true, combatGroup: 1 }),
+      U({ orders: 1, combatGroup: 1 }),
+      U({ orders: 3, combatGroup: 2, officialAbilities: ['Tactical Awareness'] }),
+      U({ orders: 1, irregularTroop: true, combatGroup: 2 }),
+      U({ orders: 2, impetuous: true, combatGroup: 2 }),
+      U({ orders: 5, side: 2 }),
+      U({ orders: 4, states: { dead: true } }),
+    ];
+    const bd = guest.orderBreakdown(units, 1);
+    assert.equal(bd.total.lt, 2);
+    assert.equal(bd.total.regular, 4);
+    assert.equal(bd.total.irregular, 1);
+    assert.equal(bd.total.impetuous, 2);
+    assert.equal(bd.total.tacAware, 1);
+    assert.equal(bd.total.total, 9);
+    assert.equal(bd.groups.length, 2);
+    assert.equal(bd.groups[0].group, '1');
+    assert.equal(bd.groups[1].regular, 3);
+  });
+});
+
+describe('reference tables (transcribed from N5 V5.3 PDF)', () => {
+  test('Booty Chart rows', () => {
+    const T = guest.BOOTY_TABLE;
+    assert.equal(guest.tableRowFor(T, 1)[2], '+1 ARM');
+    assert.equal(guest.tableRowFor(T, 2)[2], '+1 ARM');
+    assert.equal(guest.tableRowFor(T, 3)[2], 'Light Flamethrower');
+    assert.ok(guest.tableRowFor(T, 12)[2].includes('Immunity (AP)'));
+    assert.equal(guest.tableRowFor(T, 15)[2], 'MOV 8-4');
+    assert.equal(guest.tableRowFor(T, 19)[2], 'Mimetism (-6)');
+    assert.equal(guest.tableRowFor(T, 20)[2], 'TAG: BS Attack (+1 B) · Other troop types: HMG');
+  });
+  test('MetaChemistry Chart rows', () => {
+    const T = guest.META_TABLE;
+    assert.equal(guest.tableRowFor(T, 1)[2], '+3 PH');
+    assert.equal(guest.tableRowFor(T, 3)[2], '+3 PH');
+    assert.equal(guest.tableRowFor(T, 10)[2], 'Climbing Plus');
+    assert.equal(guest.tableRowFor(T, 15)[2], 'No Wound Incapacitation');
+    assert.equal(guest.tableRowFor(T, 20)[2], '+3 PH + Regeneration');
+  });
+  test('charts cover D20 fully without gaps', () => {
+    for (const T of [guest.BOOTY_TABLE, guest.META_TABLE]) {
+      for (let d = 1; d <= 20; d++) assert.ok(guest.tableRowFor(T, d), 'die ' + d);
+    }
+  });
+});

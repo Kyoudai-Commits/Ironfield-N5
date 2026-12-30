@@ -549,3 +549,34 @@ building with same-token textures, matching); `rules-bundle.test.mjs`
 validator PASS (unsigned warning only — signature still pending).
 Real-client click-through needs the signed build; nothing about the
 signature requirement changed.
+
+## 2026-12-29 — TTS-style HUD: turn/orders panel, Map Controls, reference tables
+
+User supplied screenshots of their Tabletop Simulator Infinity setup
+(city mat, RED TURN order tracker, Map Controls rail, reference-table
+buttons, hex menus) as the target layout. Implemented in the guest:
+
+- **Turn/orders HUD** — active side banner (BLUE/RED TURN), orders
+  left, per-combat-group counts plus Total across Impetuous /
+  TacAware / Regular / Irregular / LT columns, computed live from
+  unit flags (lieutenant / irregularTroop / impetuous / Tactical
+  Awareness ability). End turn flips side; crossing into Player 1's
+  turn (or round-inc) refills orders from per-unit `maxOrders`
+  (captured at army import; manual order-inc raises the cap).
+- **Map Controls panel** — Deployment Zones Off/Normal/+4 in/+8 in
+  (quarter-table base, P1 top/blue, P2 bottom/red), Grid (12″ lines),
+  Midline, Quadrants, Terrain show/hide, Background Day/Night/Off,
+  Turn 180° (3D camera), all persisted in `state.mapControls`.
+  Overlays render in both the 2D board and the WebGL 3D board.
+- **Hex quick-menu** — HELP / MAPS / MODELS / REFERENCE / TERRAIN.
+- **Reference popups** — Booty Chart and MetaChemistry Chart with
+  D20 roller, transcribed from the repo's N5 V5.3 Official Rules PDF
+  (Booty p.87, MetaChemistry p.102; extracted via zlib stream text
+  and cross-checked), plus a Speedball (Advanced Tool A18) summary.
+  Charts cover D20 1–20 without gaps (verified by test).
+
+Verification: `tests/collections.test.mjs` now 8 tests (order
+breakdown buckets, both charts full coverage) + `rules-bundle` —
+25/25 pass total. Extension build: guest 825,130 B, container
+2,407,038 B, validator PASS (unsigned warning only). Root table
+unchanged. Dev harness serves the new build (HTTP 200).
