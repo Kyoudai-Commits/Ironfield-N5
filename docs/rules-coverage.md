@@ -44,7 +44,7 @@ as claims about the extension.
 | Roster / library / collection | — | Not used (manual faction-neutral table) | manual | manual |
 | Hub / sidebar UI | Ironfield docs (not N5) | `hub` heading "Skirmish hub"; menu [play, table-check, rules]; sidebar [measure, score, table-check, rules, home]; page "table-check": 3 toggles (Armies loaded / Mission chosen / Sides picked) + choice Mission size (Beginner/Standard/Large) + counter Rounds (1–3) | **automated** (native hub) | validated structurally by `tools/validate.py` (heading ≤64, menu 1–30, pages ≤12 with unique ids, controls ≤20, options 2–20, action pattern); not browser-verified (no shell browser) |
 | Engine version pin | Ironfield capabilities / docs | `engine` { apiVersion 1, minimumVersion 1.0.0-alpha.25 } | **automated** (native) | validated structurally by `tools/validate.py` (semver minimumVersion, apiVersion 1–65535); not browser-verified (browser checker not reachable) |
-| Game package size / limits | Ironfield budget (262144 B / ≤100 pieces / ≤600 parts / maxSideIn 240) | 43 pieces / 62 parts / 13 rigid bodies / 36,859 bytes; max table side 48 in | **automated** (validator checks all budgets) | `tools/validate.py` → PASS (2026-12-28); not browser-verified |
+| Game package size / limits | Ironfield budget (262144 B / ≤100 pieces / ≤600 parts / maxSideIn 240) | 51 pieces / 148 parts / 17 rigid bodies / 61,261 bytes; max table side 48 in | **automated** (validator checks all budgets) | `tools/validate.py` → PASS (2026-12-28); not browser-verified |
 
 ## Guest extension cross-reference (`infinity-n5-mod/`)
 

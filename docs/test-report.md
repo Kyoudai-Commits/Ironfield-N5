@@ -341,7 +341,7 @@ Branch `arena/7beb0aaa-ironfield-n5`, HEAD `d1fda01` (pushed, clean tree).
 **Current state**
 
 - Root manual table (`game.json`, `ironfield.community/1`, engine
-  alpha.25/api1): 43 pieces / 62 parts, `tools/validate.py` PASS.
+  alpha.25/api1): 51 pieces / 148 parts, `tools/validate.py` PASS.
   Manual play surface (lobby/camera/measure/sight/terrain/tokens/
   turns/score); `network.stun=false`, army budget unenforced.
 - Guest extension (`infinity-n5-mod/`, `ironfield.extension/1`,

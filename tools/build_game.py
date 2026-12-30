@@ -54,6 +54,18 @@ def pawn(pid, label, team, x, y, diameter, gem_c):
             {"kind": "gem", "x": 0, "y": 0.78 * s, "z": 0,
              "width": 0.40 * diameter, "height": 0.52 * s, "depth": 0.40 * diameter,
              "colour": gem_c},
+            {"kind": "sphere", "x": -0.34 * diameter, "y": 0.55 * s, "z": 0,
+             "width": 0.24 * diameter, "height": 0.24 * s, "depth": 0.24 * diameter,
+             "colour": cone_colour},
+            {"kind": "sphere", "x": 0.34 * diameter, "y": 0.55 * s, "z": 0,
+             "width": 0.24 * diameter, "height": 0.24 * s, "depth": 0.24 * diameter,
+             "colour": cone_colour},
+            {"kind": "box", "x": 0, "y": 0.45 * s, "z": -0.30 * diameter,
+             "width": 0.36 * diameter, "height": 0.42 * s, "depth": 0.18 * diameter,
+             "colour": base_c},
+            {"kind": "cylinder", "x": 0.16 * diameter, "y": 1.18 * s, "z": -0.10 * diameter,
+             "width": 0.05 * diameter, "height": 0.36 * s, "depth": 0.05 * diameter,
+             "colour": "#cbd5e1"},
         ],
     }
 
@@ -67,6 +79,22 @@ def ghost(pid, label, x, y, diameter, colour):
             {"kind": "cylinder", "x": 0, "y": 0.07, "z": 0,
              "width": r, "height": 0.14, "depth": r,
              "colour": colour},
+            {"kind": "gem", "x": 0, "y": 0.30, "z": 0,
+             "width": 0.45 * diameter, "height": 0.32, "depth": 0.45 * diameter,
+             "colour": colour},
+        ],
+    }
+
+def lamp(pid, label, x, y):
+    return {
+        "id": pid, "label": label, "team": "neutral", "shape": "tower",
+        "diameterIn": 0.6, "xIn": x, "yIn": y,
+        "physics": physics("anchored", "box"),
+        "parts": [
+            {"kind": "cylinder", "x": 0, "y": 1.1, "z": 0,
+             "width": 0.12, "height": 2.2, "depth": 0.12, "colour": "#2b3a46"},
+            {"kind": "gem", "x": 0, "y": 2.45, "z": 0,
+             "width": 0.42, "height": 0.4, "depth": 0.42, "colour": "#ffd36d"},
         ],
     }
 
@@ -91,6 +119,16 @@ pieces.append(cover("cover-8", "Zone cover B4", 10, 41, 1.8))
 # --- Low cover, red deploy zone (fewer cover pieces) ---
 pieces.append(cover("cover-9", "Zone cover R1", 42, 9, 1.8))
 pieces.append(cover("cover-10", "Zone cover R2", 41.5, 34, 1.8))
+
+# --- Scenery props: lamps at the lane corners + crates between buildings ---
+pieces.append(lamp("lamp-nw", "Lamp NW", 20.5, 10.5))
+pieces.append(lamp("lamp-ne", "Lamp NE", 27.5, 10.5))
+pieces.append(lamp("lamp-sw", "Lamp SW", 20.5, 37.5))
+pieces.append(lamp("lamp-se", "Lamp SE", 27.5, 37.5))
+pieces.append(cover("crate-w", "Crate W", 19, 24, 1.8, height=2.0))
+pieces.append(cover("crate-e", "Crate E", 29, 24, 1.8, height=2.0))
+pieces.append(cover("crate-n", "Crate N", 24, 18.5, 1.6, height=2.0))
+pieces.append(cover("crate-s", "Crate S", 24, 29.5, 1.6, height=2.0))
 
 # --- Pawns (model stand-ins) ---
 BLUE_GEM = "#93dbff"
@@ -155,7 +193,7 @@ game = {
         "turns": {"phases": "Deploy · Tactical · Impetuous · Orders · States", "movePhase": 0, "drawPhase": 0, "rounds": 3, "enforce": False},
         "tokens": {"x": 90, "y": 90, "label": "Orders", "start": 0, "cap": 99, "cardCost": 0},
         "camera": {"top": False, "zoom": 1},
-        "environment": {"grid": True, "mat": "#39424f", "intensity": 1},
+        "environment": {"grid": True, "mat": "#46536a", "intensity": 1.4},
         "deployment": {"axis": "Left / right", "depth": 8, "hide": True},
         "measure": {"units": "in", "precision": 1},
         "sight": {"pieces": False},
@@ -164,7 +202,7 @@ game = {
         "army": {"budget": 300, "enforce": False}
     },
     "design": {"players": 2, "privateHands": False},
-    "simulation": {"mode": "tabletop", "floor": "felt", "quality": "balanced"},
+    "simulation": {"mode": "tabletop", "floor": "felt", "quality": "high"},
     "hub": {
         "heading": "Skirmish hub",
         "menu": ["play", "page-table-check", "rules"],

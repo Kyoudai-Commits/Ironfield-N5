@@ -32,7 +32,7 @@ or TTS Workshop assets are included.
 - **Platform:** Ironfield virtual tabletop — `ironfield.community/1` manifest (the canonical exported package format).
 - **Engine:** 1.0.0-alpha.25 (from official `capabilities.json`).
 - **Manifest budget:** 262,144 bytes · 100 pieces · 600 parts · max sideIn 240.
-- **This package:** 43 pieces · 62 parts · 13 rigid bodies · hub home screen · ~36.9 KB manifest — comfortably inside budget.
+- **This package:** 51 pieces · 148 parts · 17 rigid bodies · hub home screen · ~61.3 KB manifest — comfortably inside budget.
 
 ## Installation
 

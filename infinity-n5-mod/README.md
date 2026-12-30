@@ -32,7 +32,7 @@ python3 scripts/validate.py                # structural validation (warns: appro
 
 Repo root (separate community package):
 ```bash
-python3 tools/build_game.py && python3 tools/validate.py   # 43 pieces, PASS
+python3 tools/build_game.py && python3 tools/validate.py   # 51 pieces, PASS
 ```
 
 ## External sources used (where useful, 2026-12-29)
