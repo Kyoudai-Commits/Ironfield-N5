@@ -403,4 +403,11 @@ made: `scripts/build.py` now accepts an issued signature via
 rebuilds deterministic so the same sources reproduce the signed
 parts), and `scripts/validate.py` no longer claims "unsigned" when
 a non-placeholder approval is present. Default builds remain
-byte-identical to the unsigned artifact above.
+byte-identical to the unsigned artifact above. The alpha.42 client
+verifies the signature both at import and before running parts, so
+there is no unsigned playtest path inside the real client (the
+docs' "playtest without installing" route is for community/design
+JSON drafts). For local testing, `infinity-n5-mod/dev-harness.html`
++ `dev-guest.html` simulate the client host in a browser (init
+handshake, data part, scoped-storage `store` op): serve
+`infinity-n5-mod/` over http and open `dev-harness.html`.
