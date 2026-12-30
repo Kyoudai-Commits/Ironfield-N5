@@ -1,0 +1,97 @@
+// Local model collections (extension guest): OBJ parsing, host-library
+// index building, and army<->collection matching through the bundled
+// rules engine. Mirrors the Table40 platform shape:
+//   <root>/Workshop/*.json  <root>/Models/*.obj  <root>/Images/*.{png,jpg,webp}
+import { test, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+execFileSync(process.execPath, [join(ROOT, 'scripts/bundle_rules.mjs')], { stdio: 'pipe' });
+
+const sandbox = {
+  console, structuredClone, atob, btoa, TextEncoder, TextDecoder, URL, fetch,
+  setTimeout, clearTimeout, Promise, Math, JSON, Object, Array, String, Number, Map, Set,
+};
+sandbox.window = sandbox;
+sandbox.globalThis = sandbox;
+sandbox.document = {
+  getElementById: () => null,
+  addEventListener: () => {},
+  body: { contains: () => false },
+};
+sandbox.addEventListener = () => {};
+sandbox.removeEventListener = () => {};
+sandbox.requestAnimationFrame = () => 0;
+sandbox.cancelAnimationFrame = () => {};
+vm.createContext(sandbox);
+vm.runInContext(readFileSync(join(ROOT, 'build/n5-rules.js'), 'utf8'), sandbox);
+vm.runInContext(readFileSync(join(ROOT, 'src/guest/entry.js'), 'utf8'), sandbox);
+
+const guest = sandbox.window.__ironfieldN5;
+const C = sandbox.N5Rules['army-collection'];
+
+const CUBE_OBJ = [
+  'mtllib cube.mtl',
+  'v 0 0 0', 'v 2 0 0', 'v 2 0 2', 'v 0 0 2',
+  'v 0 3 0', 'v 2 3 0', 'v 2 3 2', 'v 0 3 2',
+  'vt 0 0', 'vt 1 0', 'vt 1 1', 'vt 0 1',
+  'usemtl armour',
+  'f 1/1 2/2 3/3 4/4',
+  'f 5/1 6/2 7/3 8/4',
+].join('\n');
+
+describe('guest OBJ parser', () => {
+  test('parses positions, uvs, copied normals, and material groups', () => {
+    const mesh = guest.parseOBJ(CUBE_OBJ);
+    assert.equal(mesh.pos.length, 36); // 2 quads -> 4 triangles -> 12 verts * 3 coords
+    assert.equal(mesh.uv.length, 24);
+    assert.equal(mesh.nor.length, 36);
+    assert.equal(mesh.groups.length, 1);
+    assert.equal(mesh.materials[1].name, 'armour');
+  });
+  test('rejects empty OBJ', () => {
+    assert.throws(() => guest.parseOBJ('v 0 0 0\n'), /no faces/);
+  });
+});
+
+describe('collection index (host listing)', () => {
+  const listing = {
+    key: 'dev', unreadable: false,
+    files: ['Models/zhanshi.obj', 'Images/zhanshi.png', 'Models/lieutenant.obj', 'Workshop/collection.json'],
+    sizes: [1024, 2048, 512, 300], ids: ['h0', 'h1', 'h2', 'h3'], workshop: [],
+  };
+  test('indexes models with same-token textures and handles', () => {
+    const idx = guest.buildCollectionIndex(listing);
+    assert.equal(idx.models.length, 2);
+    const z = idx.modelByObjFile('Models/zhanshi.obj');
+    assert.ok(z, 'zhanshi found');
+    assert.equal(z.textureFile, 'Images/zhanshi.png');
+    assert.equal(idx.handleFor('models/ZHANSHI.OBJ'), 'h0');
+    assert.equal(idx.modelById(z.id), z);
+    assert.equal(idx.models.find((m) => m.objFile.endsWith('lieutenant.obj')).textureFile, null);
+  });
+});
+
+describe('army -> collection matching', () => {
+  test('matches by unitId/groupId and ranks name suggestions', () => {
+    const coll = C.createCollection({ name: 'Test' });
+    C.addModel(coll, { name: 'Zhanshi Combi Rifle', sculpt: 'zhanshi.obj', objFile: 'Models/zhanshi.obj', unitId: 101, groupId: 1 });
+    C.addModel(coll, { name: 'Lieutenant', sculpt: 'lieutenant.obj', objFile: 'Models/lieutenant.obj' });
+    const units = [guest.defaultState().units[0] || {
+      id: 'import-1-0', name: 'Zhanshi', en: 'Zhanshi', side: 1, points: 13,
+      armyRef: { unitId: 101, groupId: 1 }, armyWeapons: {}, factionId: 201,
+    }];
+    units[0].armyRef = { unitId: 101, groupId: 1 };
+    units[0].en = 'Zhanshi';
+    const res = C.matchArmyToCollection(units, coll, {});
+    assert.equal(res.results[0].status, 'matched');
+    assert.equal(res.results[0].model.objFile, 'Models/zhanshi.obj');
+    const sug = C.suggestModels(coll, units[0], { query: 'Lieutenant' });
+    assert.ok(sug.length >= 1);
+  });
+});

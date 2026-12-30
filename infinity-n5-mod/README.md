@@ -72,9 +72,16 @@ each), with `.gitattributes` marking `/game.json -text` and
 Models/armies are supplied separately (local collections), and its licence
 line keeps external material with its owners. This directory follows that
 packaging pattern only — no Table40 code or assets are included. Note: this
-extension declares `local-collections` and the client host exposes
-`pick`/`discover`/`read`/`rememberCollection` ops to guests, but our guest UI
-does not surface them yet (the board is a flat canvas, not a 3D scene). The
-working today-path is the root community table's built-in Local collection
-(see repo-root README); wiring guest-side collection import is future work
-for the signed extension.
+extension declares `local-collections`, and the guest now surfaces the
+host collection ops (`pick`/`discover`/`read`/`resumeCollection`/
+`forgetCollection`): **Models & armies** links a local library
+(`Workshop/*.json`, `Models/*.obj`, `Images/*`), indexes every OBJ, and
+the Review-models screen matches imported loadouts to sculpts with
+percentages, manual overrides, and a 3D preview. The **3D table** view
+renders bound units as textured OBJ meshes (MTL + same-token textures)
+on a WebGL board with terrain blocks, orbit/zoom, and click-to-select /
+click-to-move; the 2D top-down view remains for manual play. Files
+never leave the device — the host asks permission and transfers buffers
+(`read`) only. The root community table's built-in Local collection
+(see repo-root README) remains the works-today path until Ironfield
+signs this exact build for review.

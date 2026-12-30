@@ -514,3 +514,38 @@ extension descriptor; `tt`/`ha`/`Zk` remain signature-gated).
 - Workflow for the user (own PC only): load mod in TTS once → locate/export
   OBJs → stage 16 → Ironfield Local collection → Choose folder → Save choices.
   Rendering remains single-colour (no textures via community importer).
+
+## 2026-12-29 — Local model collections on the extension platform (Table40 layout)
+
+The user rejected the manual community-table rename workflow ("not the
+right layout/platform"). Implemented the signed-extension collection
+pipeline in the guest instead, mirroring Table40 1.3.10:
+
+- Host ops over the init port: `pick` (choose folder), `discover`
+  (scan usual library locations), `read(handle)` (transferred
+  ArrayBuffer), `resumeCollection`, `forgetCollection`. Descriptor
+  already declares `local-collections:1`.
+- Library indexing: `<root>/Workshop/*.json`, `<root>/Models/*.obj`,
+  `<root>/Images/*.{png,jpg,webp}` (flat folders classify by
+  extension). Collection JSON / TTS-save enrichment names models from
+  workshop samples + up to 6 small JSON files read whole.
+- **Models & armies** screen: Review-models rows per imported unit
+  (exact/stand-in/missing chips from `army-collection.js` scoring),
+  suggestion dropdowns with percentages, search box, per-unit
+  `modelBinding` persisted in table state.
+- Textured rendering: OBJ parser (v/vt/vn, groups, MTL `Kd`/`map_Kd`),
+  texture buffers via `read`, one-time unit normalisation with
+  min-Y base; WebGL preview per sculpt + **3D table** (terrain blocks,
+  orbit/zoom, tap-to-select, tap-to-move with rules move validation).
+  Unbound units render as coloured counter pawns. 2D view retained.
+- Dev harness (`dev-harness.html`) simulates the host collection
+  service: **Choose models library folder (dev host)** serves the
+  picked folder through the same listing format, so the full flow is
+  testable today in a browser (still not the real client).
+
+Verification: `tests/collections.test.mjs` 4/4 pass (OBJ parse, index
+building with same-token textures, matching); `rules-bundle.test.mjs`
+17/17 pass; extension build 802,809 B guest / 2,384,717 B container,
+validator PASS (unsigned warning only — signature still pending).
+Real-client click-through needs the signed build; nothing about the
+signature requirement changed.

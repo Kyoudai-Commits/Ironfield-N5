@@ -15,6 +15,8 @@
 <p id="status">Loading built parts from game.json…</p>
 <button id="clear-saved" type="button">Clear saved table state</button>
 <button id="reload-guest" type="button">Reload guest (keep saved state)</button>
+<button id="choose-library" type="button">Choose models library folder (dev host)</button>
+<input id="library-input" type="file" webkitdirectory multiple hidden>
 <iframe id="guest" src="dev-guest.html" title="N5 guest"></iframe>
 <script>
 (function () {
@@ -31,6 +33,59 @@
     try { localStorage.setItem(SAVED_KEY, JSON.stringify(obj)); } catch (e) { /* private mode */ }
   }
   function say(txt) { statusEl.textContent = txt; }
+
+  // --- Simulated host local-collections service (pick/discover/read/...) ---
+  // The real client shows a consent dialog, scans usual library locations,
+  // and transfers ArrayBuffers. Here you choose a folder once (Workshop/
+  // Models/Images shape, or a flat folder of .obj/.png/.json) and the
+  // harness serves it through the same listing format.
+  var LIB = null; // {listing, byHandle: {handle: File}}
+  var pendingLib = [];
+  var libraryInput = document.getElementById('library-input');
+
+  function buildListing(files) {
+    var entries = [];
+    files.forEach(function (f) {
+      var rel = f.webkitRelativePath || f.name;
+      var segs = rel.split('/');
+      var cat = null;
+      if (segs.indexOf('Models') >= 0) cat = 'Models';
+      else if (segs.indexOf('Images') >= 0) cat = 'Images';
+      else if (segs.indexOf('Workshop') >= 0) cat = 'Workshop';
+      else if (/\.obj$/i.test(f.name)) cat = 'Models';
+      else if (/\.(png|jpe?g|webp)$/i.test(f.name)) cat = 'Images';
+      else if (/\.json$/i.test(f.name)) cat = 'Workshop';
+      if (cat) entries.push({ file: f, cat: cat });
+    });
+    var byHandle = {};
+    var listing = { key: 'dev-library', unreadable: false, files: [], sizes: [], ids: [], workshop: [] };
+    entries.forEach(function (e, i) {
+      var handle = 'dev-handle-' + i;
+      byHandle[handle] = e.file;
+      listing.files.push(e.file.name);
+      listing.sizes.push(e.file.size);
+      listing.ids.push(handle);
+      if (e.cat === 'Workshop') listing.workshop.push({ index: i, name: e.file.name, sample: '', modified: e.file.lastModified || 0 });
+    });
+    return Promise.all(listing.workshop.map(function (w) {
+      var f = byHandle[listing.ids[w.index]];
+      return f.slice(0, 10240).text().then(function (t) { w.sample = t; }).catch(function () {});
+    })).then(function () { return { listing: listing, byHandle: byHandle }; });
+  }
+  document.getElementById('choose-library').addEventListener('click', function () {
+    libraryInput.click();
+  });
+  libraryInput.addEventListener('change', function () {
+    var files = Array.prototype.slice.call(libraryInput.files || []);
+    buildListing(files).then(function (lib) {
+      LIB = lib;
+      say('Host: library linked — ' + lib.listing.files.length + ' file(s) (' +
+        lib.listing.files.filter(function (n) { return /\.obj$/i.test(n); }).length + ' OBJ). ' +
+        'Guest pick/discover requests will use it.');
+      var pending = pendingLib; pendingLib = [];
+      pending.forEach(function (jp) { jp(LIB.listing); });
+    }).catch(function (e) { say('Host: library index failed: ' + e.message); });
+  });
 
   function startGuest(manifest) {
     guestReady = false;
@@ -57,7 +112,32 @@
       var started = new Date().toLocaleTimeString();
       ch.port2.onmessage = function (ev) {
         var m = ev.data || {};
-        if (m.op === 'store') {
+        if (m.op === 'pick' || m.op === 'discover') {
+          var replyList = function (listing) {
+            ch.port2.postMessage({ id: m.id, ok: true, value: listing });
+            say('Host: ' + m.op + ' -> listing with ' + listing.files.length + ' file(s).');
+          };
+          if (LIB) replyList(LIB.listing);
+          else {
+            pendingLib.push(replyList);
+            say('Guest asked to ' + m.op + ' a library. Use "Choose models library folder (dev host)" above, then the guest continues automatically.');
+          }
+        } else if (m.op === 'resumeCollection') {
+          if (LIB) { ch.port2.postMessage({ id: m.id, ok: true, value: LIB.listing }); }
+          else ch.port2.postMessage({ id: m.id, ok: false, error: 'No linked library in dev harness (choose a folder first).' });
+        } else if (m.op === 'forgetCollection') {
+          LIB = null;
+          say('Host: library forgotten (dev simulation).');
+          ch.port2.postMessage({ id: m.id, ok: true, value: true });
+        } else if (m.op === 'read') {
+          var f = LIB && LIB.byHandle[m.handle];
+          if (!f) ch.port2.postMessage({ id: m.id, ok: false, error: 'Unknown handle (link a library first).' });
+          else f.arrayBuffer().then(function (buf) {
+            ch.port2.postMessage({ id: m.id, ok: true, value: buf }, [buf]);
+          }).catch(function (e) {
+            ch.port2.postMessage({ id: m.id, ok: false, error: e.message });
+          });
+        } else if (m.op === 'store') {
           var saved = loadSaved();
           saved[m.key] = m.value;
           persistSaved(saved);
@@ -71,7 +151,8 @@
       };
       ch.port2.start();
       win.postMessage(
-        { kind: 'ironfield:init', version: 1, data: dataBuf, saved: loadSaved() },
+        { kind: 'ironfield:init', version: 1, data: dataBuf, saved: loadSaved(),
+          capabilities: { collectionMemory: true, linkedCollection: !!LIB }, game: { id: 'ironfield-n5', title: 'Infinity N5', version: '1.1.0' } },
         '*',
         [ch.port1]
       );
