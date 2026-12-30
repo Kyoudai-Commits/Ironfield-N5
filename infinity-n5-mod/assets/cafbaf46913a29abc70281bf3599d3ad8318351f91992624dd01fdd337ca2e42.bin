@@ -14490,7 +14490,18 @@ class GameStateBridge {
   function payloadFiles() { return (dataPayload && dataPayload.files) || {}; }
   function getMaps() {
     var igl = payloadFiles()['data/igl-maps.json'];
-    return (igl && igl.maps) || [];
+    var lobo = payloadFiles()['data/lobo-maps.json'];
+    var out = (igl && igl.maps) || [];
+    if (lobo && lobo.maps) {
+      var seen = {};
+      out.forEach(function (m) { seen[m.id] = true; });
+      lobo.maps.forEach(function (m) { if (!seen[m.id]) out.push(m); });
+    }
+    return out;
+  }
+  function mapSourceTag(m) {
+    var src = String((m && (m.category || m.source)) || '');
+    return /lobo/i.test(src) ? ' [Lobo]' : '';
   }
   function getWeapons() {
     var w = payloadFiles()['data/weapons.json'];
@@ -15932,7 +15943,7 @@ class GameStateBridge {
         var w = Math.max(0.2, num(t.w, 1)), h = Math.max(0.2, num(t.h, 1));
         var left = clamp((num(t.x, 0) - w / 2) / bw * 100, 0, 100);
         var top = clamp((num(t.y, 0) - h / 2) / bh * 100, 0, 100);
-        return '<div title="' + esc(t.kind) + '" style="position:absolute;left:' + left +
+        return '<div title="' + esc(t.label ? t.label + ' · ' + t.kind : t.kind) + '" style="position:absolute;left:' + left +
           '%;top:' + top + '%;width:' + (w / bw * 100) + '%;height:' + (h / bh * 100) +
           '%;background:' + terrainColor(t.kind) + ';border:1px solid rgba(0,0,0,.35)"></div>';
       }).join('');
@@ -16089,7 +16100,7 @@ class GameStateBridge {
       mapControlsHtml() + hudHtml() + '</div>' +
       '<div style="margin:6px 0;color:#cbd5e1;font-size:13px">' +
       'Map: <select id="n5-map">' + options(getMaps(), function (m) { return m.id; },
-        function (m) { return m.name; }, state.mapId) + '</select> ' +
+        function (m) { return m.name + mapSourceTag(m); }, state.mapId) + '</select> ' +
       (map ? esc(map.name) + ' · ' + bw + '×' + bh : 'no map data') +
       ' · Scenario: <select id="n5-scenario">' + options(getScenarios(), function (sc) { return sc.id; }, function (sc) { return sc.name; }, state.scenarioId || '') + '</select><br>' +
       'Round <button type="button" data-action="round-dec">−</button> <strong>' + state.round + '</strong> ' +
@@ -17635,7 +17646,9 @@ class GameStateBridge {
     if (kind === 'marker') return [0.86, 0.15, 0.15];
     return [0.36, 0.48, 0.29];
   }
-  function terrainHeight(kind) {
+  function terrainHeight(kind, stored) {
+    var s = Number(stored);
+    if (isFinite(s) && s > 0) return Math.min(24, s);
     return kind === 'building' ? 5 : kind === 'cover' ? 1.8 : 0.3;
   }
   function drawFallbackPawn(ctx, vp, u, base) {
@@ -17767,7 +17780,7 @@ class GameStateBridge {
       var GT = guestTextures();
       map.terrain.forEach(function (t) {
         var w = Math.max(0.2, num(t.w, 1)), h = Math.max(0.2, num(t.h, 1));
-        var th = terrainHeight(t.kind);
+        var th = terrainHeight(t.kind, t.height);
         var tx = num(t.x, 0), tz = num(t.y, 0);
         if (t.kind === 'terrain_zone') {
           drawMesh(ctx, P.box, mat4Mul(mat4TRS(tx, 0.05, tz, 0, 1), [w,0,0,0, 0,0.1,0,0, 0,0,h,0, 0,0,0,1]), vp, { color: [0.23, 0.51, 0.97], alpha: 0.4 });
@@ -18037,6 +18050,10 @@ class GameStateBridge {
     getInit: function () { return initData; },
     getData: function () { return dataPayload; },
     getState: function () { return state; },
+    getMaps: getMaps,
+    mapSourceTag: mapSourceTag,
+    getMap: getMap,
+    terrainHeight: terrainHeight,
     defaultState: defaultState,
     getBridge: function () {
       return (typeof GameStateBridge !== 'undefined') ? new GameStateBridge() : null;

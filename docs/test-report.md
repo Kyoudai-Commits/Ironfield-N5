@@ -869,3 +869,47 @@ rendering-enforced (state contains truth — same trust model as
 TTS); relay needs the real client's sign-in/room (openRelay)
 which the unsigned build cannot exercise until Ironfield signs
 this exact build; clocks tick per-device.
+
+
+## Update 2026-12-29 (later) — Lobo Portal map library
+
+Source: https://lobo-infinity-portal.vercel.app/maps (146 TTS map
+bags, R27). Sandbox egress blocks direct downloads, so bags came from
+the portal's own GitHub repo (split Lobo-R27-Map-Bags.zip reassembled
+locally). New extractor tools/extract_lobo_bags.py:
+- placements from each bag's embedded Lua header
+  (--<guid>,x,y,z,rotX,rotY,rotZ lines) -- authoritative over
+  contained-object transforms, which are sometimes staging-only
+  (sentinel (70,100,70) / off-table parking excluded: 455 pieces);
+- footprints + heights from each piece's CustomMesh .obj VERTEX
+  bounds at the URL's pinned git revision (git cat-file from a clone
+  that fetched all 179 pinned SHAs) x object scale, rotated by rotY;
+- kinds classified by nickname/mesh name + measured size
+  (building/cover/marker/terrain_zone), same schema as igl-maps.json
+  (centre-based x/y inches on 48x48, plus w/h/height/facing/label).
+
+Result: data/lobo-maps.json -- 146 maps, 12,661 terrain entries
+(3,640 building / 7,443 cover / 1,054 marker / 524 zone). 31% of
+meshes are Steam Workshop-hosted (not in the portal repo) and use
+kind-based fallback sizes. Only measurements are kept -- no meshes,
+textures or artwork copied. Desk pieces taller than 24" (Lobo sky
+deck props) clamp to 24" in the renderer.
+
+Guest: getMaps() merges IGL + Lobo (dedup by id; IGL first, so the
+default map is unchanged), picker labels carry a [Lobo] tag, 2D
+titles show piece labels, 3D uses stored heights
+(terrainHeight(kind, stored), clamped 24).
+
+Verification: node --check OK; build guest 913,221 B, data
+1,927,348 B; validator PASS (unsigned warning); tests 61/61
+(3 new: 146-map contract + kinds/labels, merged-payload decode,
+source tag + stored-height behaviour). Harness HTTP 200 on the
+current parts.
+
+Honest limits: ~31% fallback piece sizes; coarse kind guessing for
+platforms/stairs/bridges; rotation-frame flipped variants not
+modelled (canonical unflipped layout used); the pre-existing igl
+centre-vs-corner question is untouched (Lobo data is centre-based,
+matching the adapter). Still unsigned -- the Lobo maps ship inside
+the data part and need the same approval signature as everything
+else.
