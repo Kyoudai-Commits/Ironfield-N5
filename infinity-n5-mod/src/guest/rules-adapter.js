@@ -247,6 +247,13 @@
       k = String(k);
       if (PERSISTENT_EFFECTS.indexOf(k) >= 0 && out.states.indexOf(k) < 0) out.states.push(k);
     });
+    // Guest state tokens -> engine marker states (Discover/CAMO/Holo).
+    var TOKEN_STATE_MAP = { 'hidden-deployment': 'hiddenDeployment', 'holomask': 'holomask',
+      'impersonation': 'impersonation1', 'holoecho': 'holoecho', 'decoy': 'decoy' };
+    (Array.isArray(guest.tokens) ? guest.tokens : []).forEach(function (t) {
+      var rs = TOKEN_STATE_MAP[String(t)];
+      if (rs && out.states.indexOf(rs) < 0) out.states.push(rs);
+    });
     return out;
   }
 
@@ -457,6 +464,32 @@
     return { ok: true, can: true, spec: spec, result: result, armsKey: key, modeId: mode.id, diagnostics: diagnostics };
   }
 
+  // Discover (engine skills.discoverSpec/discoverResult): WIP roll to
+  // reveal an unrevealed marker. Sensor mode (+6, 8in) is retried when
+  // the ordinary attempt is illegal and the attacker has Sensor — that
+  // is also the only way to Discover Hidden Deployment tokens.
+  function discover(attackerGuest, targetGuest, allGuest, mapTerrain, turnKeyStr, weapons, rng) {
+    var R = rules();
+    var K = R && R.skills;
+    if (!K || !K.discoverSpec || !K.discoverResult) {
+      return { ok: false, can: false, reason: 'rules engine lacks Discover' };
+    }
+    var ra = toRulesUnit(attackerGuest, weapons);
+    var rb = toRulesUnit(targetGuest, weapons);
+    var terrain = terrainFor(allGuest, mapTerrain, weapons);
+    var spec = K.discoverSpec(ra, rb, terrain, { turn: turnKeyStr || '' });
+    if (!spec.can && ra.sensor) {
+      var specS = K.discoverSpec(ra, rb, terrain, { turn: turnKeyStr || '', sensor: true });
+      if (specS.can) spec = specS;
+    }
+    if (!spec.can) return { ok: false, can: false, reason: spec.reason || 'cannot Discover', spec: spec };
+    var die = 1 + Math.floor((rng || Math.random)() * 20);
+    var success = K.discoverResult(ra, rb, spec, die, turnKeyStr || '');
+    return { ok: true, can: true, success: !!success, die: die, automatic: !!spec.automatic,
+      sv: spec.sv, mods: spec.mods || [], initialLayer: spec.initialLayer,
+      biometric: !!spec.biometric, holo: !!spec.holo, spec: spec };
+  }
+
   global.N5RulesAdapter = {
     available: available,
     weaponEntryFor: weaponEntryFor,
@@ -470,6 +503,7 @@
     importArmyCode: importArmyCode,
     moveError: moveError,
     attack: attack,
-    terrainFor: terrainFor
+    terrainFor: terrainFor,
+    discover: discover
   };
 })(typeof window !== 'undefined' ? window : globalThis);

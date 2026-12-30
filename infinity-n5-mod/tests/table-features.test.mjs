@@ -3,12 +3,14 @@
 // state normalisation for the tools layer.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+execFileSync(process.execPath, [join(ROOT, 'scripts/bundle_rules.mjs')], { stdio: 'pipe' });
 const sandbox = {
   console, structuredClone, atob, btoa, TextEncoder, TextDecoder, URL, fetch,
   setTimeout, clearTimeout, setInterval, clearInterval, Promise, Math, JSON, Object, Array, String, Number, Map, Set,
@@ -115,5 +117,112 @@ describe('default state tools layer', () => {
     assert.equal(Object.keys(st.saves).length, 0);
     assert.equal(st.measure, null);
     assert.ok(st.units.every((u) => Array.isArray(u.tokens)));
+  });
+});
+
+describe('fog of war identity masking', () => {
+  const hiddenUnit = () => ({ side: 2, states: { camo: true }, tokens: [] });
+  const shownUnit = () => ({ side: 2, states: {}, tokens: [] });
+  test('identityHiddenFor matrix: referee/owner see truth, opponent does not', () => {
+    assert.equal(guest.identityHiddenFor('ref', 2, true), false);
+    assert.equal(guest.identityHiddenFor('2', 2, true), false);
+    assert.equal(guest.identityHiddenFor('1', 2, true), true);
+    assert.equal(guest.identityHiddenFor('1', 2, false), false);
+    assert.equal(guest.identityHiddenFor('1', 0, true), false);
+    assert.equal(guest.identityHiddenFor(null, 2, true), false);
+  });
+  test('unitIdentityHidden follows the active viewpoint', () => {
+    guest.setFogView('ref');
+    assert.equal(guest.unitIdentityHidden(hiddenUnit()), false);
+    guest.setFogView('1');
+    assert.equal(guest.unitIdentityHidden(hiddenUnit()), true);
+    assert.equal(guest.unitIdentityHidden(shownUnit()), false);
+    guest.setFogView('2');
+    assert.equal(guest.unitIdentityHidden(hiddenUnit()), false);
+    guest.setFogView('ref');
+    assert.equal(guest.getFogView(), 'ref');
+  });
+  test('token-hidden units count as hidden (hidden deployment / impersonation)', () => {
+    guest.setFogView('1');
+    assert.equal(guest.unitIdentityHidden({ side: 2, states: {}, tokens: ['hidden-deployment'] }), true);
+    assert.equal(guest.unitIdentityHidden({ side: 2, states: {}, tokens: ['impersonation'] }), true);
+    assert.equal(guest.unitIdentityHidden({ side: 2, states: {}, tokens: ['wound'] }), false);
+    guest.setFogView('ref');
+  });
+  test('revealGuestUnit clears camo state and hidden tokens only', () => {
+    const u = { states: { camo: true }, tokens: ['hidden-deployment', 'wound'] };
+    assert.equal(guest.revealGuestUnit(u), true);
+    assert.equal(u.states.camo, false);
+    assert.equal(u.tokens.join(','), 'wound');
+    assert.equal(guest.revealGuestUnit(u), false);
+  });
+  test('hasInfiltration/hasImpersonation read traits, fields and abilities', () => {
+    assert.equal(guest.hasInfiltration({ traits: { infiltration: true } }), true);
+    assert.equal(guest.hasInfiltration({ officialAbilities: ['Infiltration'] }), true);
+    assert.equal(guest.hasInfiltration({}), false);
+    assert.equal(guest.hasImpersonation({ tokens: ['impersonation'] }), true);
+    assert.equal(guest.hasImpersonation({ effects: ['imp2'] }), true);
+    assert.equal(guest.hasImpersonation({}), false);
+  });
+});
+
+describe('adapter Discover passthrough (engine skills.discoverSpec)', () => {
+  const sb2 = {
+    console, structuredClone, atob, btoa, TextEncoder, TextDecoder, URL, fetch,
+    setTimeout, clearTimeout, Promise, Math, JSON, Object, Array, String, Number, Map, Set,
+  };
+  sb2.window = sb2;
+  sb2.globalThis = sb2;
+  sb2.document = { getElementById: () => null, addEventListener: () => {} };
+  sb2.addEventListener = () => {};
+  vm.createContext(sb2);
+  vm.runInContext(readFileSync(join(ROOT, 'build/n5-rules.js'), 'utf8'), sb2);
+  vm.runInContext(readFileSync(join(ROOT, 'src/guest/rules-adapter.js'), 'utf8'), sb2);
+  const A = sb2.N5RulesAdapter;
+  const G = (over) => Object.assign({
+    id: 'x', side: 1, name: 'X', x: 24, y: 10, facing: 90, s: 2, hp: 1, maxHp: 1,
+    bs: 12, cc: 12, ph: 12, wip: 13, arm: 1, bts: 3, mov: 4, mov2: 4,
+    states: {}, tokens: [], traits: {}, effects: [], weapon: '', loadout: [],
+  }, over);
+  test('adapter exposes discover against the bundled skills module', () => {
+    assert.equal(typeof A.discover, 'function');
+  });
+  test('CAMO target: low die discovers, sets SV from WIP + range', () => {
+    const a = G({ id: 'a' });
+    const b = G({ id: 'b', side: 2, y: 15, facing: 270, states: { camo: true } });
+    const out = A.discover(a, b, [a, b], [], 'R1:P1', [], () => 0);
+    assert.equal(out.ok, true);
+    assert.equal(out.die, 1);
+    assert.equal(out.success, true);
+    assert.ok(out.sv >= 13, 'sv ' + out.sv);
+  });
+  test('CAMO target: high die fails', () => {
+    const a = G({ id: 'a' });
+    const b = G({ id: 'b', side: 2, y: 15, facing: 270, states: { camo: true } });
+    const out = A.discover(a, b, [a, b], [], 'R1:P1', [], () => 0.999);
+    assert.equal(out.ok, true);
+    assert.equal(out.success, false);
+  });
+  test('non-marker target cannot be Discovered', () => {
+    const a = G({ id: 'a' });
+    const b = G({ id: 'b', side: 2, y: 15, facing: 270 });
+    const out = A.discover(a, b, [a, b], [], 'R1:P1', [], () => 0);
+    assert.equal(out.ok, false);
+  });
+  test('guest impersonation token maps to engine IMP-1 (initialLayer 1)', () => {
+    const a = G({ id: 'a' });
+    const b = G({ id: 'b', side: 2, y: 15, facing: 270, tokens: ['impersonation'] });
+    const out = A.discover(a, b, [a, b], [], 'R1:P1', [], () => 0);
+    assert.equal(out.ok, true);
+    assert.equal(out.initialLayer, 1);
+  });
+  test('hidden-deployment token needs Sensor (retry path)', () => {
+    const aPlain = G({ id: 'a' });
+    const b = G({ id: 'b', side: 2, y: 15, facing: 270, tokens: ['hidden-deployment'] });
+    const denied = A.discover(aPlain, b, [aPlain, b], [], 'R1:P1', [], () => 0);
+    assert.equal(denied.ok, false);
+    const aSensor = G({ id: 'a', traits: { sensor: true } });
+    const allowed = A.discover(aSensor, b, [aSensor, b], [], 'R1:P1', [], () => 0);
+    assert.equal(allowed.ok, true);
   });
 });

@@ -116,7 +116,7 @@
       irregularTroop: false, impetuous: false, regularOrderCount: 0, lieutenantOrderCount: 0,
       modelBinding: null,
       states: { prone: false, camo: false, unconscious: false, dead: false },
-      effects: [], tokens: [], traits: {},
+      effects: [], tokens: [], noDiscoverTurn: '', traits: {},
     };
   }
   function defaultState() {
@@ -173,6 +173,11 @@
     if (t.immunities && t.immunities.length) bits.push('Immunity: ' + t.immunities.join('/'));
     if (t.sensor) bits.push('Sensor');
     if (t.biometricVisor) bits.push('Biometric Visor');
+    if (t.stealth) bits.push('Stealth');
+    if (t.camouflage) bits.push('Camouflage');
+    if (t.infiltration) bits.push('Infiltration' + (t.infiltrationPH ? ' (PH ' + t.infiltrationPH + ')' : ''));
+    if (t.impersonation) bits.push('Impersonation-' + t.impersonation);
+    if (t.forwardDeployment) bits.push('Forward Deployment');
     return bits.join(' · ');
   }
   function normalizeState(s) {
@@ -229,6 +234,7 @@
       var st = u.states || {};
       base.states = { prone: !!st.prone, camo: !!st.camo,
                       unconscious: !!st.unconscious, dead: !!st.dead };
+      base.noDiscoverTurn = String(u.noDiscoverTurn || '');
       base.tokens = Array.isArray(u.tokens)
         ? u.tokens.map(String).filter(function (t) { return tokenDef(t); }).slice(0, 24) : [];
       base.effects = Array.isArray(u.effects) ? u.effects.map(String).filter(Boolean).slice(0, 16) : [];
@@ -363,6 +369,7 @@
   var measureA = null, terrCorner = null;
   var selectedMarkerId = null, selectedTerrId = null;
   var clockTimer = null;
+  var fogView = 'ref'; // Fog of War viewpoint: 'ref' | '1' | '2'
   var refPanel = null; // null | 'booty' | 'meta' | 'speedball' | 'help'
   var refRoll = null;  // { die, label } for the open chart
 
@@ -664,9 +671,11 @@
       var d = markerDef(mk.kind);
       var isSel = mk.id === selectedMarkerId;
       var outline = isSel ? 'outline:3px solid #facc15;' : '';
-      var title = d.label + ' at (' + mk.x + ', ' + mk.y + ')' +
+      var mkMasked = markerLabelHidden(mk);
+      var title = mkMasked ? 'Unknown marker (Player ' + mk.owner + ')' :
+        d.label + ' at (' + mk.x + ', ' + mk.y + ')' +
         (mk.owner ? ' · Player ' + mk.owner : ' · unclaimed') +
-        (d.hidden && !mk.revealed ? ' · hidden' : '');
+        ((d.hidden || d.mine) && !mk.revealed ? ' · hidden' : '');
       if (isTemplateKind(mk.kind)) {
         var inside = unitsInTemplate(mk, state.units).map(function (u) { return u.name; });
         title += inside.length ? ' · covers: ' + inside.join(', ') : ' · covers: nobody';
@@ -686,7 +695,7 @@
           'transform-origin:0 50%;transform:translateY(-50%) rotate(' + num(mk.angle, 90) + 'deg);cursor:pointer;' +
           outline + 'pointer-events:auto"></div>';
       } else {
-        var hiddenNow = d.hidden && !mk.revealed;
+        var hiddenNow = mkMasked;
         var bgc = hiddenNow ? '#475569' : (mk.owner === 2 ? '#b91c1c' : mk.owner === 1 ? '#1d4ed8' : '#334155');
         out += '<button type="button" data-marker="' + esc(mk.id) + '" title="' + esc(title) + '" style="position:absolute;' +
           'left:' + (mk.x / bw * 100) + '%;top:' + (mk.y / bh * 100) + '%;width:5.2%;aspect-ratio:1;' +
@@ -850,6 +859,109 @@
     if (state.selectedId) tryMoveSelected(toX, toY);
   }
 
+
+  // ---- Fog of War: identity masking by viewpoint ----
+  // Infinity's information fog is about marker identity (CAMO, Hidden
+  // Deployment, Impersonation, Holoecho, Decoy): the marker's position
+  // is public, its owner/profile is not. fogView picks whose eyes we
+  // render through: 'ref' sees everything, '1'/'2' see as that player
+  // (hotseat honour system — pass the device between turns).
+  function identityHiddenFor(viewpoint, ownerSide, hidden) {
+    if (!hidden || viewpoint === 'ref' || viewpoint == null) return false;
+    var vp = Number(viewpoint);
+    if (!isFinite(vp) || !ownerSide) return false;
+    return vp !== Number(ownerSide);
+  }
+  function unitIsHidden(u) {
+    if (!u) return false;
+    if (u.states && u.states.camo) return true;
+    var drop = ['hidden-deployment', 'holomask', 'holoecho', 'decoy', 'impersonation'];
+    return (u.tokens || []).some(function (t) { return drop.indexOf(t) >= 0; });
+  }
+  function unitIdentityHidden(u) {
+    return !!u && identityHiddenFor(fogView, u.side, unitIsHidden(u));
+  }
+  function markerLabelHidden(mk) {
+    if (!mk) return false;
+    var d = markerDef(mk.kind);
+    return identityHiddenFor(fogView, mk.owner, !mk.revealed && !!(d.hidden || d.mine));
+  }
+  function displayNameFor(u) {
+    return unitIdentityHidden(u) ? 'the unidentified marker' : (u ? u.name : '?');
+  }
+  function setFogView(v) {
+    fogView = (v === '1' || v === '2' || v === 1 || v === 2) ? String(v) : 'ref';
+  }
+  function getFogView() { return fogView; }
+  function revealGuestUnit(u) {
+    if (!u) return false;
+    var changed = false;
+    if (u.states && u.states.camo) { u.states.camo = false; changed = true; }
+    var drop = ['hidden-deployment', 'holomask', 'holoecho', 'decoy', 'impersonation'];
+    if (Array.isArray(u.tokens)) {
+      var before = u.tokens.length;
+      u.tokens = u.tokens.filter(function (t) { return drop.indexOf(t) < 0; });
+      if (u.tokens.length !== before) changed = true;
+    }
+    return changed;
+  }
+  function hasInfiltration(u) {
+    if (!u) return false;
+    if (u.infiltration || (u.traits && u.traits.infiltration)) return true;
+    return (u.officialAbilities || []).some(function (a) { return /infiltration/i.test(String(a)); });
+  }
+  function hasImpersonation(u) {
+    if (!u) return false;
+    if (u.impersonation || (u.traits && u.traits.impersonation)) return true;
+    if (hasToken(u, 'impersonation')) return true;
+    if ((u.effects || []).indexOf('imp2') >= 0) return true;
+    return (u.officialAbilities || []).some(function (a) { return /impersonation/i.test(String(a)); });
+  }
+  function doDiscover() {
+    var sel = selectedUnit();
+    var tgtEl = document.getElementById('n5-attack-target');
+    var target = tgtEl ? guestById(tgtEl.value) : null;
+    var A = rulesAdapter();
+    if (!sel || !target) { commit('Select a Discoverer and a target first.'); return; }
+    if (!A || !A.discover) { commit('Rules engine Discover unavailable: adjudicate manually (WIP roll vs the marker).'); return; }
+    if (sel.side !== state.activeSide) {
+      commit(sel.name + ' cannot Discover: Player ' + state.activeSide + ' is the active side.'); return;
+    }
+    if (!(sel.orders > 0)) { commit(sel.name + ' needs an order to Discover: use + Orders first.'); return; }
+    var turnKeyStr = 'R' + state.round + ':P' + state.activeSide;
+    if (target.noDiscoverTurn === turnKeyStr && unitIsHidden(target)) {
+      commit(sel.name + ' already failed to Discover that marker this turn (one attempt per marker per turn).'); return;
+    }
+    var out;
+    try {
+      out = A.discover(sel, target, state.units, allTerrain(), turnKeyStr, getWeapons(), Math.random);
+    } catch (e) {
+      commit('Discover engine error: ' + e.message);
+      return;
+    }
+    if (!out.ok) { commit(sel.name + ' cannot Discover ' + displayNameFor(target) + ': ' + out.reason + '.'); return; }
+    spendOrder(sel);
+    var bd = 'SV ' + out.sv + ' (die ' + out.die + ')' +
+      (out.automatic ? ' — automatic (MSV3)' : '') +
+      (out.mods && out.mods.length
+        ? ' [' + out.mods.filter(function (m) { return m[1]; }).map(function (m) { return m[0] + ' ' + fmtMod(m[1]); }).join(', ') + ']'
+        : '');
+    if (out.success) {
+      if (out.initialLayer === 1 && !out.biometric && !out.holo) {
+        target.effects = Array.isArray(target.effects) ? target.effects : [];
+        if (target.effects.indexOf('imp2') < 0) target.effects.push('imp2');
+        commit(sel.name + ' Discovers ' + target.name + ': ' + bd + ' — revealed as IMP-2 (still disguised; needs Biometric Visor or a second Discover).');
+      } else {
+        revealGuestUnit(target);
+        commit(sel.name + ' Discovers ' + target.name + ': ' + bd + ' — the marker is revealed as the real trooper.');
+      }
+    } else {
+      target.noDiscoverTurn = turnKeyStr;
+      commit(sel.name + ' fails to Discover ' + displayNameFor(target) + ': ' + bd +
+        '. One Discover attempt per marker per turn.');
+    }
+  }
+
   function tableRowFor(table, die) {
     for (var i = 0; i < table.length; i++) {
       if (die >= table[i][0] && die <= table[i][1]) return table[i];
@@ -973,6 +1085,13 @@
       segBtn('mc-bg:day', 'Day', mc.bg === 'day') +
       segBtn('mc-bg:night', 'Night', mc.bg === 'night') +
       segBtn('mc-bg:off', 'Off', mc.bg === 'off') + '</div>' +
+      '<div style="color:#cbd5e1;font-size:13px;margin-top:6px">Fog of War viewpoint</div>' +
+      '<div style="display:flex;gap:4px;margin:3px 0;flex-wrap:wrap">' +
+      segBtn('fogview:ref', 'Referee', fogView === 'ref') +
+      segBtn('fogview:1', 'P1 view', fogView === '1') +
+      segBtn('fogview:2', 'P2 view', fogView === '2') + '</div>' +
+      '<div style="font-size:11px;color:#94a3b8">Enemy CAMO / hidden / impersonation identities render as ? markers. Hotseat honour system: pass the device between turns.</div>' +
+      '<div style="color:#cbd5e1;font-size:13px;margin-top:6px">Reference Tables</div>' +
       '<div style="color:#cbd5e1;font-size:13px;margin-top:6px">Reference Tables</div>' +
       '<div style="display:flex;gap:4px;margin:3px 0">' +
       segBtn('ref-open:booty', 'Booty', false) +
@@ -1026,6 +1145,20 @@
     if (mc.midline) {
       out += '<div style="position:absolute;left:0;top:calc(50% - 1px);width:100%;height:3px;background:#facc15;pointer-events:none"></div>';
     }
+    var selU = selectedUnit();
+    if (selU && hasInfiltration(selU) && !selU.states.dead) {
+      var baseDepth2 = Math.max(depth, bh * 0.25);
+      var reach2 = hasImpersonation(selU) ? bh : bh / 2;
+      var ext2 = Math.max(0, reach2 - baseDepth2);
+      if (ext2 > 0) {
+        var topPct = selU.side === 1 ? (baseDepth2 / bh * 100) : ((bh - reach2) / bh * 100);
+        out += '<div style="position:absolute;left:0;top:' + topPct + '%;width:100%;height:' + (ext2 / bh * 100) +
+          '%;background:rgba(168,85,247,.20);border-top:2px dashed #a855f7;border-bottom:2px dashed #a855f7;pointer-events:none">' +
+          '<span style="font-size:11px;font-weight:700;color:#e9d5ff;padding:2px 6px">' +
+          (hasImpersonation(selU) ? 'Impersonation attempt (WIP roll)' : 'Infiltration reach — to the midline (PH-3 roll)') +
+          '</span></div>';
+      }
+    }
     return out;
   }
 
@@ -1073,7 +1206,8 @@
         '<p><strong>Armies:</strong> paste an official Army code to import catalog-accurate troopers.</p>' +
         '<p><strong>Models:</strong> open the MODELS hex → link your local OBJ library and bind sculpts in Review models.</p>' +
         '<p><strong>Map Controls:</strong> deployment-zone overlays, grid/midline/quadrants, terrain visibility, Day/Night backdrop. They are visual aids only.</p>' +
-        '<p><strong>Tools:</strong> Measure (click two points), Place pieces — templates, objectives, mines, HVTs, hidden markers (2D board; click a piece to claim/score/remove it), and free terrain rectangles that feed the rules checks. <strong>State tokens:</strong> toggle TTS-style tokens on the selected trooper; States Phase clears Stunned/Unloaded. <strong>Map Saver:</strong> store named layouts and reload them. <strong>Clock/command tokens:</strong> in the turn HUD.</p></div>';
+        '<p><strong>Tools:</strong> Measure (click two points), Place pieces — templates, objectives, mines, HVTs, hidden markers (2D board; click a piece to claim/score/remove it), and free terrain rectangles that feed the rules checks. <strong>State tokens:</strong> toggle TTS-style tokens on the selected trooper; States Phase clears Stunned/Unloaded. <strong>Map Saver:</strong> store named layouts and reload them. <strong>Clock/command tokens:</strong> in the turn HUD.</p>' +
+        '<p><strong>Fog of War:</strong> the Map Controls viewpoint (Referee / P1 / P2) hides enemy CAMO, Hidden Deployment and Impersonation identities behind ? markers. <em>Discover (rules)</em> reveals them with the engine WIP roll (Sensor discovers Hidden Deployment at 6″ or less), and a marker reveals itself when it declares a move or shot. Infiltrators show their extended deployment strip when selected.</p></div>';
     }
     return '<div style="position:fixed;inset:0;background:rgba(2,6,23,.72);z-index:60;display:flex;justify-content:center;align-items:flex-start;overflow:auto">' +
       '<div style="background:#0f172a;border:1px solid #475569;border-radius:10px;padding:14px 16px;margin:36px 12px;max-width:580px;width:100%">' +
@@ -1107,23 +1241,29 @@
     var overlaysHtml = overlays2dHtml(bw, bh);
     var unitsHtml = state.units.map(function (u) {
       var left = clamp(u.x / bw * 100, 0, 100), top = clamp(u.y / bh * 100, 0, 100);
-      var bg = u.side === 2 ? '#dc2626' : '#2563eb';
+      var masked = unitIdentityHidden(u);
+      var bg = masked ? '#475569' : (u.side === 2 ? '#dc2626' : '#2563eb');
       var outline = u.id === state.selectedId ? 'outline:3px solid #facc15;' : '';
       var dim = u.states.dead ? 'opacity:.35;' : '';
       var prone = u.states.prone ? 'transform:translate(-50%,-50%) rotate(90deg);' : 'transform:translate(-50%,-50%);';
       var fxCount = (u.effects || []).length + (u.tokens || []).length;
-      var titleText = u.name + (u.states.camo ? ' · Camo' : '') + (u.states.unconscious ? ' · Unconscious' : '') +
+      var titleText = masked ? 'Unidentified marker (Player ' + u.side + ')' :
+        u.name + (u.states.camo ? ' · Camo' : '') + (u.states.unconscious ? ' · Unconscious' : '') +
         (fxCount ? ' · ' + (u.effects || []).join(', ') + ((u.tokens || []).length ? ' · ' + (u.tokens || []).join(', ') : '') : '');
       return '<button type="button" data-unit="' + esc(u.id) + '" title="' + esc(titleText) + '" style="position:absolute;left:' +
         left + '%;top:' + top + '%;width:6%;aspect-ratio:1;border-radius:50%;border:2px solid #fff;color:#fff;font-weight:700;font-size:11px;cursor:pointer;' +
-        outline + dim + prone + 'background:' + bg + '">' + esc(initials(u.name)) +
-        (u.orders ? '<span style="position:absolute;top:-4px;right:-4px;background:#facc15;color:#111;border-radius:8px;padding:0 4px;font-size:10px">' + u.orders + '</span>' : '') +
+        outline + dim + prone + 'background:' + bg + '">' + (masked ? '?' : esc(initials(u.name))) +
+        (u.orders && !masked ? '<span style="position:absolute;top:-4px;right:-4px;background:#facc15;color:#111;border-radius:8px;padding:0 4px;font-size:10px">' + u.orders + '</span>' : '') +
         (fxCount ? '<span style="position:absolute;bottom:-4px;left:-4px;background:#f59e0b;color:#111;border-radius:9999px;padding:0 4px;font-size:10px;font-weight:700">' + fxCount + '</span>' : '') +
         '</button>';
     }).join('');
 
     var selHtml = '';
-    if (sel) {
+    if (sel && unitIdentityHidden(sel)) {
+      selHtml = '<div style="border:2px dashed #64748b;border-radius:8px;padding:8px;margin-top:8px;background:rgba(15,23,42,.55)">' +
+        '<strong>Unidentified marker (Player ' + sel.side + ')</strong><br>' +
+        '<span style="color:#94a3b8;font-size:12px">Fog of War viewpoint: its identity is hidden. An enemy trooper can Discover it (WIP roll from the selected trooper), it reveals itself by declaring a move or shot, or switch to the Referee view.</span></div>';
+    } else if (sel) {
       var weaponOpts = '<option value="">— manual —</option>' + options(weapons,
         function (w) { return w.name; }, function (w) { return w.name; }, sel.weapon);
       function toggleBtn(key, label) {
@@ -1132,7 +1272,7 @@
       }
       var foes = state.units.filter(function (u) { return u.side !== sel.side && !u.states.dead; });
       var targetOpts = foes.map(function (u) {
-        return '<option value="' + esc(u.id) + '">' + esc(u.name) + ' (P' + u.side + ')</option>';
+        return '<option value="' + esc(u.id) + '">' + esc(unitIdentityHidden(u) ? 'Unidentified marker' : u.name) + ' (P' + u.side + ')</option>';
       }).join('');
       function statInput(id, label, v) {
         return label + ' <input id="' + id + '" type="number" min="0" max="20" value="' +
@@ -1223,7 +1363,9 @@
         ' <button type="button" data-action="remove-unit">Remove</button><br>' +
         'Shoot: <select id="n5-attack-target">' + targetOpts + '</select> ' +
         '<button type="button" data-action="attack" ' +
-        (foes.length ? '' : 'disabled') + '>Shoot (rules)</button>' +
+        (foes.length ? '' : 'disabled') + '>Shoot (rules)</button> ' +
+        '<button type="button" data-action="discover" ' +
+        (foes.length ? '' : 'disabled') + ' title="WIP roll to reveal a CAMO/hidden marker (rules engine)">Discover (rules)</button>' +
         (rulesAdapter() ? '' : ' <span style="color:#f59e0b">rules engine unavailable — manual play</span>') +
         '</div>';
     }
@@ -1381,11 +1523,12 @@
       if (target.effects.indexOf(surv) < 0) target.effects.push(surv);
     }
     if (target.hp <= 0) syncHealthFromHp(target);
+    var atkReveal = revealGuestUnit(sel);
     spendOrder(sel);
     var hits = detail && detail.incoming ? detail.incoming.hits : null;
     var bdText = attackBreakdown(out);
     var fxText = attackEffects.length ? ' Effects: ' + attackEffects.join(', ') + '.' : '';
-    commit(sel.name + ' shoots ' + target.name + ' (target SV ' + out.spec.sv + ')' +
+    commit((atkReveal ? sel.name + ' revealed from marker. ' : '') + sel.name + ' shoots ' + target.name + ' (target SV ' + out.spec.sv + ')' +
       (bdText ? ' [' + bdText + ']' : '') +
       (hits != null ? ', ' + hits + ' hit(s)' : '') +
       (wounds > 0 ? ' — ' + wounds + ' wound(s); ' + target.name + ' HP ' + target.hp + '/' + target.maxHp +
@@ -1436,6 +1579,11 @@
       sel.effects = (sel.effects || []).filter(function (e) { return e !== ek; });
       if (sel.hp <= 0) syncHealthFromHp(sel);
       commit(sel.name + ' effect cleared manually: ' + ek + '.');
+      return;
+    }
+    if (action.indexOf('fogview:') === 0) {
+      setFogView(action.slice(8));
+      render();
       return;
     }
     if (action.indexOf('token:') === 0 && sel) {
@@ -1688,6 +1836,7 @@
       case 'order-dec': if (sel) { sel.orders = Math.max(0, sel.orders - 1); commit(sel.name + ' orders: ' + sel.orders + '.'); } return;
       case 'hp-inc': if (sel) { sel.hp = clamp(sel.hp + 1, -1, sel.maxHp); syncHealthFromHp(sel); commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
       case 'attack': doAttack(); return;
+      case 'discover': doDiscover(); return;
       case 'import-army': doImportArmy(); return;
       case 'hp-dec': if (sel) { sel.hp = clamp(sel.hp - 1, 0, sel.maxHp); syncHealthFromHp(sel); commit(sel.name + ' HP ' + sel.hp + '/' + sel.maxHp + '.'); } return;
       default:
@@ -2871,6 +3020,16 @@
       if (mc.midline) {
         drawMesh(ctx, P.box, mat4Mul(mat4TRS(bw / 2, 0.04, bh / 2, 0, 1), [bw,0,0,0, 0,0.06,0,0, 0,0,0.14,0, 0,0,0,1]), vp, { color: [0.98, 0.8, 0.1], alpha: 0.85 });
       }
+      var selU3 = selectedUnit();
+      if (selU3 && hasInfiltration(selU3) && !selU3.states.dead) {
+        var bd3 = Math.max(depth, bh * 0.25);
+        var reach3 = hasImpersonation(selU3) ? bh : bh / 2;
+        var ext3 = Math.max(0, reach3 - bd3);
+        if (ext3 > 0) {
+          var cy3 = selU3.side === 1 ? bd3 + ext3 / 2 : bh - bd3 - ext3 / 2;
+          drawMesh(ctx, P.box, mat4Mul(mat4TRS(bw / 2, 0.03, cy3, 0, 1), [bw,0,0,0, 0,0.05,0,0, 0,0,ext3,0, 0,0,0,1]), vp, { color: [0.66, 0.33, 0.97], alpha: 0.3 });
+        }
+      }
     })();
     // terrain (textured boxes: facade/roof buildings, containers, barriers)
     if (map && map.terrain && (state.mapControls || {}).terrain !== false) {
@@ -2917,7 +3076,7 @@
             [len4,0,0,0, 0,0.08,0,0, 0,0,wid4,0, 0,0,0,1]), vp,
             { color: [0.92, 0.7, 0.08], alpha: sel4 ? 0.7 : 0.4 });
         } else {
-          var col4 = (!mk.revealed && md4.hidden) ? [0.4, 0.4, 0.45]
+          var col4 = (!mk.revealed && (md4.hidden || md4.mine) && markerLabelHidden(mk)) ? [0.4, 0.4, 0.45]
             : mk.owner === 2 ? [0.85, 0.2, 0.2] : mk.owner === 1 ? [0.25, 0.45, 0.95] : [0.85, 0.7, 0.2];
           drawMesh(ctx, P.box, mat4Mul(mat4TRS(mk.x, 0.18, mk.y, 0, 1),
             [0.85,0,0,0, 0,0.35,0,0, 0,0,0.85,0, 0,0,0,1]), vp,
@@ -2933,6 +3092,10 @@
         drawMesh(ctx, P.cyl, mat4Mul(mat4TRS(u.x, 0.02, u.y, 0, 1), [base * 1.3, 0, 0, 0, 0, 0.05, 0, 0, 0, 0, base * 1.3, 0, 0, 0, 0, 1]), vp, { color: [0.98, 0.8, 0.1], alpha: 0.9 });
       }
       drawMesh(ctx, P.cyl, mat4Mul(mat4TRS(u.x, 0.05, u.y, 0, 1), [base, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, base, 0, 0, 0, 0, 1]), vp, { color: [0.14, 0.16, 0.2] });
+      if (unitIdentityHidden(u)) {
+        drawMesh(ctx, P.cyl, mat4Mul(mat4TRS(u.x, 0.32, u.y, 0, 1), [base * 0.85,0,0,0, 0,0.64,0,0, 0,0,base * 0.85,0, 0,0,0,1]), vp, { color: [0.3, 0.32, 0.38] });
+        return;
+      }
       var binding = u.modelBinding;
       var entry = null;
       if (binding && binding.objFile) {
@@ -2992,9 +3155,10 @@
     var moveDist = Math.hypot(toX - sel.x, toY - sel.y);
     var moveBudget = num(sel.mov, 4) / (sel.states.prone ? 2 : 1);
     if (A) sel.facing = A.facingForMove(sel.x, sel.y, toX, toY, sel.facing);
+    var mvReveal = revealGuestUnit(sel);
     spendOrder(sel);
     sel.x = toX; sel.y = toY;
-    commit(sel.name + ' moved ' + r1(moveDist) + '″ (budget ' + r1(moveBudget) + '″) to (' + sel.x + ', ' + sel.y + ').');
+    commit((mvReveal ? sel.name + ' revealed from marker. ' : '') + sel.name + ' moved ' + r1(moveDist) + '″ (budget ' + r1(moveBudget) + '″) to (' + sel.x + ', ' + sel.y + ').');
   }
   function attachOrbit(canvas, onTap, cam) {
     var down = null;
@@ -3174,5 +3338,15 @@
     fmtClock: fmtClock,
     getScenarios: getScenarios,
     scenarioName: scenarioName,
+    identityHiddenFor: identityHiddenFor,
+    unitIsHidden: unitIsHidden,
+    unitIdentityHidden: unitIdentityHidden,
+    markerLabelHidden: markerLabelHidden,
+    displayNameFor: displayNameFor,
+    setFogView: setFogView,
+    getFogView: getFogView,
+    revealGuestUnit: revealGuestUnit,
+    hasInfiltration: hasInfiltration,
+    hasImpersonation: hasImpersonation,
   };
 })();
